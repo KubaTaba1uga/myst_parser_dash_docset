@@ -1,0 +1,958 @@
+
+<!DOCTYPE html>
+
+<html data-content_root="../../" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="myst_parser.parsers.parse_html" property="og:title"/>
+<meta content="website" property="og:type"/>
+<meta content="https://myst-parser.readthedocs.io/en/apidocs/myst_parser/myst_parser.parsers.parse_html.html" property="og:url"/>
+<meta content="MyST Parser" property="og:site_name"/>
+<meta content="A simple but complete HTML to Abstract Syntax Tree (AST) parser. The AST can also reproduce the HTML text. Example: Note: optional tags are not accounted for (see https://html.spec.whatwg.org/multi..." property="og:description"/>
+<meta content="https://repository-images.githubusercontent.com/240151150/316bc480-cc23-11eb-96fc-4ab2f981a65d" property="og:image"/>
+<meta content="MyST Parser" property="og:image:alt"/>
+<meta content="A simple but complete HTML to Abstract Syntax Tree (AST) parser. The AST can also reproduce the HTML text. Example: Note: optional tags are not accounted for (see https://html.spec.whatwg.org/multi..." name="description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<title>myst_parser.parsers.parse_html</title>
+<script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+<!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+<noscript>
+<style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+</noscript>
+<!-- Loaded before other Sphinx assets -->
+<link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../../_static/pygments.css?v=8f2a1f02" rel="stylesheet" type="text/css"/>
+<link href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" rel="stylesheet" type="text/css"/>
+<link href="../../_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="../../_static/togglebutton.css?v=9c3e77be" rel="stylesheet" type="text/css"/>
+<link href="../../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../../_static/local.css?v=75cb3a9e" rel="stylesheet" type="text/css"/>
+<!-- So that users can add custom icons -->
+<script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+<!-- Pre-loaded scripts that we'll load fully later -->
+<link as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<link as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+<script src="../../_static/doctools.js?v=9bcbadda"></script>
+<script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=f281be69"></script>
+<script>let toggleHintShow = 'Click to show';</script>
+<script>let toggleHintHide = 'Click to hide';</script>
+<script>let toggleOpenOnPrint = 'true';</script>
+<script src="../../_static/togglebutton.js?v=1ae7504c"></script>
+<script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+<script src="../../_static/design-tabs.js?v=f930bc37"></script>
+<script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+<script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
+<script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
+<script defer="defer" src="../../_static/tippy/apidocs/myst_parser/myst_parser.parsers.parse_html.5dde9533-536a-441e-baaf-31cd807f78b1.js"></script>
+<script>DOCUMENTATION_OPTIONS.pagename = 'apidocs/myst_parser/myst_parser.parsers.parse_html';</script>
+<link href="../../_static/logo-square.svg" rel="icon"/>
+<link href="../../genindex.html" rel="index" title="Index"/>
+<link href="../../search.html" rel="search" title="Search"/>
+<link href="myst_parser.mdit_to_docutils.html" rel="next" title="myst_parser.mdit_to_docutils"/>
+<link href="myst_parser.parsers.sphinx_.html" rel="prev" title="myst_parser.parsers.sphinx_"/>
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta content="en" name="docsearch:language"/>
+<meta content="5.0.0" name="docsearch:version"/>
+<meta content="Mar 19, 2026" name="docbuild:last-update"/>
+</meta></head>
+<body data-bs-root-margin="0px 0px -60%" data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-default-mode="" data-offset="180">
+<div class="skip-link d-print-none" id="pst-skip-link"><a href="#main-content">Skip to main content</a></div>
+<div id="pst-scroll-pixel-helper"></div>
+<button class="btn rounded-pill" id="pst-back-to-top" type="button">
+<i class="fa-solid fa-arrow-up"></i>Back to top</button>
+<dialog id="pst-search-dialog">
+<form action="../../search.html" class="bd-search d-flex align-items-center" method="get">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input aria-label="Search..." autocapitalize="off" autocomplete="off" autocorrect="off" class="form-control" name="q" placeholder="Search..." spellcheck="false" type="search"/>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+</dialog>
+<div class="pst-async-banner-revealer d-none">
+<aside aria-label="Version warning" class="d-none d-print-none" id="bd-header-version-warning"></aside>
+</div>
+<header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+</header>
+<div class="bd-container">
+<div class="bd-container__inner bd-page-width">
+<dialog id="pst-primary-sidebar-modal"></dialog>
+<div class="bd-sidebar-primary bd-sidebar" id="pst-primary-sidebar">
+<div class="sidebar-header-items sidebar-primary__section">
+</div>
+<div class="sidebar-primary-items__start sidebar-primary__section">
+<div class="sidebar-primary-item">
+<a class="navbar-brand logo" href="../../index.html">
+<img alt=" - Home" class="logo__image only-light" src="../../_static/logo-wide.svg"/>
+<img alt=" - Home" class="logo__image only-dark pst-js-only" src="../../_static/logo-wide.svg"/>
+</a></div>
+<div class="sidebar-primary-item">
+<button aria-label="Search" class="btn search-button-field search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass"></i>
+<span class="search-button__default-text">Search</span>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+<div class="sidebar-primary-item"><nav aria-label="Main" class="bd-links bd-docs-nav">
+<div class="bd-toc-item navbar-nav active">
+<ul class="nav bd-sidenav bd-sidenav__home-link">
+<li class="toctree-l1">
+<a class="reference internal" href="../../index.html">
+                    🔎 Overview
+                </a>
+</li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../intro.html">🚀 Get Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../live-preview.html">⚡ Live Preview</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">✏️ Authoring</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/typography.html">Typography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/admonitions.html">Admonitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/images_and_figures.html">Images and figures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/tables.html">Tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/code_and_apis.html">Source code and APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/cross-referencing.html">Cross-references</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/math.html">Math and equations</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../configuration.html">Configuration</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../syntax/organising_content.html">Organising content</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../syntax/examples/content_child1.html">Content child 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../syntax/examples/content_child2.html">Content child 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/optional.html">Syntax Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/roles-and-directives.html">Roles and Directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../docutils.html">Single Page Builds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq/index.html">FAQ</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📖 Reference</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../develop/_changelog.html">Changelog</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../develop/index.html">Contribute</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../develop/contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../develop/architecture.html">The MyST implementation architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../develop/test_infrastructure.html">Testing Infrastructure</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/reference.html">Syntax tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../develop/background.html">Background</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="myst_parser.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser</span></code></a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="myst_parser.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="myst_parser.config.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.main</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="myst_parser.config.dc_validators.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.dc_validators</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="myst_parser.parsers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers</span></code></a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="myst_parser.parsers.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="myst_parser.parsers.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.options</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="myst_parser.parsers.mdit.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.mdit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="myst_parser.parsers.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.docutils_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="myst_parser.parsers.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.sphinx_</span></code></a></li>
+<li class="toctree-l4 current active"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="myst_parser.mdit_to_docutils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="myst_parser.mdit_to_docutils.transforms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.transforms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="myst_parser.mdit_to_docutils.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="myst_parser.mdit_to_docutils.html_to_nodes.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.html_to_nodes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="myst_parser.mdit_to_docutils.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="myst_parser.sphinx_ext.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="myst_parser.sphinx_ext.mathjax.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.mathjax</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="myst_parser.sphinx_ext.myst_refs.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.myst_refs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="myst_parser.sphinx_ext.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="myst_parser.sphinx_ext.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.main</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="myst_parser.inventory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.inventory</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="myst_parser.cli.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.cli</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="myst_parser.warnings_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.warnings_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="myst_parser.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.docutils_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="myst_parser.mocking.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mocking</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="myst_parser.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+</div>
+<div class="sidebar-primary-items__end sidebar-primary__section">
+<div class="sidebar-primary-item">
+<div class="flat" data-ea-manual="true" data-ea-publisher="readthedocs" data-ea-type="readthedocs-sidebar" id="ethical-ad-placement">
+</div></div>
+</div>
+</div>
+<main class="bd-main" id="main-content" role="main">
+<div class="sbt-scroll-pixel-helper"></div>
+<div class="bd-content">
+<div class="bd-article-container">
+<div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+<div class="header-article-items__start">
+<div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle primary sidebar">
+<span class="fa-solid fa-bars"></span>
+</button></div>
+</div>
+<div class="header-article-items__end">
+<div class="header-article-item">
+<div class="article-header-buttons">
+<div class="dropdown dropdown-source-buttons">
+<button aria-expanded="false" aria-label="Source repositories" class="btn dropdown-toggle" data-bs-toggle="dropdown" type="button">
+<i class="fab fa-github"></i>
+</button>
+<ul class="dropdown-menu">
+<li><a class="btn btn-sm btn-source-repository-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="https://github.com/executablebooks/MyST-Parser" target="_blank" title="Source repository">
+<span class="btn__icon-container">
+<i class="fab fa-github"></i>
+</span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+<li><a class="btn btn-sm btn-source-edit-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="https://github.com/executablebooks/MyST-Parser/edit/master/docs/apidocs/myst_parser/myst_parser.parsers.parse_html.rst" target="_blank" title="Suggest edit">
+<span class="btn__icon-container">
+<i class="fas fa-pencil-alt"></i>
+</span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+<li><a class="btn btn-sm btn-source-issues-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="https://github.com/executablebooks/MyST-Parser/issues/new?title=Issue%20on%20page%20%2Fapidocs/myst_parser/myst_parser.parsers.parse_html.html&amp;body=Your%20issue%20content%20here." target="_blank" title="Open an issue">
+<span class="btn__icon-container">
+<i class="fas fa-lightbulb"></i>
+</span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="dropdown dropdown-download-buttons">
+<button aria-expanded="false" aria-label="Download this page" class="btn dropdown-toggle" data-bs-toggle="dropdown" type="button">
+<i class="fas fa-download"></i>
+</button>
+<ul class="dropdown-menu">
+<li><a class="btn btn-sm btn-download-source-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="../../_sources/apidocs/myst_parser/myst_parser.parsers.parse_html.rst" target="_blank" title="Download source file">
+<span class="btn__icon-container">
+<i class="fas fa-file"></i>
+</span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+<li>
+<button class="btn btn-sm btn-download-pdf-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" onclick="window.print()" title="Print to PDF">
+<span class="btn__icon-container">
+<i class="fas fa-file-pdf"></i>
+</span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+</ul>
+</div>
+<button class="btn btn-sm btn-fullscreen-button pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" onclick="toggleFullScreen()" title="Fullscreen mode">
+<span class="btn__icon-container">
+<i class="fas fa-expand"></i>
+</span>
+</button>
+<button aria-label="Color mode" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" data-bs-placement="bottom" data-bs-title="Color mode" data-bs-toggle="tooltip">
+<i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+<i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+<i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+</button>
+<button aria-label="Search" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle secondary sidebar">
+<span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+</div>
+</div>
+</div>
+<div class="onlyprint" id="jb-print-docs-body">
+<a class="dashAnchor" name="//apple_ref/cpp/Module/myst_parser.parsers.parse_html"></a><h1>myst_parser.parsers.parse_html</h1>
+<!-- Table of contents -->
+<div id="print-main-content">
+<div id="jb-print-toc">
+<div>
+<h2> Contents </h2>
+</div>
+<nav aria-label="Page">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-contents">Module Contents</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api">API</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Attribute"><code class="docutils literal notranslate"><span class="pre">Attribute</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Attribute.classes"><code class="docutils literal notranslate"><span class="pre">Attribute.classes</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element"><code class="docutils literal notranslate"><span class="pre">Element</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element.parent"><code class="docutils literal notranslate"><span class="pre">Element.parent</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element.children"><code class="docutils literal notranslate"><span class="pre">Element.children</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element.reset_children"><code class="docutils literal notranslate"><span class="pre">Element.reset_children()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element.insert"><code class="docutils literal notranslate"><span class="pre">Element.insert()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element.deepcopy"><code class="docutils literal notranslate"><span class="pre">Element.deepcopy()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element.render"><code class="docutils literal notranslate"><span class="pre">Element.render()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element.walk"><code class="docutils literal notranslate"><span class="pre">Element.walk()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element.strip"><code class="docutils literal notranslate"><span class="pre">Element.strip()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element.find"><code class="docutils literal notranslate"><span class="pre">Element.find()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Root"><code class="docutils literal notranslate"><span class="pre">Root</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Root.render"><code class="docutils literal notranslate"><span class="pre">Root.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tag"><code class="docutils literal notranslate"><span class="pre">Tag</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tag.render"><code class="docutils literal notranslate"><span class="pre">Tag.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.XTag"><code class="docutils literal notranslate"><span class="pre">XTag</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.XTag.render"><code class="docutils literal notranslate"><span class="pre">XTag.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.VoidTag"><code class="docutils literal notranslate"><span class="pre">VoidTag</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.VoidTag.render"><code class="docutils literal notranslate"><span class="pre">VoidTag.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.TerminalElement"><code class="docutils literal notranslate"><span class="pre">TerminalElement</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.TerminalElement.deepcopy"><code class="docutils literal notranslate"><span class="pre">TerminalElement.deepcopy()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Data"><code class="docutils literal notranslate"><span class="pre">Data</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Data.render"><code class="docutils literal notranslate"><span class="pre">Data.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Declaration"><code class="docutils literal notranslate"><span class="pre">Declaration</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Declaration.render"><code class="docutils literal notranslate"><span class="pre">Declaration.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Comment"><code class="docutils literal notranslate"><span class="pre">Comment</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Comment.render"><code class="docutils literal notranslate"><span class="pre">Comment.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Pi"><code class="docutils literal notranslate"><span class="pre">Pi</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Pi.render"><code class="docutils literal notranslate"><span class="pre">Pi.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Char"><code class="docutils literal notranslate"><span class="pre">Char</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Char.render"><code class="docutils literal notranslate"><span class="pre">Char.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Entity"><code class="docutils literal notranslate"><span class="pre">Entity</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Entity.render"><code class="docutils literal notranslate"><span class="pre">Entity.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tree"><code class="docutils literal notranslate"><span class="pre">Tree</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tree.clear"><code class="docutils literal notranslate"><span class="pre">Tree.clear()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tree.last"><code class="docutils literal notranslate"><span class="pre">Tree.last()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tree.nest_tag"><code class="docutils literal notranslate"><span class="pre">Tree.nest_tag()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tree.nest_xtag"><code class="docutils literal notranslate"><span class="pre">Tree.nest_xtag()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tree.nest_vtag"><code class="docutils literal notranslate"><span class="pre">Tree.nest_vtag()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tree.nest_terminal"><code class="docutils literal notranslate"><span class="pre">Tree.nest_terminal()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tree.enclose"><code class="docutils literal notranslate"><span class="pre">Tree.enclose()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst"><code class="docutils literal notranslate"><span class="pre">HtmlToAst</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.void_elements"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.void_elements</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.feed"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.feed()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_starttag"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.handle_starttag()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_startendtag"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.handle_startendtag()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_endtag"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.handle_endtag()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_data"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.handle_data()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_decl"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.handle_decl()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.unknown_decl"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.unknown_decl()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_charref"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.handle_charref()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_entityref"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.handle_entityref()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_pi"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.handle_pi()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_comment"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.handle_comment()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.tokenize_html"><code class="docutils literal notranslate"><span class="pre">tokenize_html()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div id="searchbox"></div>
+<article class="bd-article">
+<section id="module-myst_parser.parsers.parse_html">
+<span id="myst-parser-parsers-parse-html"></span><h1><a class="reference internal" href="#module-myst_parser.parsers.parse_html" title="myst_parser.parsers.parse_html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html</span></code></a><a class="headerlink" href="#module-myst_parser.parsers.parse_html" title="Link to this heading">#</a></h1>
+<p>A simple but complete HTML to Abstract Syntax Tree (AST) parser.</p>
+<p>The AST can also reproduce the HTML text.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&gt;&gt;</span> <span class="n">text</span> <span class="o">=</span> <span class="s1">'&lt;div class="note"&gt;&lt;p&gt;text&lt;/p&gt;&lt;/div&gt;'</span>
+<span class="o">&gt;&gt;</span> <span class="n">ast</span> <span class="o">=</span> <span class="n">tokenize_html</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="o">&gt;&gt;</span> <span class="nb">list</span><span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">include_self</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="p">[</span><span class="n">Root</span><span class="p">(</span><span class="s1">''</span><span class="p">),</span> <span class="n">Tag</span><span class="p">(</span><span class="s1">'div'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'class'</span><span class="p">:</span> <span class="s1">'note'</span><span class="p">}),</span> <span class="n">Tag</span><span class="p">(</span><span class="s1">'p'</span><span class="p">),</span> <span class="n">Data</span><span class="p">(</span><span class="s1">'text'</span><span class="p">)]</span>
+<span class="o">&gt;&gt;</span> <span class="nb">str</span><span class="p">(</span><span class="n">ast</span><span class="p">)</span>
+<span class="s1">'&lt;div class="note"&gt;&lt;p&gt;text&lt;/p&gt;&lt;/div&gt;'</span>
+<span class="o">&gt;&gt;</span> <span class="nb">str</span><span class="p">(</span><span class="n">ast</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+<span class="s1">'&lt;p&gt;text&lt;/p&gt;'</span>
+</pre></div>
+</div>
+<p>Note: optional tags are not accounted for
+(see <a class="reference external" href="https://html.spec.whatwg.org/multipage/syntax.html#optional-tags">https://html.spec.whatwg.org/multipage/syntax.html#optional-tags</a>)</p>
+<section id="module-contents">
+<h2>1.  Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading">#</a></h2>
+<section id="classes">
+<h3>1.1.  Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table table-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#myst_parser.parsers.parse_html.Attribute" title="myst_parser.parsers.parse_html.Attribute"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Attribute</span></code></a></p></td>
+<td><p>This class holds the tags’s attributes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Element</span></code></a></p></td>
+<td><p>An Element of the xml/html document.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#myst_parser.parsers.parse_html.Root" title="myst_parser.parsers.parse_html.Root"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Root</span></code></a></p></td>
+<td><p>The root of the AST tree.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#myst_parser.parsers.parse_html.Tag" title="myst_parser.parsers.parse_html.Tag"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Tag</span></code></a></p></td>
+<td><p>Represent xml/html tags under the form: &lt;name key=”value” …&gt; … &lt;/name&gt;.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#myst_parser.parsers.parse_html.XTag" title="myst_parser.parsers.parse_html.XTag"><code class="xref py py-obj docutils literal notranslate"><span class="pre">XTag</span></code></a></p></td>
+<td><p>Represent XHTML style tags with no children, like <cite>&lt;img src=”t.gif” /&gt;</cite></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#myst_parser.parsers.parse_html.VoidTag" title="myst_parser.parsers.parse_html.VoidTag"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VoidTag</span></code></a></p></td>
+<td><p>Represent tags with no children, only start tag, like <cite>&lt;img src=”t.gif” &gt;</cite></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#myst_parser.parsers.parse_html.TerminalElement" title="myst_parser.parsers.parse_html.TerminalElement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TerminalElement</span></code></a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#myst_parser.parsers.parse_html.Data" title="myst_parser.parsers.parse_html.Data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Data</span></code></a></p></td>
+<td><p>Represent data inside xml/html documents, like raw text.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#myst_parser.parsers.parse_html.Declaration" title="myst_parser.parsers.parse_html.Declaration"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Declaration</span></code></a></p></td>
+<td><p>Represent declarations, like <cite>&lt;!DOCTYPE html&gt;</cite></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#myst_parser.parsers.parse_html.Comment" title="myst_parser.parsers.parse_html.Comment"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Comment</span></code></a></p></td>
+<td><p>Represent HTML comments</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#myst_parser.parsers.parse_html.Pi" title="myst_parser.parsers.parse_html.Pi"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Pi</span></code></a></p></td>
+<td><p>Represent processing instructions like <cite>&lt;?xml-stylesheet ?&gt;</cite></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#myst_parser.parsers.parse_html.Char" title="myst_parser.parsers.parse_html.Char"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Char</span></code></a></p></td>
+<td><p>Represent character codes like: <cite>&amp;#0</cite></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#myst_parser.parsers.parse_html.Entity" title="myst_parser.parsers.parse_html.Entity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Entity</span></code></a></p></td>
+<td><p>Represent entities like <cite>&amp;amp</cite></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#myst_parser.parsers.parse_html.Tree" title="myst_parser.parsers.parse_html.Tree"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Tree</span></code></a></p></td>
+<td><p>The engine class to generate the AST tree.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#myst_parser.parsers.parse_html.HtmlToAst" title="myst_parser.parsers.parse_html.HtmlToAst"><code class="xref py py-obj docutils literal notranslate"><span class="pre">HtmlToAst</span></code></a></p></td>
+<td><p>The tokenizer class.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="functions">
+<h3>1.2.  Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table table-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#myst_parser.parsers.parse_html.tokenize_html" title="myst_parser.parsers.parse_html.tokenize_html"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tokenize_html</span></code></a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="api">
+<h3>1.3.  API<a class="headerlink" href="#api" title="Link to this heading">#</a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Attribute">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">myst_parser.parsers.parse_html.</span></span><span class="sig-name descname"><span class="pre">Attribute</span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Attribute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Class/myst_parser.parsers.parse_html.Attribute"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Attribute" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dict</span></code></a></p>
+<p>This class holds the tags’s attributes.</p>
+<p class="rubric">Initialization</p>
+<p>Initialize self.  See help(type(self)) for accurate signature.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Attribute.classes">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">classes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></em><a class="dashAnchor" name="//apple_ref/cpp/Property/myst_parser.parsers.parse_html.Attribute.classes"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Attribute.classes" title="Link to this definition">#</a></dt>
+<dd><p>Return ‘class’ attribute as list.</p>
+</dd></dl>
+</dd></dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Element">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">myst_parser.parsers.parse_html.</span></span><span class="sig-name descname"><span class="pre">Element</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Element"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Class/myst_parser.parsers.parse_html.Element"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Element" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3.11/library/collections.abc.html#collections.abc.MutableSequence" title="(in Python v3.11)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">collections.abc.MutableSequence</span></code></a></p>
+<p>An Element of the xml/html document.</p>
+<p>All xml/html entities inherit from this class.</p>
+<p class="rubric">Initialization</p>
+<p>Initialise the element.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Element.parent">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">parent</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><span class="pre">myst_parser.parsers.parse_html.Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></em><a class="dashAnchor" name="//apple_ref/cpp/Property/myst_parser.parsers.parse_html.Element.parent"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Element.parent" title="Link to this definition">#</a></dt>
+<dd><p>Return parent.</p>
+</dd></dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Element.children">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">children</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><span class="pre">myst_parser.parsers.parse_html.Element</span></a><span class="p"><span class="pre">]</span></span></em><a class="dashAnchor" name="//apple_ref/cpp/Property/myst_parser.parsers.parse_html.Element.children"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Element.children" title="Link to this definition">#</a></dt>
+<dd><p>Return copy of children.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Element.reset_children">
+<span class="sig-name descname"><span class="pre">reset_children</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">children</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><span class="pre">myst_parser.parsers.parse_html.Element</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deepcopy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Element.reset_children"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Element.reset_children"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Element.reset_children" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Element.insert">
+<span class="sig-name descname"><span class="pre">insert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><span class="pre">myst_parser.parsers.parse_html.Element</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Element.insert"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Element.insert"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Element.insert" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Element.deepcopy">
+<span class="sig-name descname"><span class="pre">deepcopy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><span class="pre">myst_parser.parsers.parse_html.Element</span></a></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Element.deepcopy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Element.deepcopy"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Element.deepcopy" title="Link to this definition">#</a></dt>
+<dd><p>Recursively copy and remove parent.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Element.render">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag_overrides</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.11)"><span class="pre">collections.abc.Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><span class="pre">myst_parser.parsers.parse_html.Element</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Element.render"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Element.render"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Element.render" title="Link to this definition">#</a></dt>
+<dd><p>Returns a HTML string representation of the element.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>tag_overrides</strong> – Provide a dictionary of render function
+for specific tag names, to override the normal render format</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Element.walk">
+<span class="sig-name descname"><span class="pre">walk</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">include_self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/collections.abc.html#collections.abc.Iterator" title="(in Python v3.11)"><span class="pre">collections.abc.Iterator</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><span class="pre">myst_parser.parsers.parse_html.Element</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Element.walk"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Element.walk"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Element.walk" title="Link to this definition">#</a></dt>
+<dd><p>Walk through the xml/html AST.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Element.strip">
+<span class="sig-name descname"><span class="pre">strip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recurse</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><span class="pre">myst_parser.parsers.parse_html.Element</span></a></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Element.strip"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Element.strip"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Element.strip" title="Link to this definition">#</a></dt>
+<dd><p>Return copy with all <cite>Data</cite> tokens
+that only contain whitespace / newlines removed.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Element.find">
+<span class="sig-name descname"><span class="pre">find</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">identifier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#type" title="(in Python v3.11)"><span class="pre">type</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><span class="pre">myst_parser.parsers.parse_html.Element</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">classes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/collections.abc.html#collections.abc.Iterable" title="(in Python v3.11)"><span class="pre">collections.abc.Iterable</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recurse</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/collections.abc.html#collections.abc.Iterator" title="(in Python v3.11)"><span class="pre">collections.abc.Iterator</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><span class="pre">myst_parser.parsers.parse_html.Element</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Element.find"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Element.find"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Element.find" title="Link to this definition">#</a></dt>
+<dd><p>Find all elements that match name and specific attributes.</p>
+</dd></dl>
+</dd></dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Root">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">myst_parser.parsers.parse_html.</span></span><span class="sig-name descname"><span class="pre">Root</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Root"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Class/myst_parser.parsers.parse_html.Root"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Root" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><code class="xref py py-obj docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html.Element</span></code></a></p>
+<p>The root of the AST tree.</p>
+<p class="rubric">Initialization</p>
+<p>Initialise the element.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Root.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Root.render"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Root.render"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Root.render" title="Link to this definition">#</a></dt>
+<dd><p>Returns a string HTML representation of the structure.</p>
+</dd></dl>
+</dd></dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Tag">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">myst_parser.parsers.parse_html.</span></span><span class="sig-name descname"><span class="pre">Tag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Tag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Class/myst_parser.parsers.parse_html.Tag"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Tag" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><code class="xref py py-obj docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html.Element</span></code></a></p>
+<p>Represent xml/html tags under the form: &lt;name key=”value” …&gt; … &lt;/name&gt;.</p>
+<p class="rubric">Initialization</p>
+<p>Initialise the element.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Tag.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag_overrides</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.11)"><span class="pre">collections.abc.Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><span class="pre">myst_parser.parsers.parse_html.Element</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Tag.render"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Tag.render"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Tag.render" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+</dd></dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.XTag">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">myst_parser.parsers.parse_html.</span></span><span class="sig-name descname"><span class="pre">XTag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#XTag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Class/myst_parser.parsers.parse_html.XTag"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.XTag" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><code class="xref py py-obj docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html.Element</span></code></a></p>
+<p>Represent XHTML style tags with no children, like <cite>&lt;img src=”t.gif” /&gt;</cite></p>
+<p class="rubric">Initialization</p>
+<p>Initialise the element.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.XTag.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag_overrides</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.11)"><span class="pre">collections.abc.Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><span class="pre">myst_parser.parsers.parse_html.Element</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#XTag.render"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.XTag.render"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.XTag.render" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+</dd></dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.VoidTag">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">myst_parser.parsers.parse_html.</span></span><span class="sig-name descname"><span class="pre">VoidTag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#VoidTag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Class/myst_parser.parsers.parse_html.VoidTag"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.VoidTag" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><code class="xref py py-obj docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html.Element</span></code></a></p>
+<p>Represent tags with no children, only start tag, like <cite>&lt;img src=”t.gif” &gt;</cite></p>
+<p class="rubric">Initialization</p>
+<p>Initialise the element.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.VoidTag.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#VoidTag.render"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.VoidTag.render"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.VoidTag.render" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+</dd></dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.TerminalElement">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">myst_parser.parsers.parse_html.</span></span><span class="sig-name descname"><span class="pre">TerminalElement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#TerminalElement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Class/myst_parser.parsers.parse_html.TerminalElement"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.TerminalElement" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><code class="xref py py-obj docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html.Element</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.TerminalElement.deepcopy">
+<span class="sig-name descname"><span class="pre">deepcopy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference internal" href="#myst_parser.parsers.parse_html.TerminalElement" title="myst_parser.parsers.parse_html.TerminalElement"><span class="pre">myst_parser.parsers.parse_html.TerminalElement</span></a></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#TerminalElement.deepcopy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.TerminalElement.deepcopy"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.TerminalElement.deepcopy" title="Link to this definition">#</a></dt>
+<dd><p>Copy and remove parent.</p>
+</dd></dl>
+</dd></dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Data">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">myst_parser.parsers.parse_html.</span></span><span class="sig-name descname"><span class="pre">Data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Class/myst_parser.parsers.parse_html.Data"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Data" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#myst_parser.parsers.parse_html.TerminalElement" title="myst_parser.parsers.parse_html.TerminalElement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html.TerminalElement</span></code></a></p>
+<p>Represent data inside xml/html documents, like raw text.</p>
+<p class="rubric">Initialization</p>
+<p>Initialise the element.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Data.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Data.render"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Data.render"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Data.render" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+</dd></dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Declaration">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">myst_parser.parsers.parse_html.</span></span><span class="sig-name descname"><span class="pre">Declaration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Declaration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Class/myst_parser.parsers.parse_html.Declaration"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Declaration" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#myst_parser.parsers.parse_html.TerminalElement" title="myst_parser.parsers.parse_html.TerminalElement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html.TerminalElement</span></code></a></p>
+<p>Represent declarations, like <cite>&lt;!DOCTYPE html&gt;</cite></p>
+<p class="rubric">Initialization</p>
+<p>Initialise the element.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Declaration.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Declaration.render"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Declaration.render"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Declaration.render" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+</dd></dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Comment">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">myst_parser.parsers.parse_html.</span></span><span class="sig-name descname"><span class="pre">Comment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Comment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Class/myst_parser.parsers.parse_html.Comment"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Comment" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#myst_parser.parsers.parse_html.TerminalElement" title="myst_parser.parsers.parse_html.TerminalElement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html.TerminalElement</span></code></a></p>
+<p>Represent HTML comments</p>
+<p class="rubric">Initialization</p>
+<p>Initialise the element.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Comment.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Comment.render"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Comment.render"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Comment.render" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+</dd></dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Pi">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">myst_parser.parsers.parse_html.</span></span><span class="sig-name descname"><span class="pre">Pi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Pi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Class/myst_parser.parsers.parse_html.Pi"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Pi" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#myst_parser.parsers.parse_html.TerminalElement" title="myst_parser.parsers.parse_html.TerminalElement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html.TerminalElement</span></code></a></p>
+<p>Represent processing instructions like <cite>&lt;?xml-stylesheet ?&gt;</cite></p>
+<p class="rubric">Initialization</p>
+<p>Initialise the element.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Pi.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Pi.render"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Pi.render"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Pi.render" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+</dd></dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Char">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">myst_parser.parsers.parse_html.</span></span><span class="sig-name descname"><span class="pre">Char</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Char"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Class/myst_parser.parsers.parse_html.Char"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Char" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#myst_parser.parsers.parse_html.TerminalElement" title="myst_parser.parsers.parse_html.TerminalElement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html.TerminalElement</span></code></a></p>
+<p>Represent character codes like: <cite>&amp;#0</cite></p>
+<p class="rubric">Initialization</p>
+<p>Initialise the element.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Char.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Char.render"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Char.render"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Char.render" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+</dd></dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Entity">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">myst_parser.parsers.parse_html.</span></span><span class="sig-name descname"><span class="pre">Entity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Entity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Class/myst_parser.parsers.parse_html.Entity"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Entity" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#myst_parser.parsers.parse_html.TerminalElement" title="myst_parser.parsers.parse_html.TerminalElement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html.TerminalElement</span></code></a></p>
+<p>Represent entities like <cite>&amp;amp</cite></p>
+<p class="rubric">Initialization</p>
+<p>Initialise the element.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Entity.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Entity.render"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Entity.render"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Entity.render" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+</dd></dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Tree">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">myst_parser.parsers.parse_html.</span></span><span class="sig-name descname"><span class="pre">Tree</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Tree"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Class/myst_parser.parsers.parse_html.Tree"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Tree" title="Link to this definition">#</a></dt>
+<dd><p>The engine class to generate the AST tree.</p>
+<p class="rubric">Initialization</p>
+<p>Initialise Tree</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Tree.clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Tree.clear"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Tree.clear"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Tree.clear" title="Link to this definition">#</a></dt>
+<dd><p>Clear the outmost and stack for a new parsing.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Tree.last">
+<span class="sig-name descname"><span class="pre">last</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference internal" href="#myst_parser.parsers.parse_html.Element" title="myst_parser.parsers.parse_html.Element"><span class="pre">myst_parser.parsers.parse_html.Element</span></a></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Tree.last"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Tree.last"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Tree.last" title="Link to this definition">#</a></dt>
+<dd><p>Return the last pointer which point to the actual tag scope.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Tree.nest_tag">
+<span class="sig-name descname"><span class="pre">nest_tag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Tree.nest_tag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Tree.nest_tag"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Tree.nest_tag" title="Link to this definition">#</a></dt>
+<dd><p>Nest a given tag at the bottom of the tree using
+the last stack’s pointer.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Tree.nest_xtag">
+<span class="sig-name descname"><span class="pre">nest_xtag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Tree.nest_xtag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Tree.nest_xtag"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Tree.nest_xtag" title="Link to this definition">#</a></dt>
+<dd><p>Nest an XTag onto the tree.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Tree.nest_vtag">
+<span class="sig-name descname"><span class="pre">nest_vtag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Tree.nest_vtag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Tree.nest_vtag"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Tree.nest_vtag" title="Link to this definition">#</a></dt>
+<dd><p>Nest a VoidTag onto the tree.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Tree.nest_terminal">
+<span class="sig-name descname"><span class="pre">nest_terminal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">klass</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#type" title="(in Python v3.11)"><span class="pre">type</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#myst_parser.parsers.parse_html.TerminalElement" title="myst_parser.parsers.parse_html.TerminalElement"><span class="pre">myst_parser.parsers.parse_html.TerminalElement</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Tree.nest_terminal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Tree.nest_terminal"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Tree.nest_terminal" title="Link to this definition">#</a></dt>
+<dd><p>Nest the data onto the tree.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.Tree.enclose">
+<span class="sig-name descname"><span class="pre">enclose</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#Tree.enclose"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.Tree.enclose"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.Tree.enclose" title="Link to this definition">#</a></dt>
+<dd><p>When a closing tag is found, pop the pointer’s scope from the stack,
+to then point to the earlier scope’s tag.</p>
+</dd></dl>
+</dd></dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.HtmlToAst">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">myst_parser.parsers.parse_html.</span></span><span class="sig-name descname"><span class="pre">HtmlToAst</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">convert_charrefs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#HtmlToAst"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Class/myst_parser.parsers.parse_html.HtmlToAst"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.HtmlToAst" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3.11/library/html.parser.html#html.parser.HTMLParser" title="(in Python v3.11)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">html.parser.HTMLParser</span></code></a></p>
+<p>The tokenizer class.</p>
+<p class="rubric">Initialization</p>
+<p>Initialize and reset this instance.</p>
+<p>If convert_charrefs is True (the default), all character references
+are automatically converted to the corresponding Unicode characters.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.HtmlToAst.void_elements">
+<span class="sig-name descname"><span class="pre">void_elements</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="dashAnchor" name="//apple_ref/cpp/Attribute/myst_parser.parsers.parse_html.HtmlToAst.void_elements"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.HtmlToAst.void_elements" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.HtmlToAst.feed">
+<span class="sig-name descname"><span class="pre">feed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference internal" href="#myst_parser.parsers.parse_html.Root" title="myst_parser.parsers.parse_html.Root"><span class="pre">myst_parser.parsers.parse_html.Root</span></a></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#HtmlToAst.feed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.HtmlToAst.feed"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.HtmlToAst.feed" title="Link to this definition">#</a></dt>
+<dd><p>Parse the source string.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.HtmlToAst.handle_starttag">
+<span class="sig-name descname"><span class="pre">handle_starttag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#HtmlToAst.handle_starttag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.HtmlToAst.handle_starttag"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_starttag" title="Link to this definition">#</a></dt>
+<dd><p>When found an opening tag then nest it onto the tree.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.HtmlToAst.handle_startendtag">
+<span class="sig-name descname"><span class="pre">handle_startendtag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#HtmlToAst.handle_startendtag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.HtmlToAst.handle_startendtag"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_startendtag" title="Link to this definition">#</a></dt>
+<dd><p>When found a XHTML tag style then nest it up to the tree.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.HtmlToAst.handle_endtag">
+<span class="sig-name descname"><span class="pre">handle_endtag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#HtmlToAst.handle_endtag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.HtmlToAst.handle_endtag"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_endtag" title="Link to this definition">#</a></dt>
+<dd><p>When found a closing tag then makes it point to the right scope.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.HtmlToAst.handle_data">
+<span class="sig-name descname"><span class="pre">handle_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#HtmlToAst.handle_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.HtmlToAst.handle_data"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_data" title="Link to this definition">#</a></dt>
+<dd><p>Nest data onto the tree.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.HtmlToAst.handle_decl">
+<span class="sig-name descname"><span class="pre">handle_decl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">decl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#HtmlToAst.handle_decl"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.HtmlToAst.handle_decl"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_decl" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.HtmlToAst.unknown_decl">
+<span class="sig-name descname"><span class="pre">unknown_decl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">decl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#HtmlToAst.unknown_decl"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.HtmlToAst.unknown_decl"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.HtmlToAst.unknown_decl" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.HtmlToAst.handle_charref">
+<span class="sig-name descname"><span class="pre">handle_charref</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#HtmlToAst.handle_charref"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.HtmlToAst.handle_charref"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_charref" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.HtmlToAst.handle_entityref">
+<span class="sig-name descname"><span class="pre">handle_entityref</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#HtmlToAst.handle_entityref"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.HtmlToAst.handle_entityref"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_entityref" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.HtmlToAst.handle_pi">
+<span class="sig-name descname"><span class="pre">handle_pi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#HtmlToAst.handle_pi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.HtmlToAst.handle_pi"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_pi" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.HtmlToAst.handle_comment">
+<span class="sig-name descname"><span class="pre">handle_comment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#HtmlToAst.handle_comment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Method/myst_parser.parsers.parse_html.HtmlToAst.handle_comment"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_comment" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+</dd></dl>
+<dl class="py function">
+<dt class="sig sig-object py" id="myst_parser.parsers.parse_html.tokenize_html">
+<span class="sig-prename descclassname"><span class="pre">myst_parser.parsers.parse_html.</span></span><span class="sig-name descname"><span class="pre">tokenize_html</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">convert_charrefs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><a class="reference internal" href="#myst_parser.parsers.parse_html.Root" title="myst_parser.parsers.parse_html.Root"><span class="pre">myst_parser.parsers.parse_html.Root</span></a></span></span><a class="reference internal" href="../../_modules/myst_parser/parsers/parse_html.html#tokenize_html"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="dashAnchor" name="//apple_ref/cpp/Function/myst_parser.parsers.parse_html.tokenize_html"></a><a class="headerlink" href="#myst_parser.parsers.parse_html.tokenize_html" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+</section>
+</section>
+</section>
+</article>
+<footer class="prev-next-footer d-print-none">
+<div class="prev-next-area">
+<a class="left-prev" href="myst_parser.parsers.sphinx_.html" title="previous page">
+<i class="fa-solid fa-angle-left"></i>
+<div class="prev-next-info">
+<p class="prev-next-subtitle">previous</p>
+<p class="prev-next-title"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.sphinx_</span></code></p>
+</div>
+</a>
+<a class="right-next" href="myst_parser.mdit_to_docutils.html" title="next page">
+<div class="prev-next-info">
+<p class="prev-next-subtitle">next</p>
+<p class="prev-next-title"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils</span></code></p>
+</div>
+<i class="fa-solid fa-angle-right"></i>
+</a>
+</div>
+</footer>
+</div>
+<dialog id="pst-secondary-sidebar-modal"></dialog>
+<div class="bd-sidebar-secondary bd-toc" id="pst-secondary-sidebar"><div class="sidebar-secondary-items sidebar-secondary__inner">
+<div class="sidebar-secondary-item"><div class="page-toc tocsection onthispage" id="pst-page-navigation-heading-2">
+<i class="fa-solid fa-list"></i> Contents
+  </div>
+<nav aria-labelledby="pst-page-navigation-heading-2" class="page-toc" id="pst-page-toc-nav">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-contents">Module Contents</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api">API</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Attribute"><code class="docutils literal notranslate"><span class="pre">Attribute</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Attribute.classes"><code class="docutils literal notranslate"><span class="pre">Attribute.classes</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element"><code class="docutils literal notranslate"><span class="pre">Element</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element.parent"><code class="docutils literal notranslate"><span class="pre">Element.parent</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element.children"><code class="docutils literal notranslate"><span class="pre">Element.children</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element.reset_children"><code class="docutils literal notranslate"><span class="pre">Element.reset_children()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element.insert"><code class="docutils literal notranslate"><span class="pre">Element.insert()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element.deepcopy"><code class="docutils literal notranslate"><span class="pre">Element.deepcopy()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element.render"><code class="docutils literal notranslate"><span class="pre">Element.render()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element.walk"><code class="docutils literal notranslate"><span class="pre">Element.walk()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element.strip"><code class="docutils literal notranslate"><span class="pre">Element.strip()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Element.find"><code class="docutils literal notranslate"><span class="pre">Element.find()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Root"><code class="docutils literal notranslate"><span class="pre">Root</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Root.render"><code class="docutils literal notranslate"><span class="pre">Root.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tag"><code class="docutils literal notranslate"><span class="pre">Tag</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tag.render"><code class="docutils literal notranslate"><span class="pre">Tag.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.XTag"><code class="docutils literal notranslate"><span class="pre">XTag</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.XTag.render"><code class="docutils literal notranslate"><span class="pre">XTag.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.VoidTag"><code class="docutils literal notranslate"><span class="pre">VoidTag</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.VoidTag.render"><code class="docutils literal notranslate"><span class="pre">VoidTag.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.TerminalElement"><code class="docutils literal notranslate"><span class="pre">TerminalElement</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.TerminalElement.deepcopy"><code class="docutils literal notranslate"><span class="pre">TerminalElement.deepcopy()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Data"><code class="docutils literal notranslate"><span class="pre">Data</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Data.render"><code class="docutils literal notranslate"><span class="pre">Data.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Declaration"><code class="docutils literal notranslate"><span class="pre">Declaration</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Declaration.render"><code class="docutils literal notranslate"><span class="pre">Declaration.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Comment"><code class="docutils literal notranslate"><span class="pre">Comment</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Comment.render"><code class="docutils literal notranslate"><span class="pre">Comment.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Pi"><code class="docutils literal notranslate"><span class="pre">Pi</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Pi.render"><code class="docutils literal notranslate"><span class="pre">Pi.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Char"><code class="docutils literal notranslate"><span class="pre">Char</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Char.render"><code class="docutils literal notranslate"><span class="pre">Char.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Entity"><code class="docutils literal notranslate"><span class="pre">Entity</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Entity.render"><code class="docutils literal notranslate"><span class="pre">Entity.render()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tree"><code class="docutils literal notranslate"><span class="pre">Tree</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tree.clear"><code class="docutils literal notranslate"><span class="pre">Tree.clear()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tree.last"><code class="docutils literal notranslate"><span class="pre">Tree.last()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tree.nest_tag"><code class="docutils literal notranslate"><span class="pre">Tree.nest_tag()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tree.nest_xtag"><code class="docutils literal notranslate"><span class="pre">Tree.nest_xtag()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tree.nest_vtag"><code class="docutils literal notranslate"><span class="pre">Tree.nest_vtag()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tree.nest_terminal"><code class="docutils literal notranslate"><span class="pre">Tree.nest_terminal()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.Tree.enclose"><code class="docutils literal notranslate"><span class="pre">Tree.enclose()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst"><code class="docutils literal notranslate"><span class="pre">HtmlToAst</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.void_elements"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.void_elements</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.feed"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.feed()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_starttag"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.handle_starttag()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_startendtag"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.handle_startendtag()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_endtag"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.handle_endtag()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_data"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.handle_data()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_decl"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.handle_decl()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.unknown_decl"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.unknown_decl()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_charref"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.handle_charref()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_entityref"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.handle_entityref()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_pi"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.handle_pi()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.HtmlToAst.handle_comment"><code class="docutils literal notranslate"><span class="pre">HtmlToAst.handle_comment()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#myst_parser.parsers.parse_html.tokenize_html"><code class="docutils literal notranslate"><span class="pre">tokenize_html()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav></div>
+</div></div>
+</div>
+<footer class="bd-footer-content">
+<div class="bd-footer-content__inner container">
+<div class="footer-item">
+<p class="component-author">
+By Executable Book Project
+</p>
+</div>
+<div class="footer-item">
+<p class="copyright">
+    
+      © Copyright 2026, Executable Book Project.
+      <br/>
+</p>
+</div>
+<div class="footer-item">
+<p class="last-updated">
+  Last updated on Mar 19, 2026.
+  <br/>
+</p>
+</div>
+<div class="footer-item">
+</div>
+</div>
+</footer>
+</main>
+</div>
+</div>
+<!-- Scripts loaded after <body> so the DOM is not blocked -->
+<script defer="" src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer="" src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+<footer class="bd-footer">
+</footer>
+</body>
+</html>

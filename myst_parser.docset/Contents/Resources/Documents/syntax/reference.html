@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+
+<html data-content_root="../" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Syntax tokens" property="og:title"/>
+<meta content="website" property="og:type"/>
+<meta content="https://myst-parser.readthedocs.io/en/syntax/reference.html" property="og:url"/>
+<meta content="MyST Parser" property="og:site_name"/>
+<meta content="This page serves as a reference for the syntax that makes of MyST Markdown. Block (Multi-line) Tokens: Block tokens span multiple lines of content. They are broken down into two sections: Extended ..." property="og:description"/>
+<meta content="https://repository-images.githubusercontent.com/240151150/316bc480-cc23-11eb-96fc-4ab2f981a65d" property="og:image"/>
+<meta content="MyST Parser" property="og:image:alt"/>
+<meta content="This page serves as a reference for the syntax that makes of MyST Markdown. Block (Multi-line) Tokens: Block tokens span multiple lines of content. They are broken down into two sections: Extended ..." name="description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<title>Syntax tokens</title>
+<script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+<!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+<noscript>
+<style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+</noscript>
+<!-- Loaded before other Sphinx assets -->
+<link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../_static/pygments.css?v=8f2a1f02" rel="stylesheet" type="text/css"/>
+<link href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" rel="stylesheet" type="text/css"/>
+<link href="../_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="../_static/togglebutton.css?v=9c3e77be" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/local.css?v=75cb3a9e" rel="stylesheet" type="text/css"/>
+<!-- So that users can add custom icons -->
+<script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+<!-- Pre-loaded scripts that we'll load fully later -->
+<link as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<link as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+<script src="../_static/doctools.js?v=9bcbadda"></script>
+<script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=f281be69"></script>
+<script>let toggleHintShow = 'Click to show';</script>
+<script>let toggleHintHide = 'Click to hide';</script>
+<script>let toggleOpenOnPrint = 'true';</script>
+<script src="../_static/togglebutton.js?v=1ae7504c"></script>
+<script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+<script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
+<script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
+<script defer="defer" src="../_static/tippy/syntax/reference.cbf81e97-6691-4327-9770-dd242c5d3de0.js"></script>
+<script>DOCUMENTATION_OPTIONS.pagename = 'syntax/reference';</script>
+<link href="../_static/logo-square.svg" rel="icon"/>
+<link href="../genindex.html" rel="index" title="Index"/>
+<link href="../search.html" rel="search" title="Search"/>
+<link href="../develop/background.html" rel="next" title="Background"/>
+<link href="../develop/test_infrastructure.html" rel="prev" title="Testing Infrastructure"/>
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta content="en" name="docsearch:language"/>
+<meta content="5.0.0" name="docsearch:version"/>
+<meta content="Mar 19, 2026" name="docbuild:last-update"/>
+</meta></head>
+<body data-bs-root-margin="0px 0px -60%" data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-default-mode="" data-offset="180">
+<div class="skip-link d-print-none" id="pst-skip-link"><a href="#main-content">Skip to main content</a></div>
+<div id="pst-scroll-pixel-helper"></div>
+<button class="btn rounded-pill" id="pst-back-to-top" type="button">
+<i class="fa-solid fa-arrow-up"></i>Back to top</button>
+<dialog id="pst-search-dialog">
+<form action="../search.html" class="bd-search d-flex align-items-center" method="get">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input aria-label="Search..." autocapitalize="off" autocomplete="off" autocorrect="off" class="form-control" name="q" placeholder="Search..." spellcheck="false" type="search"/>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+</dialog>
+<div class="pst-async-banner-revealer d-none">
+<aside aria-label="Version warning" class="d-none d-print-none" id="bd-header-version-warning"></aside>
+</div>
+<header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+</header>
+<div class="bd-container">
+<div class="bd-container__inner bd-page-width">
+<dialog id="pst-primary-sidebar-modal"></dialog>
+<div class="bd-sidebar-primary bd-sidebar" id="pst-primary-sidebar">
+<div class="sidebar-header-items sidebar-primary__section">
+</div>
+<div class="sidebar-primary-items__start sidebar-primary__section">
+<div class="sidebar-primary-item">
+<a class="navbar-brand logo" href="../index.html">
+<img alt=" - Home" class="logo__image only-light" src="../_static/logo-wide.svg"/>
+<img alt=" - Home" class="logo__image only-dark pst-js-only" src="../_static/logo-wide.svg"/>
+</a></div>
+<div class="sidebar-primary-item">
+<button aria-label="Search" class="btn search-button-field search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass"></i>
+<span class="search-button__default-text">Search</span>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+<div class="sidebar-primary-item"><nav aria-label="Main" class="bd-links bd-docs-nav">
+<div class="bd-toc-item navbar-nav active">
+<ul class="nav bd-sidenav bd-sidenav__home-link">
+<li class="toctree-l1">
+<a class="reference internal" href="../index.html">
+                    🔎 Overview
+                </a>
+</li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../intro.html">🚀 Get Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../live-preview.html">⚡ Live Preview</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">✏️ Authoring</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="typography.html">Typography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="admonitions.html">Admonitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="images_and_figures.html">Images and figures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tables.html">Tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="code_and_apis.html">Source code and APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cross-referencing.html">Cross-references</a></li>
+<li class="toctree-l1"><a class="reference internal" href="math.html">Math and equations</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="organising_content.html">Organising content</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="examples/content_child1.html">Content child 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/content_child2.html">Content child 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="optional.html">Syntax Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roles-and-directives.html">Roles and Directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../docutils.html">Single Page Builds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq/index.html">FAQ</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📖 Reference</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../develop/_changelog.html">Changelog</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../develop/index.html">Contribute</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../develop/contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/architecture.html">The MyST implementation architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/test_infrastructure.html">Testing Infrastructure</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Syntax tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../develop/background.html">Background</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../apidocs/index.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.config.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.main</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.config.dc_validators.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.dc_validators</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.options</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.mdit.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.mdit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.docutils_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.sphinx_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.parse_html.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.transforms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.transforms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.html_to_nodes.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.html_to_nodes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.mathjax.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.mathjax</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.myst_refs.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.myst_refs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.main</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.inventory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.inventory</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.cli.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.cli</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.warnings_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.warnings_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.docutils_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mocking.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mocking</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+</div>
+<div class="sidebar-primary-items__end sidebar-primary__section">
+<div class="sidebar-primary-item">
+<div class="flat" data-ea-manual="true" data-ea-publisher="readthedocs" data-ea-type="readthedocs-sidebar" id="ethical-ad-placement">
+</div></div>
+</div>
+</div>
+<main class="bd-main" id="main-content" role="main">
+<div class="sbt-scroll-pixel-helper"></div>
+<div class="bd-content">
+<div class="bd-article-container">
+<div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+<div class="header-article-items__start">
+<div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle primary sidebar">
+<span class="fa-solid fa-bars"></span>
+</button></div>
+</div>
+<div class="header-article-items__end">
+<div class="header-article-item">
+<div class="article-header-buttons">
+<div class="dropdown dropdown-source-buttons">
+<button aria-expanded="false" aria-label="Source repositories" class="btn dropdown-toggle" data-bs-toggle="dropdown" type="button">
+<i class="fab fa-github"></i>
+</button>
+<ul class="dropdown-menu">
+<li><a class="btn btn-sm btn-source-repository-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="https://github.com/executablebooks/MyST-Parser" target="_blank" title="Source repository">
+<span class="btn__icon-container">
+<i class="fab fa-github"></i>
+</span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+<li><a class="btn btn-sm btn-source-edit-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="https://github.com/executablebooks/MyST-Parser/edit/master/docs/syntax/reference.md" target="_blank" title="Suggest edit">
+<span class="btn__icon-container">
+<i class="fas fa-pencil-alt"></i>
+</span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+<li><a class="btn btn-sm btn-source-issues-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="https://github.com/executablebooks/MyST-Parser/issues/new?title=Issue%20on%20page%20%2Fsyntax/reference.html&amp;body=Your%20issue%20content%20here." target="_blank" title="Open an issue">
+<span class="btn__icon-container">
+<i class="fas fa-lightbulb"></i>
+</span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="dropdown dropdown-download-buttons">
+<button aria-expanded="false" aria-label="Download this page" class="btn dropdown-toggle" data-bs-toggle="dropdown" type="button">
+<i class="fas fa-download"></i>
+</button>
+<ul class="dropdown-menu">
+<li><a class="btn btn-sm btn-download-source-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="../_sources/syntax/reference.md" target="_blank" title="Download source file">
+<span class="btn__icon-container">
+<i class="fas fa-file"></i>
+</span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+<li>
+<button class="btn btn-sm btn-download-pdf-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" onclick="window.print()" title="Print to PDF">
+<span class="btn__icon-container">
+<i class="fas fa-file-pdf"></i>
+</span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+</ul>
+</div>
+<button class="btn btn-sm btn-fullscreen-button pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" onclick="toggleFullScreen()" title="Fullscreen mode">
+<span class="btn__icon-container">
+<i class="fas fa-expand"></i>
+</span>
+</button>
+<button aria-label="Color mode" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" data-bs-placement="bottom" data-bs-title="Color mode" data-bs-toggle="tooltip">
+<i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+<i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+<i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+</button>
+<button aria-label="Search" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle secondary sidebar">
+<span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+</div>
+</div>
+</div>
+<div class="onlyprint" id="jb-print-docs-body">
+<h1>Syntax tokens</h1>
+<!-- Table of contents -->
+<div id="print-main-content">
+<div id="jb-print-toc">
+<div>
+<h2> Contents </h2>
+</div>
+<nav aria-label="Page">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#block-multi-line-tokens">Block (Multi-line) Tokens</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extended-block-tokens">Extended block tokens</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#commonmark-tokens">CommonMark tokens</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#span-inline-tokens">Span (Inline) Tokens</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extended-inline-tokens">Extended inline tokens</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#commonmark-inline-tokens">CommonMark inline tokens</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div id="searchbox"></div>
+<article class="bd-article">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Syntax tokens"></a><section class="tex2jax_ignore mathjax_ignore" id="syntax-tokens">
+<span id="id1"></span><h1>Syntax tokens<a class="headerlink" href="#syntax-tokens" title="Link to this heading">#</a></h1>
+<p>This page serves as a reference for the syntax that makes of MyST Markdown.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>For more description and explanation of MyST syntax, see the <a class="reference internal" href="typography.html"><span class="std std-doc">syntax guide</span></a>.</p>
+</div>
+<section id="block-multi-line-tokens">
+<h2>1.  Block (Multi-line) Tokens<a class="headerlink" href="#block-multi-line-tokens" title="Link to this heading">#</a></h2>
+<p>Block tokens span multiple lines of content. They are broken down into two sections:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#extended-block-tokens"><span class="std std-ref">Extended block tokens</span></a> contains <em>extra</em> tokens that are not in CommonMark.</p></li>
+<li><p><a class="reference internal" href="#commonmark-block-tokens"><span class="std std-ref">CommonMark tokens</span></a> contains CommonMark tokens that also work, for reference.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Because MyST markdown was inspired by functionality that exists in reStructuredText,
+we have shown equivalent rST syntax for many MyST markdown features below.</p>
+</div>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Extended block tokens"></a><section id="extended-block-tokens">
+<span id="id2"></span><h3>1.1.  Extended block tokens<a class="headerlink" href="#extended-block-tokens" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 20.0%"/>
+<col style="width: 40.0%"/>
+<col style="width: 40.0%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Token</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>FrontMatter</p></td>
+<td><p>A YAML block at the start of the document enclosed by <code class="docutils literal notranslate"><span class="pre">---</span></code></p></td>
+<td><div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nn">---</span>
+<span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value</span>
+<span class="nn">---</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Directives</p></td>
+<td><p>enclosed in 3 or more backticks followed by the directive name wrapped
+in curly brackets <code class="docutils literal notranslate"><span class="pre">{}</span></code>. See <a class="reference internal" href="roles-and-directives.html#syntax-directives"><span class="std std-ref">Directives - a block-level extension point</span></a> for more details.</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span>```{directive}
+:option: value
+
+content
+```
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Math</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">$$</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">\[</span></code>…<code class="docutils literal notranslate"><span class="pre">\]</span></code> characters wrapping multi-line math, or even direct <a class="reference external" href="https://ctan.org/pkg/amsmath">amsmath</a> LaTeX equations (optional).
+See <a class="reference internal" href="optional.html#syntax-math"><span class="std std-ref">Math shortcuts</span></a> for more information.</p></td>
+<td><div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="sb">$$</span>
+<span class="nb">a</span><span class="o">=</span><span class="m">1</span>
+<span class="s">$$</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Table</p></td>
+<td><p>Standard markdown table style, with pipe separation.</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span>| a    | b    |
+| :--- | ---: |
+| c    | d    |
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>LineComment</p></td>
+<td><p>A commented line. See <a class="reference internal" href="typography.html#syntax-comments"><span class="std std-ref">Comments</span></a> for more information.</p></td>
+<td><div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="c">% this is a comment</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>BlockBreak</p></td>
+<td><p>Define blocks of text. See <a class="reference internal" href="typography.html#syntax-blockbreaks"><span class="std std-ref">Thematic breaks</span></a> for more information.</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span>+++ {"meta": "data"}
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Footnote</p></td>
+<td><p>A definition for a referencing footnote, that is placed at the bottom of the document.
+See <a class="reference internal" href="typography.html#syntax-footnotes"><span class="std std-ref">Footnotes</span></a> for more details.</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span>[<span class="nl">^ref</span>]: <span class="na">Some footnote text</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Admonitions (optional)</p></td>
+<td><p>An alternative approach for admonition style directives only, which has the benefit of allowing the content to be rendered in standard markdown editors.
+See <a class="reference internal" href="optional.html#syntax-admonitions"><span class="std std-ref">admonition directives</span></a> for more details.</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span>:::{note}
+<span class="ge">*content*</span>
+:::
+</pre></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="commonmark-tokens">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/CommonMark tokens"></a><span id="commonmark-block-tokens"></span><h3>1.2.  CommonMark tokens<a class="headerlink" href="#commonmark-tokens" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 20.0%"/>
+<col style="width: 40.0%"/>
+<col style="width: 40.0%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Token</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HTMLBlock</p></td>
+<td><p>Any valid HTML (rendered in HTML output only)</p></td>
+<td><div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>some text<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>BlockCode</p></td>
+<td><p>indented text (4 spaces or a tab)</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span>    included as literal <span class="ge">*text*</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Heading</p></td>
+<td><p>Level 1-6 headings, denoted by number of <code class="docutils literal notranslate"><span class="pre">#</span></code></p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span><span class="gu">### Heading level 3</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>SetextHeading</p></td>
+<td><p>Underlined header (using multiple <code class="docutils literal notranslate"><span class="pre">=</span></code> or <code class="docutils literal notranslate"><span class="pre">-</span></code>)</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span><span class="gh">Header</span>
+<span class="gh">======</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Quote</p></td>
+<td><p>Quoted text</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span><span class="k">&gt; </span><span class="ge">this is a quote</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>CodeFence</p></td>
+<td><p>Enclosed in 3 or more <code class="docutils literal notranslate"><span class="pre">`</span></code> or <code class="docutils literal notranslate"><span class="pre">~</span></code> with an optional language name.
+See <a class="reference internal" href="code_and_apis.html#syntax-code-blocks"><span class="std std-ref">Source code and APIs</span></a> for more information.</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span><span class="sb">```python</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'this is python'</span><span class="p">)</span>
+<span class="sb">```</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>ThematicBreak</p></td>
+<td><p>Creates a horizontal line in the output</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span>---
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>List</p></td>
+<td><p>bullet points or enumerated.</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span><span class="k">-</span><span class="w"> </span>item
+<span class="w">  </span><span class="k">-</span><span class="w"> </span>nested item
+<span class="k">1.</span> numbered item
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>LinkDefinition</p></td>
+<td><p>A substitution for an inline link, which can have a reference target (no spaces), and an optional title (in <code class="docutils literal notranslate"><span class="pre">"</span></code>)</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span>[<span class="nl">key</span>]: <span class="na">https://www.google.com "a title"</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Paragraph</p></td>
+<td><p>General inline text</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span>any <span class="ge">*text*</span>
+</pre></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="span-inline-tokens">
+<h2>2.  Span (Inline) Tokens<a class="headerlink" href="#span-inline-tokens" title="Link to this heading">#</a></h2>
+<p>Span (or inline) tokens are defined on a single line of content. They are broken down into two
+sections below:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#extended-span-tokens"><span class="std std-ref">Extended inline tokens</span></a> contains <em>extra</em> tokens that are not in CommonMark.</p></li>
+<li><p><a class="reference internal" href="#commonmark-span-tokens"><span class="std std-ref">CommonMark inline tokens</span></a> contains CommonMark tokens that also work, for reference.</p></li>
+</ul>
+<section id="extended-inline-tokens">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Extended inline tokens"></a><span id="extended-span-tokens"></span><h3>2.1.  Extended inline tokens<a class="headerlink" href="#extended-inline-tokens" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 20.0%"/>
+<col style="width: 40.0%"/>
+<col style="width: 40.0%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Token</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Role</p></td>
+<td><p>See <a class="reference internal" href="roles-and-directives.html#syntax-roles"><span class="std std-ref">Roles - an in-line extension point</span></a> for more information.</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span>{rolename}`interpreted text`
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Target</p></td>
+<td><p>Precedes element to target, e.g. header. See
+<a class="reference internal" href="cross-referencing.html#syntax-targets"><span class="std std-ref">Creating explicit targets</span></a> for more information.</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span>(target)=
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Math</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">$</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">\(</span></code>…<code class="docutils literal notranslate"><span class="pre">\)</span></code> enclosed math. See
+<a class="reference internal" href="optional.html#syntax-math"><span class="std std-ref">Math shortcuts</span></a> for more information.</p></td>
+<td><div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="s">$</span><span class="nb">a</span><span class="o">=</span><span class="m">1</span><span class="s">$</span> or <span class="sb">$$</span><span class="nb">a</span><span class="o">=</span><span class="m">1</span><span class="s">$$</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>FootReference</p></td>
+<td><p>Reference a footnote. See <a class="reference internal" href="typography.html#syntax-footnotes"><span class="std std-ref">Footnotes</span></a> for more details.</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span>[^abc]
+</pre></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="commonmark-inline-tokens">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/CommonMark inline tokens"></a><span id="commonmark-span-tokens"></span><h3>2.2.  CommonMark inline tokens<a class="headerlink" href="#commonmark-inline-tokens" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 20.0%"/>
+<col style="width: 40.0%"/>
+<col style="width: 40.0%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Token</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HTMLSpan</p></td>
+<td><p>Any valid HTML (rendered in HTML output only)</p></td>
+<td><div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>some text<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>EscapeSequence</p></td>
+<td><p>Escaped symbols (to avoid them being interpreted as other syntax elements)</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span>\*
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>AutoLink</p></td>
+<td><p>Link that is shown in final output</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span>&lt;http://www.google.com&gt;
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>InlineCode</p></td>
+<td><p>Literal text</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span><span class="sb">`a=1`</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>LineBreak</p></td>
+<td><p>Soft or hard (ends with spaces or backslash)</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span>A hard break\
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Image</p></td>
+<td><p>Link to an image.
+You can also use HTML syntax, to include image size etc, <a class="reference internal" href="optional.html#syntax-images"><span class="std std-ref">see here</span></a> for details</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span>![<span class="nt">alt</span>](<span class="na">src "title"</span>)
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Link</p></td>
+<td><p>Reference <code class="docutils literal notranslate"><span class="pre">LinkDefinitions</span></code>. See <a class="reference internal" href="cross-referencing.html#syntax-referencing"><span class="std std-ref">Cross-references</span></a> for more details.</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span>[<span class="nt">text</span>](<span class="na">target "title"</span>) or [<span class="nt">text</span>][<span class="nl">key</span>]
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Strong</p></td>
+<td><p>Bold text</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span><span class="gs">**strong**</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Emphasis</p></td>
+<td><p>Italic text</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span><span class="ge">*emphasis*</span>
+</pre></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RawText</p></td>
+<td><p>Any text</p></td>
+<td><div class="highlight-md notranslate"><div class="highlight"><pre><span></span>any text
+</pre></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</section>
+</article>
+<footer class="prev-next-footer d-print-none">
+<div class="prev-next-area">
+<a class="left-prev" href="../develop/test_infrastructure.html" title="previous page">
+<i class="fa-solid fa-angle-left"></i>
+<div class="prev-next-info">
+<p class="prev-next-subtitle">previous</p>
+<p class="prev-next-title">Testing Infrastructure</p>
+</div>
+</a>
+<a class="right-next" href="../develop/background.html" title="next page">
+<div class="prev-next-info">
+<p class="prev-next-subtitle">next</p>
+<p class="prev-next-title">Background</p>
+</div>
+<i class="fa-solid fa-angle-right"></i>
+</a>
+</div>
+</footer>
+</div>
+<dialog id="pst-secondary-sidebar-modal"></dialog>
+<div class="bd-sidebar-secondary bd-toc" id="pst-secondary-sidebar"><div class="sidebar-secondary-items sidebar-secondary__inner">
+<div class="sidebar-secondary-item"><div class="page-toc tocsection onthispage" id="pst-page-navigation-heading-2">
+<i class="fa-solid fa-list"></i> Contents
+  </div>
+<nav aria-labelledby="pst-page-navigation-heading-2" class="page-toc" id="pst-page-toc-nav">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#block-multi-line-tokens">Block (Multi-line) Tokens</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extended-block-tokens">Extended block tokens</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#commonmark-tokens">CommonMark tokens</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#span-inline-tokens">Span (Inline) Tokens</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extended-inline-tokens">Extended inline tokens</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#commonmark-inline-tokens">CommonMark inline tokens</a></li>
+</ul>
+</li>
+</ul>
+</nav></div>
+</div></div>
+</div>
+<footer class="bd-footer-content">
+<div class="bd-footer-content__inner container">
+<div class="footer-item">
+<p class="component-author">
+By Executable Book Project
+</p>
+</div>
+<div class="footer-item">
+<p class="copyright">
+    
+      © Copyright 2026, Executable Book Project.
+      <br/>
+</p>
+</div>
+<div class="footer-item">
+<p class="last-updated">
+  Last updated on Mar 19, 2026.
+  <br/>
+</p>
+</div>
+<div class="footer-item">
+</div>
+</div>
+</footer>
+</main>
+</div>
+</div>
+<!-- Scripts loaded after <body> so the DOM is not blocked -->
+<script defer="" src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer="" src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+<footer class="bd-footer">
+</footer>
+</body>
+</html>

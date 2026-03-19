@@ -1,0 +1,1851 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Changelog" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://myst-parser.readthedocs.io/en/develop/_changelog.html" />
+<meta property="og:site_name" content="MyST Parser" />
+<meta property="og:description" content="5.0.0 - 2026-01-15: This release significantly bumps the supported versions of core dependencies: ‼️ Breaking Changes: This release updates the minimum supported versions: Python:&gt;=3.11(dropped ..." />
+<meta property="og:image" content="https://repository-images.githubusercontent.com/240151150/316bc480-cc23-11eb-96fc-4ab2f981a65d" />
+<meta property="og:image:alt" content="MyST Parser" />
+<meta name="description" content="5.0.0 - 2026-01-15: This release significantly bumps the supported versions of core dependencies: ‼️ Breaking Changes: This release updates the minimum supported versions: Python:&gt;=3.11(dropped ..." />
+<meta name="twitter:card" content="summary_large_image">
+
+    <title>Changelog</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/local.css?v=75cb3a9e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=1ae7504c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
+    <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
+    <script defer="defer" src="../_static/tippy/develop/_changelog.2074375b-c871-4ede-b87b-e0118f1583f7.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'develop/_changelog';</script>
+    <link rel="icon" href="../_static/logo-square.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Contribute" href="index.html" />
+    <link rel="prev" title="FAQ" href="../faq/index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="5.0.0" />
+    <meta name="docbuild:last-update" content="Mar 19, 2026"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-wide.svg" class="logo__image only-light" alt=" - Home"/>
+    <img src="../_static/logo-wide.svg" class="logo__image only-dark pst-js-only" alt=" - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    🔎 Overview
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../intro.html">🚀 Get Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../live-preview.html">⚡ Live Preview</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">✏️ Authoring</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../syntax/typography.html">Typography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/admonitions.html">Admonitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/images_and_figures.html">Images and figures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/tables.html">Tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/code_and_apis.html">Source code and APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/cross-referencing.html">Cross-references</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/math.html">Math and equations</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../syntax/organising_content.html">Organising content</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../syntax/examples/content_child1.html">Content child 1</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../syntax/examples/content_child2.html">Content child 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/optional.html">Syntax Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/roles-and-directives.html">Roles and Directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../docutils.html">Single Page Builds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq/index.html">FAQ</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📖 Reference</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Changelog</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="index.html">Contribute</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">The MyST implementation architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="test_infrastructure.html">Testing Infrastructure</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/reference.html">Syntax tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="background.html">Background</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../apidocs/index.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.config.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.main</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.config.dc_validators.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.dc_validators</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.options</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.mdit.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.mdit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.docutils_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.sphinx_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.parse_html.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.transforms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.transforms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.html_to_nodes.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.html_to_nodes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.mathjax.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.mathjax</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.myst_refs.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.myst_refs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.main</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.inventory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.inventory</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.cli.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.cli</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.warnings_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.warnings_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.docutils_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mocking.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mocking</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/MyST-Parser" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/MyST-Parser/edit/master/docs/develop/_changelog.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/MyST-Parser/issues/new?title=Issue%20on%20page%20%2Fdevelop/_changelog.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/develop/_changelog.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Changelog</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">5.0.0 - 2026-01-15</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">‼️ Breaking Changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dependency-upgrades">⬆️ Dependency Upgrades</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#improvements">👌 Improvements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation">📚 Documentation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#internal-maintenance">🔧 Internal / Maintenance</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">4.0.1 - 2025-02-12</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">4.0.0 - 2024-08-05</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">3.0.1 - 2024-04-28</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bug-fixes">🐛 Bug Fixes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">3.0.0 - 2024-04-23</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#upgraded-dependencies">Upgraded dependencies</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Improvements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#internal">Internal</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Documentation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">2.0.0 - 2023-06-13</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">1.0.0 - 2023-03-07</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">0.19.2 - 2023-03-02</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">0.19.1 - 2023-03-07</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">0.19.0 - 2023-03-01</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rewritten-documentation">📚 Rewritten documentation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#add-sphinx-6-support-drop-sphinx-4">⬆️ Add Sphinx 6 support, drop Sphinx 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extended-docutils-single-page-support">📄 Extended docutils (single-page) support</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extended-markdown-links">🔗 Extended Markdown links</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#attributes-syntax"><code class="docutils literal notranslate"><span class="pre">{}</span></code> Attributes syntax</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#miscellaneous-improvements">👌 Miscellaneous improvements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-contributions">Additional contributions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">0.18.1 - 2022-27-09</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">0.18.0 - 2022-06-07</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">Breaking changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#key-prs">Key PRs</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">0.17.2 - 2022-04-17</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">0.17.1 - 2022-04-15</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">0.17.0 - 2022-02-11</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#markdown-link-resolution-improvements">‼️ Markdown link resolution improvements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dollarmath-is-now-disabled-by-default">‼️ Dollarmath is now disabled by default</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#drop-python-3-6-support">⬆️ Drop Python 3.6 support</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#add-the-strikethrough-extension-and-myst-gfm-only-configuration">✨ Add the <code class="docutils literal notranslate"><span class="pre">strikethrough</span></code> extension and <code class="docutils literal notranslate"><span class="pre">myst_gfm_only</span></code> configuration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#add-myst-title-to-header-configuration">✨ Add <code class="docutils literal notranslate"><span class="pre">myst_title_to_header</span></code> configuration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#internal-improvements">👌 Internal improvements</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">0.16.1 - 2021-12-16</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">0.16.0 - 2021-12-06</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#upgrade-of-markdown-parser">Upgrade of Markdown parser</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#improvements-for-docutils-only-use">Improvements for Docutils-only use</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#include-myst-files-in-rst-files">Include MyST files in RST files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#addition-of-the-fieldlist-syntax-extension">Addition of the <code class="docutils literal notranslate"><span class="pre">fieldlist</span></code> syntax extension</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#improvements-to-table-rendering">Improvements to table rendering</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pull-requests">Pull Requests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new-contributors">New Contributors</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">0.15.2 - 2021-08-26</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">0.15.1 - 2021-06-18</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">0.15.0 - 2021-06-13</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#upgraded-to-sphinx-v4">Upgraded to <code class="docutils literal notranslate"><span class="pre">sphinx</span></code> v4 ⬆️</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed-mathjax-handling">Changed MathJax handling ♻️</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#set-url-scheme-defaults">Set URL scheme defaults ‼️</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added-myst-heading-slug-func-option">Added <code class="docutils literal notranslate"><span class="pre">myst_heading_slug_func</span></code> option 👌</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">0.14.0 - 2021-05-04</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#upgrade-to-markdown-it-py-v1-0">Upgrade to <code class="docutils literal notranslate"><span class="pre">markdown-it-py</span></code> v1.0 ⬆️</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">New Features ✨</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#remove-v0-13-deprecations">Remove v0.13 deprecations ‼️</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fix-extraction-of-nested-footnotes">Fix extraction of nested footnotes 🐛</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">0.13.7 - 2021-04-25</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">0.13.6 - 2021-04-10</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">0.13.5 - 2021-02-15</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">0.13.3 - 2021-01-20</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">0.13.2 - 2021-01-20</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">0.13.1 - 2020-12-31</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">0.13.0 - 2020-12-18</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deprecations">🗑 Deprecations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new">✨ New</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id33">👌 Improvements</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id34">0.12.10 - 2020-09-21</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id35">0.12.9 - 2020-09-08</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id36">0.12.7 - 2020-08-31</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id37">0.12.5 - 2020-08-28</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id38">0.12.4 - 2020-08-27</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id39">0.12.3 - 2020-08-26</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id40">0.12.2 - 2020-08-25</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id41">0.12.1 - 2020-08-19</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id42">0.12.0 - 2020-08-19</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking">‼️ BREAKING</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#improved">Improved 👌</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id43">0.11.2 - 2020-07-13</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added ✨</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id44">Improved 👌</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id45">0.11.1 - 2020-07-12</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fix">Fix</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id46">0.11.0 - 2020-07-12</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id47">Added ✨</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id48">Breaking ‼️</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id49">0.10.0 - 2020-07-08</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id50">Improved 👌</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#contributors-to-this-release">Contributors to this release</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#past-releases">Past Releases</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#contributors">Contributors</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="changelog">
+<h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">#</a></h1>
+<section id="id1">
+<h2>1.&nbsp;&nbsp;5.0.0 - 2026-01-15<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>This release significantly bumps the supported versions of core dependencies:</p>
+<section id="breaking-changes">
+<h3>1.1.&nbsp;&nbsp;‼️ Breaking Changes<a class="headerlink" href="#breaking-changes" title="Link to this heading">#</a></h3>
+<p>This release updates the minimum supported versions:</p>
+<ul class="simple">
+<li><p><strong>Python</strong>: <code class="docutils literal notranslate"><span class="pre">&gt;=3.11</span></code> (dropped Python 3.10, tests up to 3.14)</p></li>
+<li><p><strong>Sphinx</strong>: <code class="docutils literal notranslate"><span class="pre">&gt;=8,&lt;10</span></code> (dropped Sphinx 7, added Sphinx 9)</p></li>
+<li><p><strong>Docutils</strong>: <code class="docutils literal notranslate"><span class="pre">&gt;=0.20,&lt;0.23</span></code> (dropped docutils 0.19, added docutils 0.22)</p></li>
+<li><p><strong>markdown-it-py</strong>: <code class="docutils literal notranslate"><span class="pre">~=4.0</span></code> (upgraded from v3)</p></li>
+</ul>
+</section>
+<section id="dependency-upgrades">
+<h3>1.2.&nbsp;&nbsp;⬆️ Dependency Upgrades<a class="headerlink" href="#dependency-upgrades" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>⬆️ Upgrade to markdown-it-py v4 by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/1060#">PR #1060</a></p></li>
+<li><p>⬆️ Drop Python 3.10 and Sphinx 7 by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/1059#">PR #1059</a></p></li>
+<li><p>⬆️ Drop docutils 0.19 by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/1061#">PR #1061</a></p></li>
+<li><p>⬆️ Add support for Python 3.14 by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/1075#">PR #1075</a></p></li>
+<li><p>⬆️ Support Sphinx v9 by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/1076#">PR #1076</a></p></li>
+<li><p>⬆️ Allow docutils 0.22 by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/1084#">PR #1084</a></p></li>
+</ul>
+</section>
+<section id="improvements">
+<h3>1.3.&nbsp;&nbsp;👌 Improvements<a class="headerlink" href="#improvements" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>👌 Improve generation of meta nodes by <a class="github reference external" href="https://github.com/AA-Turner">&#64;AA-Turner</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/1080#">PR #1080</a></p></li>
+</ul>
+</section>
+<section id="documentation">
+<h3>1.4.&nbsp;&nbsp;📚 Documentation<a class="headerlink" href="#documentation" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>📚 Fix typo in <a class="reference external" href="http://tables.md">tables.md</a> by <a class="github reference external" href="https://github.com/electricalgorithm">&#64;electricalgorithm</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/1034#">PR #1034</a></p></li>
+<li><p>📚 Fix minor typo in <code class="docutils literal notranslate"><span class="pre">cross-referencing.md</span></code> by <a class="github reference external" href="https://github.com/krassowski">&#64;krassowski</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/1036#">PR #1036</a></p></li>
+</ul>
+</section>
+<section id="internal-maintenance">
+<h3>1.5.&nbsp;&nbsp;🔧 Internal / Maintenance<a class="headerlink" href="#internal-maintenance" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>🔧 Update pre-commit by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/1058#">PR #1058</a></p></li>
+<li><p>🔧 Add <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/1083#">PR #1083</a></p></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="reference external" href="https://github.com/executablebooks/MyST-Parser/compare/v4.0.1...v5.0.0">v4.0.1…v5.0.0</a></p>
+</section>
+</section>
+<section id="id2">
+<h2>2.&nbsp;&nbsp;4.0.1 - 2025-02-12<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>🔧 Minor fix for Sphinx 8.2 compatibility (in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/1013#">PR #1013</a>)</p>
+</section>
+<section id="id3">
+<h2>3.&nbsp;&nbsp;4.0.0 - 2024-08-05<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>This release bumps the supported versions of:</p>
+<ul class="simple">
+<li><p>Python to <code class="docutils literal notranslate"><span class="pre">3.10</span></code> and greater</p></li>
+<li><p>Sphinx to <code class="docutils literal notranslate"><span class="pre">&gt;=7,&lt;9</span></code></p></li>
+<li><p>Docutils to <code class="docutils literal notranslate"><span class="pre">&gt;=0.19,&lt;0.22</span></code></p></li>
+</ul>
+<p>Additionally, footnotes are now parsed similar to the corresponding reStructuredText, in that resolution (between definitions and references) and ordering is now deferred to transforms on the doctree (in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/931#">PR #931</a>).</p>
+<p>This allows for the proper interaction with other docutils/sphinx transforms, including those that perform translations,
+and logging of warnings for duplicate/unreferenced footnote definitions and also for footnote references with no definitions.</p>
+<p>See the <a class="reference internal" href="../syntax/typography.html#syntax-footnotes"><span class="std std-ref">footnotes guide</span></a> for more information.</p>
+<p><strong>Full Changelog</strong>: <a class="reference external" href="https://github.com/executablebooks/MyST-Parser/compare/v3.0.1...v4.0.0">v3.0.1…v4.0.0</a></p>
+</section>
+<section id="id4">
+<h2>4.&nbsp;&nbsp;3.0.1 - 2024-04-28<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="bug-fixes">
+<h3>4.1.&nbsp;&nbsp;🐛 Bug Fixes<a class="headerlink" href="#bug-fixes" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Account for the final directive option having an empty value, by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/924#">PR #924</a></p></li>
+<li><p>Re-allow indented directive option blocks, by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/925#">PR #925</a></p></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="reference external" href="https://github.com/executablebooks/MyST-Parser/compare/v3.0.0...v3.0.1">v3.0.0…v3.0.1</a></p>
+</section>
+</section>
+<section id="id5">
+<h2>5.&nbsp;&nbsp;3.0.0 - 2024-04-23<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="upgraded-dependencies">
+<h3>5.1.&nbsp;&nbsp;Upgraded dependencies<a class="headerlink" href="#upgraded-dependencies" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>⬆️ Add support for Python 3.12 by <a class="github reference external" href="https://github.com/hugovk">&#64;hugovk</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/848#">PR #848</a></p></li>
+<li><p>⬆️ Update docutils requirement from &gt;=0.16,&lt;0.21 to &gt;=0.18,&lt;0.22 by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/916#">PR #916</a></p></li>
+</ul>
+</section>
+<section id="new-features">
+<h3>5.2.&nbsp;&nbsp;New features<a class="headerlink" href="#new-features" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>✨ Allow for use of the <code class="docutils literal notranslate"><span class="pre">line-block</span></code> directive by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/900#">PR #900</a></p></li>
+<li><p>✨ Emits sphinx include-read event by <a class="github reference external" href="https://github.com/sumezulike">&#64;sumezulike</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/887#">PR #887</a></p></li>
+</ul>
+</section>
+<section id="id6">
+<h3>5.3.&nbsp;&nbsp;Improvements<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>👌 Nested parse attribution in <code class="docutils literal notranslate"><span class="pre">attr_block</span></code> by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/831#">PR #831</a></p></li>
+<li><p>👌 Directive option parsing by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in &lt;gh-pr:796</p></li>
+<li><p>👌 Improve directive parsing warnings by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/893#">PR #893</a></p></li>
+<li><p>👌 Allow for opening external links in new tabs (#856) by <a class="github reference external" href="https://github.com/marjus45">&#64;marjus45</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/857#">PR #857</a></p></li>
+</ul>
+</section>
+<section id="internal">
+<h3>5.4.&nbsp;&nbsp;Internal<a class="headerlink" href="#internal" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>🔧 Replace black, isort, pyupgrade with ruff formatter by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/833#">PR #833</a></p></li>
+<li><p>🔧 remove redundant mypy config by <a class="github reference external" href="https://github.com/danieleades">&#64;danieleades</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/866#">PR #866</a></p></li>
+<li><p>🔧 Add additional Ruff lints (and fix issues) by <a class="github reference external" href="https://github.com/danieleades">&#64;danieleades</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/862#">PR #862</a></p></li>
+<li><p>🔧 mypy- disallow ‘any generics’ by <a class="github reference external" href="https://github.com/danieleades">&#64;danieleades</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/865#">PR #865</a></p></li>
+<li><p>🔧 Fix docutils deprecation in option parsing by <a class="github reference external" href="https://github.com/agoose77">&#64;agoose77</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/842#">PR #842</a></p></li>
+</ul>
+</section>
+<section id="id7">
+<h3>5.5.&nbsp;&nbsp;Documentation<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>📚 Fix a broken link in <a class="reference external" href="http://configuration.md">configuration.md</a> by <a class="github reference external" href="https://github.com/zupo">&#64;zupo</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/907#">PR #907</a></p></li>
+<li><p>📚 Add linkify dependency to contributing docs. by <a class="github reference external" href="https://github.com/jhcole">&#64;jhcole</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/792#">PR #792</a></p></li>
+<li><p>📚 Fix the double <code class="docutils literal notranslate"><span class="pre">used</span></code> in docs/syntax/math.md by <a class="github reference external" href="https://github.com/ice-tong">&#64;ice-tong</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/810#">PR #810</a></p></li>
+<li><p>📚 Also add linkify to pip install command in README by <a class="github reference external" href="https://github.com/n-peugnet">&#64;n-peugnet</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/851#">PR #851</a></p></li>
+<li><p>📚 Fix the code section title in live preview by <a class="github reference external" href="https://github.com/BoboTiG">&#64;BoboTiG</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/875#">PR #875</a></p></li>
+<li><p>📚 Fix admonition example by <a class="github reference external" href="https://github.com/72757373656c6c">&#64;72757373656c6c</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/904#">PR #904</a></p></li>
+<li><p>📚 Fix url for jupyter book gallery by <a class="github reference external" href="https://github.com/72757373656c6c">&#64;72757373656c6c</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/905#">PR #905</a></p></li>
+<li><p>📚 Update theme version by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/918#">PR #918</a></p></li>
+<li><p>📚 Fix typo by <a class="github reference external" href="https://github.com/blakeNaccarato">&#64;blakeNaccarato</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/911#">PR #911</a></p></li>
+<li><p>📚 Fix architecture typo (#855) by <a class="github reference external" href="https://github.com/72757373656c6c">&#64;72757373656c6c</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/910#">PR #910</a></p></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="reference external" href="https://github.com/executablebooks/MyST-Parser/compare/v2.0.0...v3.0.0">v2.0.0…v3.0.0</a></p>
+</section>
+</section>
+<section id="id8">
+<h2>6.&nbsp;&nbsp;2.0.0 - 2023-06-13<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<p>This release primarily updates core myst-parser dependencies,
+with some minor changes to parsing behaviour:</p>
+<ul class="simple">
+<li><p>⬆️ UPGRADE: <code class="docutils literal notranslate"><span class="pre">markdown-it-py</span></code> to v3 (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/773#">PR #773</a>)</p>
+<ul>
+<li><p>This is mainly a non-breaking change, fixing some edge cases in parsing</p></li>
+<li><p>See: <a class="github reference external" href="https://github.com/executablebooks/markdown-it-py/releases/tag/v3.0.0">executablebooks/markdown-it-py</a>
+and <a class="github reference external" href="https://github.com/executablebooks/mdit-py-plugins/releases/tag/v0.4.0">executablebooks/mdit-py-plugins</a></p></li>
+</ul>
+</li>
+<li><p>⬆️ UPGRADE: <code class="docutils literal notranslate"><span class="pre">linkify-it-py</span></code> to v2 (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/675#">PR #675</a>)</p>
+<ul>
+<li><p>Also fixes some edge cases in parsing</p></li>
+<li><p>See: <a class="github reference external" href="https://github.com/tsutsu3/linkify-it-py/blob/main/CHANGELOG.md">tsutsu3/linkify-it-py</a></p></li>
+</ul>
+</li>
+<li><p>⬆️ UPGRADE: Add support for <code class="docutils literal notranslate"><span class="pre">docutils</span></code> v0.20 (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/775#">PR #775</a>)</p>
+<ul>
+<li><p>No significant changes, see <a class="reference external" href="https://docutils.sourceforge.io/RELEASE-NOTES.html#release-0-20-2023-05-04">https://docutils.sourceforge.io/RELEASE-NOTES.html#release-0-20-2023-05-04</a></p></li>
+</ul>
+</li>
+<li><p>⬆️ UPGRADE: Add support for <code class="docutils literal notranslate"><span class="pre">sphinx</span></code> v7, and remove v5 support (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/776#">PR #776</a>)</p>
+<ul>
+<li><p>No significant changes, see <a class="reference external" href="https://www.sphinx-doc.org/en/master/changes/index.html">https://www.sphinx-doc.org/en/master/changes/index.html</a></p></li>
+</ul>
+</li>
+<li><p>⬆️ UPGRADE: Remove Python 3.7 support and add testing for Python 3.11 (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/772#">PR #772</a>)</p></li>
+<li><p>👌 Improve default slug generation for heading anchors, thanks to <a class="github reference external" href="https://github.com/Cimbali">&#64;Cimbali</a> (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/777#">PR #777</a>)</p>
+<ul>
+<li><p>This change makes the slug generation closer to GitHub, in that, starting/ending whitespace will not be stripped.
+For example, <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">`</span> <span class="pre">a`</span> <span class="pre">b</span> <span class="pre">`c</span> <span class="pre">`</span> </code> will now correctly create the slug <code class="docutils literal notranslate"><span class="pre">-a-b-c-</span></code> and not <code class="docutils literal notranslate"><span class="pre">a-b-c</span></code></p></li>
+</ul>
+</li>
+<li><p>👌 IMPROVE: Substitution extension (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/777#">PR #777</a>)</p>
+<ul>
+<li><p>Allow any value type (including dict, list, datetime) and emit a <code class="docutils literal notranslate"><span class="pre">myst.substitution</span></code> warning for errors in resolving the substitution content.</p></li>
+</ul>
+</li>
+<li><p>🧪 Introduce a gate/check GHA job, thanks to <a class="github reference external" href="https://github.com/webknjaz">&#64;webknjaz</a> (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/635#">PR #635</a>)</p></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="reference external" href="https://github.com/executablebooks/MyST-Parser/compare/v1.0.0...v2.0.0">v1.0.0…v2.0.0</a></p>
+</section>
+<section id="id9">
+<h2>7.&nbsp;&nbsp;1.0.0 - 2023-03-07<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<p>🎉 <strong>MyST-Parser 1.0.0</strong> 🎉</p>
+<p>This changes absolutely nothing in the code, or about the maintenance/release policy of this project.
+But it does feel about time 😄</p>
+</section>
+<section id="id10">
+<h2>8.&nbsp;&nbsp;0.19.2 - 2023-03-02<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<p>✨ NEW: Add myst_fence_as_directive config (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/742#">PR #742</a>)</p>
+<p>Setting the following config, for example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">extensions</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;myst_parser&quot;</span><span class="p">,</span> <span class="s2">&quot;sphinxcontrib.mermaid&quot;</span><span class="p">]</span>
+<span class="n">myst_fence_as_directive</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;mermaid&quot;</span><span class="p">]</span>
+<span class="c1"># optional to use directive options</span>
+<span class="n">myst_enable_extensions</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;attrs_block&quot;</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>allows for one to write:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>{caption=&quot;My caption&quot;}
+{alt=&quot;HTML alt&quot; align=center}
+<span class="sb">```mermaid</span>
+<span class="s">graph LR</span>
+<span class="s">a --&gt; b</span>
+<span class="sb">```</span>
+</pre></div>
+</div>
+<p>and have interoperable rendering with tools like GitHub.</p>
+<p>🎉 New contributors:</p>
+<ul class="simple">
+<li><p>📚 Add <code class="docutils literal notranslate"><span class="pre">html_last_updated_fmt</span> <span class="pre">=</span> <span class="pre">&quot;&quot;</span></code> to <a class="reference external" href="http://conf.py">conf.py</a> to fix documentation footer, thanks to <a class="github reference external" href="https://github.com/jeanas">&#64;jeanas</a> (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/691#">PR #691</a>)</p></li>
+<li><p>📚 Fix the sphinx-design example, thanks to <a class="github reference external" href="https://github.com/recfab">&#64;recfab</a> (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/738#">PR #738</a>)</p></li>
+</ul>
+</section>
+<section id="id11">
+<h2>9.&nbsp;&nbsp;0.19.1 - 2023-03-07<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<p>🐛 FIX <code class="docutils literal notranslate"><span class="pre">NoURI</span></code> error in doc reference resolution, for texinfo builds (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/734#">PR #734</a>)</p>
+</section>
+<section id="id12">
+<h2>10.&nbsp;&nbsp;0.19.0 - 2023-03-01<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
+<p>This release brings a number of exciting new features, improvements, and upgrades 🎉</p>
+<p>Full Changelog: <a class="reference external" href="https://github.com/executablebooks/MyST-Parser/compare/v0.18.1...v0.19.0">v0.18.1…v0.19.0</a></p>
+<section id="rewritten-documentation">
+<h3>10.1.&nbsp;&nbsp;📚 Rewritten documentation<a class="headerlink" href="#rewritten-documentation" title="Link to this heading">#</a></h3>
+<p>The documentation has been almost completely rewritten,
+with a clearer structure, many more examples, rich hover tips, and a new live preview page (powered by <a class="reference external" href="https://pyscript.readthedocs.io/">pyscript</a>, <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/717#">PR #717</a>).</p>
+<p>The code base API is also now fully documented by <a class="reference external" href="https://sphinx-autodoc2.readthedocs.io/">sphinx-autodoc2</a>, which even allows for MyST docstrings! (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/704#">PR #704</a>).</p>
+</section>
+<section id="add-sphinx-6-support-drop-sphinx-4">
+<h3>10.2.&nbsp;&nbsp;⬆️ Add Sphinx 6 support, drop Sphinx 4<a class="headerlink" href="#add-sphinx-6-support-drop-sphinx-4" title="Link to this heading">#</a></h3>
+<p>The code base has been updated to support sphinx v6, and is no longer tested against sphinx v4 (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/664#">PR #664</a>)</p>
+</section>
+<section id="extended-docutils-single-page-support">
+<h3>10.3.&nbsp;&nbsp;📄 Extended docutils (single-page) support<a class="headerlink" href="#extended-docutils-single-page-support" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">docutils</span></code> parser now supports many more features, and improvements to support live previews:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">myst_suppress_warnings</span></code> option added, mirroring Sphinx, to suppress MyST warnings (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/655#">PR #655</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst_meta_html</span></code> and <code class="docutils literal notranslate"><span class="pre">myst_substitutions</span></code> options are now supported (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/672#">PR #672</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst_heading_anchors</span></code> option is now supported (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/678#">PR #678</a>)</p></li>
+<li><p>Math block labels syntax is now supported (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/668#">PR #668</a>)</p></li>
+<li><p>Missing directive/role errors errors are now suppressible warnings (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/687#">PR #687</a>)</p></li>
+<li><p>Non-fatal directive parsing errors are now suppressible warnings (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/682#">PR #682</a>)</p></li>
+<li><p>Most of the extended markdown syntax below is also supported</p></li>
+</ul>
+</section>
+<section id="extended-markdown-links">
+<h3>10.4.&nbsp;&nbsp;🔗 Extended Markdown links<a class="headerlink" href="#extended-markdown-links" title="Link to this heading">#</a></h3>
+<p>See the <a class="reference internal" href="../syntax/cross-referencing.html"><span class="std std-doc">Extended Markdown links</span></a> section for the full guide.</p>
+<p>You can now use standard Markdown link syntax to reference many different types of targets, in a more consistent way.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">[text](relative/path/myfile.md)</span></code> work as previously, to link to files,
+but they can also be relative to source directory: <code class="docutils literal notranslate"><span class="pre">[text](/path/from/srcdir/myfile.md)</span></code>.
+You can also use <code class="docutils literal notranslate"><span class="pre">&lt;project:file.md&gt;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;path:myfile.txt&gt;</span></code> will link specifically to a downloadable file</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[text](#target)</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;project:#target&gt;</span></code> will link (in order of priority) to any local target, local heading anchor, target in the same project, or intersphinx (inventory) target</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[text](inv:name:domain:type#target)</span></code> will link specifically to a Sphinx inventory target, or to any inventory <code class="docutils literal notranslate"><span class="pre">&lt;inv:#target&gt;</span></code>, and can even use <code class="docutils literal notranslate"><span class="pre">*</span></code> wildcards like <code class="docutils literal notranslate"><span class="pre">&lt;inv:*:*:*#*.target&gt;</span></code></p>
+<ul>
+<li><p>This can even be used in docutils, with the new <code class="docutils literal notranslate"><span class="pre">myst_inventories</span></code> config option</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">myst-inv</span></code> CLI makes it easy to find the correct inventory target</p></li>
+</ul>
+</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>It is advised (although not immediately necessary) to prefix all internal references with <code class="docutils literal notranslate"><span class="pre">#</span></code>.
+For example, <code class="docutils literal notranslate"><span class="pre">[...](my-reference)</span></code>, should be changed to <code class="docutils literal notranslate"><span class="pre">[...](#my-reference)</span></code>.</p>
+</div>
+</section>
+<section id="attributes-syntax">
+<h3>10.5.&nbsp;&nbsp;<code class="docutils literal notranslate"><span class="pre">{}</span></code> Attributes syntax<a class="headerlink" href="#attributes-syntax" title="Link to this heading">#</a></h3>
+<p>The <a class="reference internal" href="../syntax/optional.html#attributes"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">attrs_inline</span></code> and <code class="docutils literal notranslate"><span class="pre">attrs_block</span></code></span></a> extensions allow for common Markdown syntaxes to be extended with greater control over the output.</p>
+<p>For example, you can now add classes, ids, and other attributes to inline code, images, and links, as well as to code blocks and directives.</p>
+<ul class="simple">
+<li><p>Inline code: <code class="docutils literal notranslate"><span class="pre">`a</span> <span class="pre">=</span> <span class="pre">1`{#id</span> <span class="pre">.class</span> <span class="pre">l=python}</span></code></p></li>
+<li><p>Images: <code class="docutils literal notranslate"><span class="pre">![image](image.png){#id</span> <span class="pre">.class</span> <span class="pre">width=100px}</span></code></p></li>
+<li><p>Text spans: <code class="docutils literal notranslate"><span class="pre">[some</span> <span class="pre">text]{#id</span> <span class="pre">.class}</span></code></p></li>
+</ul>
+<p>A paragraph block can have attributes too:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>{#id .class}
+This is a paragraph with an id and class
+</pre></div>
+</div>
+<p>A code fence can be given line numbers and line emphasis:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>{#id .class lineno-start=1 emphasize-lines=&quot;2,3&quot;}
+<span class="sb">```python</span>
+<span class="n">a</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">b</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">c</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="sb">```</span>
+</pre></div>
+</div>
+<p>A definition list can be turned into a glossary, with referenceable terms:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>{.glossary}
+term name
+: Definition of the term
+</pre></div>
+</div>
+<p>Quote blocks can be given an attribution:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>{attribution=&quot;Chris Sewell&quot;}
+<span class="k">&gt; </span><span class="ge">My quote</span>
+</pre></div>
+</div>
+</section>
+<section id="miscellaneous-improvements">
+<h3>10.6.&nbsp;&nbsp;👌 Miscellaneous improvements<a class="headerlink" href="#miscellaneous-improvements" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Nested headings (e.g. inside directives) are now allowed in MyST and are correctly rendered in HTML (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/711#">PR #711</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">colon_fence</span></code> extension now renders internal content as MyST, rather than as a code block (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/713#">PR #713</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">include</span></code> directive in MyST documents now supports a <code class="docutils literal notranslate"><span class="pre">:heading-offset:</span></code> option, to offset the heading levels in the included document</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">myst_heading_slug_func</span></code> option now supports setting a <code class="docutils literal notranslate"><span class="pre">str</span></code> which points to a fully qualified function name, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;module.path.func&quot;</span></code> (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/696#">PR #696</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">myst_enable_checkboxes</span></code> option allows for task list checkboxes to be enabled/disabled (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/686#">PR #686</a>)</p></li>
+</ul>
+</section>
+<section id="additional-contributions">
+<h3>10.7.&nbsp;&nbsp;Additional contributions<a class="headerlink" href="#additional-contributions" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>🐛 FIX: Remove unnecessary assert in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/659#">PR #659</a>, thanks to <a class="github reference external" href="https://github.com/n-peugnet">&#64;n-peugnet</a></p></li>
+<li><p>🔧 ci(deps): setup dependabot (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/669#">PR #669</a>), thanks to <a class="github reference external" href="https://github.com/mmorel-35">&#64;mmorel-35</a></p></li>
+<li><p>🔧: Depend on typing_extensions only on <code class="docutils literal notranslate"><span class="pre">Python&lt;3.8</span></code> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/642#">PR #642</a>, thanks to <a class="github reference external" href="https://github.com/hukkin">&#64;hukkin</a></p></li>
+</ul>
+</section>
+</section>
+<section id="id13">
+<h2>11.&nbsp;&nbsp;0.18.1 - 2022-27-09<a class="headerlink" href="#id13" title="Link to this heading">#</a></h2>
+<p>Full Changelog: <a class="reference external" href="https://github.com/executablebooks/MyST-Parser/compare/v0.18.0...v0.18.1">v0.18.0…v0.18.1</a></p>
+<ul class="simple">
+<li><p>⬆️ UPGRADE: docutils 0.19 support in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/611#">PR #611</a></p></li>
+<li><p>✨ NEW: Add <code class="docutils literal notranslate"><span class="pre">attrs_image</span></code> (experimental) extension in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/620#">PR #620</a></p>
+<ul>
+<li><p>e.g. <code class="docutils literal notranslate"><span class="pre">![image](image.png){#id</span> <span class="pre">.class</span> <span class="pre">width=100px}</span></code></p></li>
+<li><p>See: <a class="reference internal" href="../syntax/optional.html"><span class="std std-doc">Optional syntax section</span></a></p></li>
+<li><p><strong>Important</strong>: This is an experimental extension, and may change in future releases</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id14">
+<h2>12.&nbsp;&nbsp;0.18.0 - 2022-06-07<a class="headerlink" href="#id14" title="Link to this heading">#</a></h2>
+<p>Full Changelog: <a class="reference external" href="https://github.com/executablebooks/MyST-Parser/compare/v0.17.2...v0.18.0">v0.17.2…v0.18.0</a></p>
+<p>This release adds support for Sphinx v5 (dropping v3), restructures the code base into modules, and also restructures the documentation, to make it easier for developers/users to follow.</p>
+<p>It also introduces <strong>document-level configuration</strong>  <em>via</em> the Markdown front-matter, under the <code class="docutils literal notranslate"><span class="pre">myst</span></code> key.
+See the <a class="reference internal" href="../configuration.html"><span class="std std-doc">Local configuration</span></a> section for more information.</p>
+<section id="id15">
+<h3>12.1.&nbsp;&nbsp;Breaking changes<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<p>This should not be breaking, for general users of the sphinx extension (with <code class="docutils literal notranslate"><span class="pre">sphinx&gt;3</span></code>),
+but will be for anyone directly using the Python API, mainly just requiring changes in import module paths.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">to_docutils</span></code>, <code class="docutils literal notranslate"><span class="pre">to_html</span></code>, <code class="docutils literal notranslate"><span class="pre">to_tokens</span></code> (from <code class="docutils literal notranslate"><span class="pre">myst_parser/main.py</span></code>) and <code class="docutils literal notranslate"><span class="pre">mock_sphinx_env</span></code>/<code class="docutils literal notranslate"><span class="pre">parse</span></code> (from <code class="docutils literal notranslate"><span class="pre">myst_parser.sphinx_renderer.py</span></code>) functions have been removed, since these were primarily for internal testing.
+Instead, for single page builds, users should use the docutils parser API/CLI (see <a class="reference internal" href="../docutils.html"><span class="std std-doc">Single Page Builds</span></a>),
+and for testing, functionality has been moved to <a class="github reference external" href="https://github.com/chrisjsewell/sphinx-pytest">chrisjsewell/sphinx-pytest</a>.</p>
+<p>The top-level <code class="docutils literal notranslate"><span class="pre">html_meta</span></code> and <code class="docutils literal notranslate"><span class="pre">substitutions</span></code> front-matter keys have also been deprecated (i.e. they will still work but will emit a warning), as they now form part of the <code class="docutils literal notranslate"><span class="pre">myst</span></code> config, e.g.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nn">---</span>
+<span class="nt">html_meta</span><span class="p">:</span>
+<span class="w">  </span><span class="s">&quot;description</span><span class="nv"> </span><span class="s">lang=en&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">&quot;metadata</span><span class="nv"> </span><span class="s">description&quot;</span>
+<span class="nt">substitutions</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">key1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">I&#39;m a **substitution**</span>
+<span class="nn">---</span>
+</pre></div>
+</div>
+<p>is replaced by:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nn">---</span>
+<span class="nt">myst</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">html_meta</span><span class="p">:</span>
+<span class="w">    </span><span class="s">&quot;description</span><span class="nv"> </span><span class="s">lang=en&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">&quot;metadata</span><span class="nv"> </span><span class="s">description&quot;</span>
+<span class="w">  </span><span class="nt">substitutions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">key1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">I&#39;m a **substitution**</span>
+<span class="nn">---</span>
+</pre></div>
+</div>
+</section>
+<section id="key-prs">
+<h3>12.2.&nbsp;&nbsp;Key PRs<a class="headerlink" href="#key-prs" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>♻️📚 Restructure code base and documentation (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/566#">PR #566</a>)</p></li>
+<li><p>⬆️ Drop Sphinx 3 and add Sphinx 5 support (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/579#">PR #579</a>)</p></li>
+<li><p>🐛 FIX: <code class="docutils literal notranslate"><span class="pre">parse_directive_text</span></code> when body followed by options (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/580#">PR #580</a>)</p></li>
+<li><p>🐛 FIX: floor table column widths to integers (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/568#">PR #568</a>), thanks to <a class="github reference external" href="https://github.com/Jean-Abou-Samra">&#64;Jean-Abou-Samra</a>!</p></li>
+</ul>
+</section>
+</section>
+<section id="id16">
+<h2>13.&nbsp;&nbsp;0.17.2 - 2022-04-17<a class="headerlink" href="#id16" title="Link to this heading">#</a></h2>
+<p>Full Changelog: <a class="reference external" href="https://github.com/executablebooks/MyST-Parser/compare/v0.17.1...v0.17.2">v0.17.1…v0.17.2</a></p>
+<ul class="simple">
+<li><p>♻️ REFACTOR: Replace <code class="docutils literal notranslate"><span class="pre">attrs</span></code> by <code class="docutils literal notranslate"><span class="pre">dataclasses</span></code> for configuration (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/557#">PR #557</a>)</p></li>
+</ul>
+</section>
+<section id="id17">
+<h2>14.&nbsp;&nbsp;0.17.1 - 2022-04-15<a class="headerlink" href="#id17" title="Link to this heading">#</a></h2>
+<p>Full Changelog: <a class="reference external" href="https://github.com/executablebooks/MyST-Parser/compare/v0.17.0...v0.17.1">v0.17.0…v0.17.1</a></p>
+<ul class="simple">
+<li><p>🐛 FIX: Heading anchor resolution for parallel builds (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/525#">PR #525</a>)</p></li>
+<li><p>🔧 MAINTAIN: Move packaging from setuptools to flit (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/553#">PR #553</a>)</p></li>
+<li><p>🔧 MAINTAIN: Directly specify attrs dependency (<a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/555#">PR #555</a>)</p></li>
+</ul>
+</section>
+<section id="id18">
+<h2>15.&nbsp;&nbsp;0.17.0 - 2022-02-11<a class="headerlink" href="#id18" title="Link to this heading">#</a></h2>
+<p>This release contains a number of breaking improvements.</p>
+<p>Full Changelog: <a class="reference external" href="https://github.com/executablebooks/MyST-Parser/compare/v0.16.1...v0.17.0">v0.16.1…v0.17.0</a></p>
+<section id="markdown-link-resolution-improvements">
+<h3>15.1.&nbsp;&nbsp;‼️ Markdown link resolution improvements<a class="headerlink" href="#markdown-link-resolution-improvements" title="Link to this heading">#</a></h3>
+<p><strong>WARNING: This is a breaking change for links that rely on auto-generated anchor links</strong>. You should now <a class="reference external" href="https://myst-parser.readthedocs.io/en/latest/syntax/optional.html?highlight=anchor#auto-generated-header-anchors">manually enable auto-generated anchor links</a> if you see errors like <code class="docutils literal notranslate"><span class="pre">WARNING</span> <span class="pre">reference</span> <span class="pre">target</span> <span class="pre">not</span> <span class="pre">found</span></code>.</p>
+<p>Markdown links are of the format <code class="docutils literal notranslate"><span class="pre">[text](link)</span></code>.
+MyST-Parser looks to smartly resolve such links, by identifying if they are:</p>
+<ol class="arabic simple">
+<li><p>A link to an external resource, e.g. <code class="docutils literal notranslate"><span class="pre">[text](http://example.com)</span></code></p></li>
+<li><p>A link to another source document, e.g. <code class="docutils literal notranslate"><span class="pre">[text](file.md)</span></code></p>
+<ul class="simple">
+<li><p>If <code class="docutils literal notranslate"><span class="pre">header-anchors</span></code> are enabled, anchor links are also supported, e.g. <code class="docutils literal notranslate"><span class="pre">[text](file.md#anchor)</span></code></p></li>
+</ul>
+</li>
+<li><p>A link to an internal sphinx cross-reference, e.g. <code class="docutils literal notranslate"><span class="pre">[text](my-reference)</span></code></p></li>
+</ol>
+<p>an additional situation is now supported:</p>
+<ol class="arabic simple" start="4">
+<li><p>A link to a source file, which is not a document, e.g. <code class="docutils literal notranslate"><span class="pre">[text](file.js)</span></code>. This behaves similarly to the sphinx <code class="docutils literal notranslate"><span class="pre">download</span></code> role.</p></li>
+</ol>
+<p>In addition, configuration to more finely tune this behaviour has been added.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">myst_all_links_external=True</span></code>, will make all links be treated as (1)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst_url_schemes=(&quot;http&quot;,</span> <span class="pre">&quot;https&quot;)</span></code>, sets what URL schemes are treated as (1)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst_ref_domains=(&quot;std&quot;,</span> <span class="pre">&quot;py&quot;)</span></code>, sets what Sphinx reference domains are checked, when handling (3)</p></li>
+</ul>
+<p>See <a class="reference internal" href="../syntax/cross-referencing.html"><span class="std std-doc">Markdown Links and Referencing</span></a> for more information.</p>
+</section>
+<section id="dollarmath-is-now-disabled-by-default">
+<h3>15.2.&nbsp;&nbsp;‼️ Dollarmath is now disabled by default<a class="headerlink" href="#dollarmath-is-now-disabled-by-default" title="Link to this heading">#</a></h3>
+<p><strong>WARNING: This is a breaking change for dollar math</strong>. You should now manually enable dollar math (see below).</p>
+<p>The default configuration is now <code class="docutils literal notranslate"><span class="pre">myst_enable_extensions=()</span></code>, instead of <code class="docutils literal notranslate"><span class="pre">myst_enable_extensions=(&quot;dollarmath&quot;,)</span></code>.
+If you are using math enclosed in <code class="docutils literal notranslate"><span class="pre">$</span></code> or <code class="docutils literal notranslate"><span class="pre">$$</span></code> in your documents, you should enable <code class="docutils literal notranslate"><span class="pre">dollarmath</span></code> explicitly.</p>
+<p>See <a class="reference internal" href="../syntax/optional.html#math-shortcuts"><span class="std std-ref">Dollar delimited math</span></a> for more information.</p>
+</section>
+<section id="drop-python-3-6-support">
+<h3>15.3.&nbsp;&nbsp;⬆️ Drop Python 3.6 support<a class="headerlink" href="#drop-python-3-6-support" title="Link to this heading">#</a></h3>
+<p>MyST-Parser now supports, and is tested against, Python 3.7 to 3.10.</p>
+</section>
+<section id="add-the-strikethrough-extension-and-myst-gfm-only-configuration">
+<h3>15.4.&nbsp;&nbsp;✨ Add the <code class="docutils literal notranslate"><span class="pre">strikethrough</span></code> extension and <code class="docutils literal notranslate"><span class="pre">myst_gfm_only</span></code> configuration<a class="headerlink" href="#add-the-strikethrough-extension-and-myst-gfm-only-configuration" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">strikethrough</span></code> extension allows text within <code class="docutils literal notranslate"><span class="pre">~~</span></code> delimiters to have a strike-through (horizontal line) placed over it.
+For example, <code class="docutils literal notranslate"><span class="pre">~~strikethrough</span> <span class="pre">with</span> <span class="pre">*emphasis*~~</span></code> renders as: <s>strikethrough with <em>emphasis</em></s>.</p>
+<p><strong>Important</strong>: This extension is currently only supported for HTML output.</p>
+<p>See <a class="reference internal" href="../syntax/optional.html#strikethrough"><span class="std std-ref">Strikethrough</span></a> for more information.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">myst_gfm_only=True</span></code> configuration sets up specific configuration, to enable compliance only with <a class="reference external" href="https://github.github.com/gfm/">GitHub-flavored Markdown</a>, including enabling the <code class="docutils literal notranslate"><span class="pre">strikethrough</span></code>, <code class="docutils literal notranslate"><span class="pre">tasklist</span></code> and <code class="docutils literal notranslate"><span class="pre">linkify</span></code> extensions, but disabling support for roles and directives.</p>
+</section>
+<section id="add-myst-title-to-header-configuration">
+<h3>15.5.&nbsp;&nbsp;✨ Add <code class="docutils literal notranslate"><span class="pre">myst_title_to_header</span></code> configuration<a class="headerlink" href="#add-myst-title-to-header-configuration" title="Link to this heading">#</a></h3>
+<p>Setting <code class="docutils literal notranslate"><span class="pre">myst_title_to_header=True</span></code>, allows for a <code class="docutils literal notranslate"><span class="pre">title</span></code> key in the frontmatter to be used as the document title.
+for example:</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>---
+<span class="gu">title: My Title with *emphasis*</span>
+<span class="gu">---</span>
+</pre></div>
+</div>
+<p>would be equivalent to:</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span><span class="gh"># My Title with *emphasis*</span>
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="../configuration.html"><span class="std std-doc">Front matter</span></a> for more information.</p>
+</section>
+<section id="internal-improvements">
+<h3>15.6.&nbsp;&nbsp;👌 Internal improvements<a class="headerlink" href="#internal-improvements" title="Link to this heading">#</a></h3>
+<p>👌 IMPROVE: Convert nested headings to rubrics.
+Headings within directives are not directly supported by sphinx, since they break the structure of the document. Previously myst-parser would emit a <code class="docutils literal notranslate"><span class="pre">myst.nested_header</span></code> warning, but still generate the heading, leading to unexpected outcomes.
+Now the warning is still emitted, but also the heading is rendered as a <a class="reference external" href="https://docutils.sourceforge.io/docs/ref/rst/directives.html#rubric">rubric</a> non-structural heading (i.e. it will not show in the ToC).</p>
+<p>Other internal improvements primarily focused in improving support for the for “docutils-only” use, introduced in <code class="docutils literal notranslate"><span class="pre">v0.16</span></code>:</p>
+<ul class="simple">
+<li><p>♻️ REFACTOR: <code class="docutils literal notranslate"><span class="pre">default_parser</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">create_md_parser</span></code> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/474#">PR #474</a></p></li>
+<li><p>👌 IMPROVE: Add <code class="docutils literal notranslate"><span class="pre">bullet</span></code> attribute to <code class="docutils literal notranslate"><span class="pre">bullet_list</span></code> node in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/465#">PR #465</a></p></li>
+<li><p>👌 IMPROVE: Use correct renderer for <code class="docutils literal notranslate"><span class="pre">state.inline_text</span></code> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/466#">PR #466</a></p></li>
+<li><p>👌 IMPROVE: Docutils parser settings in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/476#">PR #476</a></p></li>
+<li><p>🐛 FIX: front-matter rendering with docutils in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/477#">PR #477</a></p></li>
+<li><p>👌 IMPROVE: Code block highlighting in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/478#">PR #478</a></p></li>
+<li><p>👌 IMPROVE: <code class="docutils literal notranslate"><span class="pre">note_refname</span></code> for docutils internal links in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/481#">PR #481</a></p></li>
+<li><p>🐛 FIX: Ordered list starting number in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/483#">PR #483</a></p></li>
+<li><p>👌 IMPROVE: Propagate enumerated list suffix in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/484#">PR #484</a></p></li>
+<li><p>👌 IMPROVE: <code class="docutils literal notranslate"><span class="pre">DocutilsRenderer.create_highlighted_code_block</span></code> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/488#">PR #488</a></p></li>
+<li><p>🐛 FIX: Source line reporting for nested parsing in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/490#">PR #490</a></p></li>
+<li><p>🔧 MAINTAIN: Implement <code class="docutils literal notranslate"><span class="pre">MockInliner.parse</span></code> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/504#">PR #504</a></p></li>
+</ul>
+</section>
+</section>
+<section id="id19">
+<h2>16.&nbsp;&nbsp;0.16.1 - 2021-12-16<a class="headerlink" href="#id19" title="Link to this heading">#</a></h2>
+<p>✨ NEW: Add <code class="docutils literal notranslate"><span class="pre">myst_linkify_fuzzy_links</span></code> option.
+When using the <a class="reference internal" href="../syntax/optional.html#linkify"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">linkify</span></code> extension</span></a>, this option can be used to disable matching of links that do not contain a schema (such as <code class="docutils literal notranslate"><span class="pre">http://</span></code>).</p>
+</section>
+<section id="id20">
+<h2>17.&nbsp;&nbsp;0.16.0 - 2021-12-06<a class="headerlink" href="#id20" title="Link to this heading">#</a></h2>
+<p>This release contains a number of exciting improvements:</p>
+<section id="upgrade-of-markdown-parser">
+<h3>17.1.&nbsp;&nbsp;Upgrade of Markdown parser<a class="headerlink" href="#upgrade-of-markdown-parser" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">markdown-it-py</span></code> has been upgraded to <a class="reference external" href="https://github.com/executablebooks/markdown-it-py/releases/tag/v2.0.0">v2.0.0</a>.
+This upgrade brings full compliance with the <a class="reference external" href="https://spec.commonmark.org/0.30/">CommonMark v0.30 specification</a>.</p>
+<p>Additionally, <code class="docutils literal notranslate"><span class="pre">mdit-py-plugins</span></code> has been upgraded to <a class="reference external" href="https://github.com/executablebooks/mdit-py-plugins/releases/tag/v0.3.0">v0.3.0</a>.
+This improves the parsing of the MyST target syntax, to allow for spaces and additional special characters in the target name,
+for example this is now valid:</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>(a bc   |@&lt;&gt;*./_-+:)=
+
+<span class="gh"># Header</span>
+</pre></div>
+</div>
+<p>Also MyST role syntax now supports unlimited length in the role name and new lines in the content.
+For example, this is now valid:</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>{abc}`xy
+new line`
+</pre></div>
+</div>
+</section>
+<section id="improvements-for-docutils-only-use">
+<h3>17.2.&nbsp;&nbsp;Improvements for Docutils-only use<a class="headerlink" href="#improvements-for-docutils-only-use" title="Link to this heading">#</a></h3>
+<p>MyST now allows for Docutils-only use (outside of Sphinx), that allows for MyST configuration options to be set via the <code class="docutils literal notranslate"><span class="pre">docutils.conf</span></code> file, or on the command line.</p>
+<p>On installing MyST-Parser, the following CLI-commands are made available:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">myst-docutils-html</span></code>: converts MyST to HTML</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst-docutils-html5</span></code>: converts MyST to HTML5</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst-docutils-latex</span></code>: converts MyST to LaTeX</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst-docutils-xml</span></code>: converts MyST to docutils-native XML</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst-docutils-pseudoxml</span></code>: converts MyST to pseudo-XML (to visualise the AST structure)</p></li>
+</ul>
+<p>You can also install the <a class="reference external" href="https://pypi.org/project/myst-docutils/">myst-docutils</a> package from <code class="docutils literal notranslate"><span class="pre">pip</span></code>,
+which includes no direct install requirements on docutils or sphinx.</p>
+<p>See <a class="reference internal" href="../docutils.html"><span class="std std-doc">MyST with Docutils</span></a> for more information.</p>
+<p>Thanks to help from <a class="github reference external" href="https://github.com/cpitclaudel">&#64;cpitclaudel</a>!</p>
+</section>
+<section id="include-myst-files-in-rst-files">
+<h3>17.3.&nbsp;&nbsp;Include MyST files in RST files<a class="headerlink" href="#include-myst-files-in-rst-files" title="Link to this heading">#</a></h3>
+<p>With <code class="docutils literal notranslate"><span class="pre">docutils&gt;=0.17</span></code>, the <code class="docutils literal notranslate"><span class="pre">include</span></code> directive has a <code class="docutils literal notranslate"><span class="pre">parser</span></code> option.
+This can be used with myst-parser to include MyST files in RST files.</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>Parse using the docutils only parser:
+
+.. include:: include.md
+   :parser: myst_parser.docutils_
+
+Parse using the sphinx parser:
+
+.. include:: include.md
+   :parser: myst_parser.sphinx_
+</pre></div>
+</div>
+</section>
+<section id="addition-of-the-fieldlist-syntax-extension">
+<h3>17.4.&nbsp;&nbsp;Addition of the <code class="docutils literal notranslate"><span class="pre">fieldlist</span></code> syntax extension<a class="headerlink" href="#addition-of-the-fieldlist-syntax-extension" title="Link to this heading">#</a></h3>
+<p>Field lists are mappings from field names to field bodies, based on the <a class="reference external" href="https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html#field-lists">reStructureText syntax</a>:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="nc">:name only:</span>
+<span class="nc">:name:</span> body
+<span class="nc">:name:</span>
+  Multiple
+
+  Paragraphs
+</pre></div>
+</div>
+<p>This should eventually allow for MyST Markdown docstrings! (see <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/issues/228">executablebooks/MyST-Parser#228</a>)</p>
+<p>See <a class="reference internal" href="../syntax/optional.html#field-lists"><span class="std std-ref">Field Lists syntax</span></a> for more information.</p>
+</section>
+<section id="improvements-to-table-rendering">
+<h3>17.5.&nbsp;&nbsp;Improvements to table rendering<a class="headerlink" href="#improvements-to-table-rendering" title="Link to this heading">#</a></h3>
+<p>Tables with no body are now allowed, for example:</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>| abc | def |
+| --- | --- |
+</pre></div>
+</div>
+<p>Also cell alignment HTML classes have now been changed to: <code class="docutils literal notranslate"><span class="pre">text-left</span></code>, <code class="docutils literal notranslate"><span class="pre">text-center</span></code>, or <code class="docutils literal notranslate"><span class="pre">text-right</span></code>, for example:</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>| left | center | right |
+| :--- | :----: | ----: |
+| a    | b      | c     |
+</pre></div>
+</div>
+<p>is converted to:</p>
+<div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;colwidths-auto&quot;</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;text-left head&quot;</span><span class="p">&gt;&lt;</span><span class="nt">p</span><span class="p">&gt;</span>left<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;text-center head&quot;</span><span class="p">&gt;&lt;</span><span class="nt">p</span><span class="p">&gt;</span>center<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;text-right head&quot;</span><span class="p">&gt;&lt;</span><span class="nt">p</span><span class="p">&gt;</span>right<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;text-left&quot;</span><span class="p">&gt;&lt;</span><span class="nt">p</span><span class="p">&gt;</span>a<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;text-center&quot;</span><span class="p">&gt;&lt;</span><span class="nt">p</span><span class="p">&gt;</span>b<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;text-right&quot;</span><span class="p">&gt;&lt;</span><span class="nt">p</span><span class="p">&gt;</span>c<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>These classes should be supported by most sphinx HTML themes.</p>
+<p>See <a class="reference internal" href="../syntax/tables.html"><span class="std std-doc">Tables syntax</span></a> for more information.</p>
+</section>
+<section id="pull-requests">
+<h3>17.6.&nbsp;&nbsp;Pull Requests<a class="headerlink" href="#pull-requests" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>🐛 FIX: Add mandatory attributes on <code class="docutils literal notranslate"><span class="pre">enumerated_list</span></code> by <a class="github reference external" href="https://github.com/cpitclaudel">&#64;cpitclaudel</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/418#">PR #418</a></p></li>
+<li><p>📚 DOCS: Add reference to MySTyc in landing page by <a class="github reference external" href="https://github.com/astrojuanlu">&#64;astrojuanlu</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/413#">PR #413</a></p></li>
+<li><p>⬆️ UPGRADE: markdown-it-py v2, mdit-py-plugins v0.3 by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/449#">PR #449</a></p></li>
+<li><p>👌 IMPROVE: Table rendering by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/450#">PR #450</a></p></li>
+<li><p>🐛 FIX: Ensure parent files are re-built if <code class="docutils literal notranslate"><span class="pre">include</span></code> file changes by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/451#">PR #451</a></p></li>
+<li><p>🐛 FIX: Convert empty directive option to <code class="docutils literal notranslate"><span class="pre">None</span></code> by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/452#">PR #452</a></p></li>
+<li><p>👌 IMPROVE: Add <code class="docutils literal notranslate"><span class="pre">\\</span></code> for hard-breaks in latex by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/453#">PR #453</a></p></li>
+<li><p>🔧 MAINTAIN: Remove empty “sphinx” extra by <a class="github reference external" href="https://github.com/hukkin">&#64;hukkin</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/350#">PR #350</a></p></li>
+<li><p>✨ NEW: Add <code class="docutils literal notranslate"><span class="pre">fieldlist</span></code> extension by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/455#">PR #455</a></p></li>
+<li><p>✨ NEW: Add Docutils MyST config and CLI by <a class="github reference external" href="https://github.com/cpitclaudel">&#64;cpitclaudel</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/426#">PR #426</a></p></li>
+<li><p>🔧 MAINTAIN: Add publishing job for <code class="docutils literal notranslate"><span class="pre">myst-docutils</span></code> by <a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/456#">PR #456</a></p></li>
+<li><p>🧪 TESTS: Add for <code class="docutils literal notranslate"><span class="pre">gettext_additional_targets</span></code> by <a class="github reference external" href="https://github.com/jpmckinney">&#64;jpmckinney</a> in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/459#">PR #459</a></p></li>
+</ul>
+</section>
+<section id="new-contributors">
+<h3>17.7.&nbsp;&nbsp;New Contributors<a class="headerlink" href="#new-contributors" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><a class="github reference external" href="https://github.com/cpitclaudel">&#64;cpitclaudel</a> made their first contribution in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/418#">PR #418</a></p></li>
+<li><p><a class="github reference external" href="https://github.com/astrojuanlu">&#64;astrojuanlu</a> made their first contribution in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/413#">PR #413</a></p></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="reference external" href="https://github.com/executablebooks/MyST-Parser/compare/v0.15.2...v0.16.0">https://github.com/executablebooks/MyST-Parser/compare/v0.15.2…v0.16.0</a></p>
+</section>
+</section>
+<section id="id21">
+<h2>18.&nbsp;&nbsp;0.15.2 - 2021-08-26<a class="headerlink" href="#id21" title="Link to this heading">#</a></h2>
+<p>This is mainly a maintenance release that fixes some incompatibilities with <code class="docutils literal notranslate"><span class="pre">sphinx&lt;3.1</span></code>, improvements for compatibility
+with <code class="docutils literal notranslate"><span class="pre">docutils=0.17</span></code>, and improvements to robustness.</p>
+</section>
+<section id="id22">
+<h2>19.&nbsp;&nbsp;0.15.1 - 2021-06-18<a class="headerlink" href="#id22" title="Link to this heading">#</a></h2>
+<p>👌 IMPROVE: MathJax compatibility with <code class="docutils literal notranslate"><span class="pre">nbsphinx</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">nbsphinx</span></code> also overrides the MathJax configuration.
+For compatibility, <code class="docutils literal notranslate"><span class="pre">output_area</span></code> is added to the list of default processed classes, and the override warning is allowed to be suppressed with <code class="docutils literal notranslate"><span class="pre">suppress_warnings</span> <span class="pre">=</span> <span class="pre">[&quot;myst.mathjax&quot;]</span></code>.</p>
+</section>
+<section id="id23">
+<h2>20.&nbsp;&nbsp;0.15.0 - 2021-06-13<a class="headerlink" href="#id23" title="Link to this heading">#</a></h2>
+<section id="upgraded-to-sphinx-v4">
+<h3>20.1.&nbsp;&nbsp;Upgraded to <code class="docutils literal notranslate"><span class="pre">sphinx</span></code> v4 ⬆️<a class="headerlink" href="#upgraded-to-sphinx-v4" title="Link to this heading">#</a></h3>
+<p>A principe change in this release is to updates the requirements of myst-parser from <code class="docutils literal notranslate"><span class="pre">sphinx&gt;=2,&lt;4</span></code> to <code class="docutils literal notranslate"><span class="pre">sphinx&gt;=3,&lt;5</span></code>.</p>
+</section>
+<section id="changed-mathjax-handling">
+<h3>20.2.&nbsp;&nbsp;Changed MathJax handling ♻️<a class="headerlink" href="#changed-mathjax-handling" title="Link to this heading">#</a></h3>
+<p>Instead of removing all <code class="docutils literal notranslate"><span class="pre">$</span></code> processing for the whole project,
+during MyST document parsing, the top-level section is now given the classes <code class="docutils literal notranslate"><span class="pre">tex2jax_ignore</span></code> and <code class="docutils literal notranslate"><span class="pre">mathjax_ignore</span></code> (turning off default MathJax processing of all HTML elements)
+and MathJax is then configured to process elements with the <code class="docutils literal notranslate"><span class="pre">tex2jax_process|mathjax_process|math</span></code> classes.</p>
+<p>See <a class="reference internal" href="../syntax/optional.html#math-shortcuts"><span class="std std-ref">the math syntax guide</span></a> for further information.</p>
+</section>
+<section id="set-url-scheme-defaults">
+<h3>20.3.&nbsp;&nbsp;Set URL scheme defaults ‼️<a class="headerlink" href="#set-url-scheme-defaults" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">myst_url_schemes</span></code> default is now: <code class="docutils literal notranslate"><span class="pre">(&quot;http&quot;,</span> <span class="pre">&quot;https&quot;,</span> <span class="pre">&quot;mailto&quot;,</span> <span class="pre">&quot;ftp&quot;)</span></code>.
+This means that only these URL will be considered as external (e.g. <code class="docutils literal notranslate"><span class="pre">[](https://example.com)</span></code>),
+and references like <code class="docutils literal notranslate"><span class="pre">[](prefix:main)</span></code> will be considered as internal references.
+Set <code class="docutils literal notranslate"><span class="pre">myst_url_schemes</span> <span class="pre">=</span> <span class="pre">None</span></code>, to revert to the previous default.</p>
+</section>
+<section id="added-myst-heading-slug-func-option">
+<h3>20.4.&nbsp;&nbsp;Added <code class="docutils literal notranslate"><span class="pre">myst_heading_slug_func</span></code> option 👌<a class="headerlink" href="#added-myst-heading-slug-func-option" title="Link to this heading">#</a></h3>
+<p>Use this option to specify a custom function to auto-generate heading anchors (see <a class="reference internal" href="../syntax/optional.html#auto-generated-header-anchors"><span class="std std-ref">Auto-generated header anchors</span></a>).</p>
+<p>Thanks to <a class="github reference external" href="https://github.com/jpmckinney">&#64;jpmckinney</a>!</p>
+</section>
+</section>
+<section id="id24">
+<h2>21.&nbsp;&nbsp;0.14.0 - 2021-05-04<a class="headerlink" href="#id24" title="Link to this heading">#</a></h2>
+<section id="upgrade-to-markdown-it-py-v1-0">
+<h3>21.1.&nbsp;&nbsp;Upgrade to <code class="docutils literal notranslate"><span class="pre">markdown-it-py</span></code> v1.0 ⬆️<a class="headerlink" href="#upgrade-to-markdown-it-py-v1-0" title="Link to this heading">#</a></h3>
+<p>This release updates the code-base to fully support the <a class="reference external" href="https://markdown-it-py.readthedocs.io">markdown-it-py</a> <code class="docutils literal notranslate"><span class="pre">v1.0.0</span></code> release.
+In particular for users, this update alters the parsing of tables to be consistent with the <a class="reference external" href="https://github.github.com/gfm/#tables-extension-">Github Flavoured Markdown (GFM) specification</a>.</p>
+</section>
+<section id="id25">
+<h3>21.2.&nbsp;&nbsp;New Features ✨<a class="headerlink" href="#id25" title="Link to this heading">#</a></h3>
+<ul>
+<li><p><strong>Task lists</strong> utilise the <a class="reference external" href="https://markdown-it-py.readthedocs.io/en/latest/plugins.html#md-plugins" title="markdown-it-py">markdown-it-py tasklists plugin</a>, and are applied to Markdown list items starting with <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">]</span></code> or <code class="docutils literal notranslate"><span class="pre">[x]</span></code>.</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="k">- [ ]</span> An item that needs doing
+<span class="k">- [x]</span> An item that is complete
+</pre></div>
+</div>
+<p>Add “tasklist” to the <code class="docutils literal notranslate"><span class="pre">myst_enable_extensions</span></code> configuration to enable.</p>
+<p>See <a class="reference internal" href="../syntax/optional.html#task-lists"><span class="std std-ref">the optional syntax guide</span></a> for further information.</p>
+</li>
+<li><p>The <strong><code class="docutils literal notranslate"><span class="pre">sub-ref</span></code></strong> role has been added for use identical to ReST’s <code class="docutils literal notranslate"><span class="pre">|name|</span></code> syntax.</p>
+<p>This allows one to access Sphinx’s built-in <code class="docutils literal notranslate"><span class="pre">|today|</span></code>, <code class="docutils literal notranslate"><span class="pre">|release|</span></code> and <code class="docutils literal notranslate"><span class="pre">|version|</span></code> substitutions, and also introduces two new substitutions: <code class="docutils literal notranslate"><span class="pre">wordcount-words</span></code> and <code class="docutils literal notranslate"><span class="pre">wordcount-minutes</span></code>, computed by the markdown-it-py <a class="reference external" href="https://github.com/executablebooks/mdit-py-plugins/pull/20"><code class="docutils literal notranslate"><span class="pre">wordcount_plugin</span></code></a>.</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="k">&gt; </span><span class="ge">{sub-ref}`today` | {sub-ref}`wordcount-words` words | {sub-ref}`wordcount-minutes` min read</span>
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="../syntax/roles-and-directives.html"><span class="std std-doc">the roles syntax guide</span></a> for further information.</p>
+</li>
+<li><p>The <strong><code class="docutils literal notranslate"><span class="pre">dmath_double_inline</span></code></strong> configuration option allows display math (i.e. <code class="docutils literal notranslate"><span class="pre">$$</span></code>) within an inline context.
+See <a class="reference internal" href="../syntax/optional.html#math-shortcuts"><span class="std std-ref">the math syntax guide</span></a> for further information.</p></li>
+</ul>
+</section>
+<section id="remove-v0-13-deprecations">
+<h3>21.3.&nbsp;&nbsp;Remove v0.13 deprecations ‼️<a class="headerlink" href="#remove-v0-13-deprecations" title="Link to this heading">#</a></h3>
+<p>The deprecations made to extension configurations and colon fences in <code class="docutils literal notranslate"><span class="pre">0.13.0</span></code> (see below) have now been removed:</p>
+<ul class="simple">
+<li><p>Configuration variables: <code class="docutils literal notranslate"><span class="pre">myst_admonition_enable</span></code>, <code class="docutils literal notranslate"><span class="pre">myst_figure_enable</span></code>, <code class="docutils literal notranslate"><span class="pre">myst_dmath_enable</span></code>, <code class="docutils literal notranslate"><span class="pre">myst_amsmath_enable</span></code>, <code class="docutils literal notranslate"><span class="pre">myst_deflist_enable</span></code>, <code class="docutils literal notranslate"><span class="pre">myst_html_img_enable</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">:::{admonition,class}</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">:::{admonition}\n:class:</span> <span class="pre">class</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">:::{figure}</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">:::{figure-md}</span></code></p></li>
+</ul>
+</section>
+<section id="fix-extraction-of-nested-footnotes">
+<h3>21.4.&nbsp;&nbsp;Fix extraction of nested footnotes 🐛<a class="headerlink" href="#fix-extraction-of-nested-footnotes" title="Link to this heading">#</a></h3>
+<p>Previously footnote definitions in block elements like lists would crash the parsing:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="k">-</span><span class="w"> </span>[<span class="nl">^e</span>]: <span class="na">footnote definition in a block element</span>
+</pre></div>
+</div>
+<p>These are now correctly extracted.</p>
+</section>
+</section>
+<section id="id26">
+<h2>22.&nbsp;&nbsp;0.13.7 - 2021-04-25<a class="headerlink" href="#id26" title="Link to this heading">#</a></h2>
+<p>👌 IMPROVE: Add warning for nested headers:</p>
+<p>Nested headers are not supported within most elements (this is a limitation of the docutils/sphinx document structure), and can lead to unexpected outcomes.
+For example in admonitions:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>```{note}
+<span class="gh"># Unsupported Header</span>
+```
+</pre></div>
+</div>
+<p>A warning (of type <code class="docutils literal notranslate"><span class="pre">myst.nested_header</span></code>) is now emitted when this occurs.</p>
+<p>🔧 MAINTAIN: Python 3.9 is now officially supported.</p>
+</section>
+<section id="id27">
+<h2>23.&nbsp;&nbsp;0.13.6 - 2021-04-10<a class="headerlink" href="#id27" title="Link to this heading">#</a></h2>
+<p>🐛 FIX: docutils <code class="docutils literal notranslate"><span class="pre">v0.17</span></code> compatibility</p>
+</section>
+<section id="id28">
+<h2>24.&nbsp;&nbsp;0.13.5 - 2021-02-15<a class="headerlink" href="#id28" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>⬆️ UPGRADE: required markdown-it-py to <code class="docutils literal notranslate"><span class="pre">v0.6.2</span></code>:
+In particular, this fixes missing source line mappings for table rows and their children</p></li>
+<li><p>👌 IMPROVE: Store <code class="docutils literal notranslate"><span class="pre">rawtext</span></code> in AST nodes:
+We now ensure that the raw text is propagated from the Markdown tokens to the Sphinx AST.
+In particular, this is required by the <code class="docutils literal notranslate"><span class="pre">gettext</span></code> builder, to generate translation POT templates.
+Thanks to <a class="github reference external" href="https://github.com/jpmckinney">&#64;jpmckinney</a>!</p></li>
+<li><p>✨ NEW: Add warning types <code class="docutils literal notranslate"><span class="pre">myst.subtype</span></code>:
+All parsing warnings are assigned a type/subtype, and also the messages are appended with them.
+These warning types can be suppressed with the sphinx <code class="docutils literal notranslate"><span class="pre">suppress_warnings</span></code> config option.
+See <a class="reference internal" href="../configuration.html#myst-warnings"><span class="std std-ref">How-to suppress warnings</span></a> for more information.</p></li>
+</ul>
+</section>
+<section id="id29">
+<h2>25.&nbsp;&nbsp;0.13.3 - 2021-01-20<a class="headerlink" href="#id29" title="Link to this heading">#</a></h2>
+<p>Minor fixes:</p>
+<ul class="simple">
+<li><p>🐛 FIX: front-matter parsing for bibliographic keys</p></li>
+<li><p>🐛 FIX: directive/role name translations</p></li>
+<li><p>👌 IMPROVE: Add warning for multiple footnote definitions</p></li>
+</ul>
+</section>
+<section id="id30">
+<h2>26.&nbsp;&nbsp;0.13.2 - 2021-01-20<a class="headerlink" href="#id30" title="Link to this heading">#</a></h2>
+<dl class="simple myst">
+<dt>✨ NEW: Add <code class="docutils literal notranslate"><span class="pre">html_admonition</span></code> extension</dt><dd><p>By adding <code class="docutils literal notranslate"><span class="pre">&quot;html_admonition&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">myst_enable_extensions</span></code>, you can enable parsing of <code class="docutils literal notranslate"><span class="pre">&lt;div</span> <span class="pre">class=&quot;admonition&quot;&gt;</span></code> HTML blocks to sphinx admonitions.</p>
+</dd>
+<dd><p>This is helpful when you care about viewing the “source” Markdown, such as in Jupyter Notebooks.</p>
+</dd>
+<dd><p>For example:</p>
+<div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;admonition note&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;html-admonition&quot;</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;title&quot;</span><span class="p">&gt;</span>This is the **title**<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+This is the *content*
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+</dd>
+<dd><p>See <a class="reference internal" href="../syntax/optional.html"><span class="std std-doc">the optional syntax guide</span></a> for further information.</p>
+</dd>
+<dt>👌 IMPROVE: Footnotes</dt><dd><p>If the label is an integer, then it will always use this integer for the rendered label (i.e. they are manually numbered).</p>
+</dd>
+<dd><p>Add <code class="docutils literal notranslate"><span class="pre">myst_footnote_transition</span></code> configuration, to turn on/off transition line.</p>
+</dd>
+<dd><p>Add <code class="docutils literal notranslate"><span class="pre">footnotes</span></code> class to transition <code class="docutils literal notranslate"><span class="pre">&lt;hr&gt;</span></code> in HTML.</p>
+</dd>
+<dd><p>See <a class="reference internal" href="../syntax/typography.html"><span class="std std-doc">the typography guide</span></a> for further information.</p>
+</dd>
+<dt>👌 IMPROVE: <code class="docutils literal notranslate"><span class="pre">substitution</span></code> extension logic</dt><dd><p>Parse inline substitutions without block rules, unless the substitution starts with a directive.</p>
+</dd>
+<dt>🐛 FIX: Render front-matter as <code class="docutils literal notranslate"><span class="pre">field_list</span></code></dt><dd><p>To improve use by sphinx extensions).</p>
+</dd>
+<dt>👌 IMPROVE: Code quality</dt><dd><p>Add isort and mypy type checking to code base.</p>
+</dd>
+</dl>
+<p>(thanks to contributors <a class="github reference external" href="https://github.com/akhmerov">&#64;akhmerov</a>, <a class="github reference external" href="https://github.com/tfiers">&#64;tfiers</a>)</p>
+</section>
+<section id="id31">
+<h2>27.&nbsp;&nbsp;0.13.1 - 2020-12-31<a class="headerlink" href="#id31" title="Link to this heading">#</a></h2>
+<p>👌 Directives can now be used for inline substitutions, e.g.</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>---
+substitutions:
+  key: |
+    ```{image} img/fun-fish.png
+    :alt: fishy
+    :height: 20px
+<span class="gu">    ```</span>
+<span class="gu">---</span>
+
+An inline image: {{ key }}
+</pre></div>
+</div>
+</section>
+<section id="id32">
+<h2>28.&nbsp;&nbsp;0.13.0 - 2020-12-18<a class="headerlink" href="#id32" title="Link to this heading">#</a></h2>
+<p>This release makes some major updates to the optional syntaxes.
+For full details see <a class="reference internal" href="../syntax/optional.html"><span class="std std-doc">Optional MyST Syntaxes</span></a>.</p>
+<section id="deprecations">
+<h3>28.1.&nbsp;&nbsp;🗑 Deprecations<a class="headerlink" href="#deprecations" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">myst_enable_extensions</span> <span class="pre">=</span> <span class="pre">[&quot;dollarmath&quot;,</span> <span class="pre">...]</span></code> now replaces and deprecates individual enable configuration variables: <code class="docutils literal notranslate"><span class="pre">admonition_enable</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">&quot;colon_fence&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">figure_enable</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">&quot;colon_fence&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">dmath_enable</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">&quot;dollarmath&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">amsmath</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">&quot;colon_fence&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">deflist_enable</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">&quot;deflist&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">html_img_enable</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">&quot;html_image&quot;</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">colon_fence</span></code> extension (replacing <code class="docutils literal notranslate"><span class="pre">admonition_enable</span></code>) now works exactly the same as normal <code class="docutils literal notranslate"><span class="pre">```</span></code> code fences, but using <code class="docutils literal notranslate"><span class="pre">:::</span></code> delimiters. This is helpful for directives that contain Markdown text, for example:</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>:::{admonition} The title
+:class: note
+
+This note contains <span class="ge">*Markdown*</span>
+:::
+</pre></div>
+</div>
+</section>
+<section id="new">
+<h3>28.2.&nbsp;&nbsp;✨ New<a class="headerlink" href="#new" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">smartquotes</span></code> extension will automatically convert standard quotations to their opening/closing variants:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">'single</span> <span class="pre">quotes'</span></code>: ‘single quotes’</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;double</span> <span class="pre">quotes&quot;</span></code>:  “double quotes”</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">linkify</span></code> extension will automatically identify “bare” web URLs, like <code class="docutils literal notranslate"><span class="pre">www.example.com</span></code>,  and add hyperlinks; <a class="reference external" href="http://www.example.com">www.example.com</a>.
+This extension requires that <a class="reference external" href="https://github.com/tsutsu3/linkify-it-py">linkify-it-py</a> is installed.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">replacements</span></code> extension will automatically convert some common typographic texts, such as <code class="docutils literal notranslate"><span class="pre">+-</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">±</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">substitution</span></code> extension allows you to specify “substitution definitions” in either the <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> (as <code class="docutils literal notranslate"><span class="pre">myst_substitutions</span></code>) and/or individual file’s front-matter (front-matter takes precedence), which will then replace substitution references. For example:</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>---
+substitutions:
+<span class="gu">  key1: definition</span>
+<span class="gu">---</span>
+{{ key1 }}
+</pre></div>
+</div>
+<p>The substitutions are assessed as <a class="reference external" href="http://jinja.palletsprojects.com/">jinja2 expressions</a> and includes the <a class="reference external" href="https://www.sphinx-doc.org/en/master/extdev/envapi.html" title="Sphinx 9.1.0">Sphinx Environment</a> as <code class="docutils literal notranslate"><span class="pre">env</span></code>, so you can do powerful thinks like:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{{</span> <span class="p">[</span><span class="n">key1</span><span class="p">,</span> <span class="n">env</span><span class="o">.</span><span class="n">docname</span><span class="p">]</span> <span class="o">|</span> <span class="n">join</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">)</span> <span class="p">}}</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">figure-md</span></code> directive has been added (replacing <code class="docutils literal notranslate"><span class="pre">enable_figure</span></code>), which parses a “Markdown friendly” figure (used with the <code class="docutils literal notranslate"><span class="pre">colon_fence</span></code> extension):</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>:::{figure-md} fig-target
+:class: myclass
+
+&lt;img src=&quot;img/fun-fish.png&quot; alt=&quot;fishy&quot; class=&quot;bg-primary mb-1&quot; width=&quot;200px&quot;&gt;
+
+This is a caption in <span class="gs">**Markdown**</span>
+:::
+</pre></div>
+</div>
+</section>
+<section id="id33">
+<h3>28.3.&nbsp;&nbsp;👌 Improvements<a class="headerlink" href="#id33" title="Link to this heading">#</a></h3>
+<p>Using the <code class="docutils literal notranslate"><span class="pre">html_image</span></code> extension, HTML images are now processed for both blocks and (now) inline.</p>
+<p>So you can correctly do, for example:</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>I’m an inline image: &lt;img src=&quot;img/fun-fish.png&quot; height=&quot;20px&quot;&gt;
+
+| table column                              |
+| ----------------------------------------- |
+| &lt;img src=&quot;img/fun-fish.png&quot; width=&quot;20px&quot;&gt; |
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id34">
+<h2>29.&nbsp;&nbsp;0.12.10 - 2020-09-21<a class="headerlink" href="#id34" title="Link to this heading">#</a></h2>
+<dl class="simple myst">
+<dt>🐛 FIX: allow dates to be parsed in frontmatter.</dt><dd><p>This fixes a bug that would raise errors at parse time if non-string date objects were in front-matter YAML. See <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/253#">PR #253</a></p>
+</dd>
+</dl>
+</section>
+<section id="id35">
+<h2>30.&nbsp;&nbsp;0.12.9 - 2020-09-08<a class="headerlink" href="#id35" title="Link to this heading">#</a></h2>
+<dl class="simple myst">
+<dt>✨ NEW: Auto-generate heading anchors.</dt><dd><p>This utilises <code class="docutils literal notranslate"><span class="pre">markdown-it-py</span></code>’s <code class="docutils literal notranslate"><span class="pre">anchors-plugin</span></code>, to generate unique anchor “slugs” for each header (up to a certain level),
+and allows them to be referenced <em>via</em> a relative path, e.g. <code class="docutils literal notranslate"><span class="pre">[](./file.md#header-anchor)</span></code>, or in the same document, e.g. <code class="docutils literal notranslate"><span class="pre">[](#header-anchor)</span></code>.</p>
+<p>Slugs are generated in the GitHub style (<a class="reference external" href="https://github.com/Flet/github-slugger">see here</a>); lower-case text, removing punctuation, replacing spaces with <code class="docutils literal notranslate"><span class="pre">-</span></code>, enforce uniqueness <em>via</em> suffix enumeration <code class="docutils literal notranslate"><span class="pre">-1</span></code>.</p>
+<p>It is enabled in your <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> <em>via</em> <code class="docutils literal notranslate"><span class="pre">myst_heading_anchors</span> <span class="pre">=</span> <span class="pre">2</span></code> (sets maximum heading level).</p>
+<p>See <a class="reference internal" href="../syntax/optional.html#auto-generated-header-anchors"><span class="std std-ref">the documentation here</span></a>.</p>
+</dd>
+<dt>🐛 FIX: doc reference resolution for singlehtml/latex.</dt><dd><p>These reference resolutions are passed to the “missing-reference” event, and require the <code class="docutils literal notranslate"><span class="pre">node[&quot;refdoc&quot;]</span></code> attribute to be available, which was missing for <code class="docutils literal notranslate"><span class="pre">[text](./path/to/file.md)</span></code> type references.</p>
+</dd>
+</dl>
+</section>
+<section id="id36">
+<h2>31.&nbsp;&nbsp;0.12.7 - 2020-08-31<a class="headerlink" href="#id36" title="Link to this heading">#</a></h2>
+<dl class="simple myst">
+<dt>✨ NEW: Want to include your <a class="reference external" href="http://README.md">README.md</a> in the documentation?</dt><dd><p>See <a class="reference internal" href="../faq/index.html#howto-include-readme"><span class="std std-ref">including a file from outside the docs folder</span></a>.</p>
+</dd>
+</dl>
+<p>(👌 added <code class="docutils literal notranslate"><span class="pre">relative-docs</span></code> option in 0.12.8)</p>
+</section>
+<section id="id37">
+<h2>32.&nbsp;&nbsp;0.12.5 - 2020-08-28<a class="headerlink" href="#id37" title="Link to this heading">#</a></h2>
+<dl class="simple myst">
+<dt>✨ NEW: Add Markdown figure syntax</dt><dd><p>Setting <code class="docutils literal notranslate"><span class="pre">myst_figure_enable</span> <span class="pre">=</span> <span class="pre">True</span></code> in your sphinx <code class="docutils literal notranslate"><span class="pre">conf.py</span></code>, combines the above two extended syntaxes,
+to create a fully Markdown compliant version of the <code class="docutils literal notranslate"><span class="pre">figure</span></code> directive.
+See <a class="reference internal" href="../syntax/optional.html#markdown-figures"><span class="std std-ref">Markdown Figures</span></a> for details.</p>
+</dd>
+</dl>
+<p>(👌 formatting of caption improved in 0.12.6)</p>
+</section>
+<section id="id38">
+<h2>33.&nbsp;&nbsp;0.12.4 - 2020-08-27<a class="headerlink" href="#id38" title="Link to this heading">#</a></h2>
+<p>👌 IMPROVE: the mathjax extension is now only overridden if strictly necessary (to support dollar and ams math), and the override is more precise, to mitigate any unwanted side-effects</p>
+</section>
+<section id="id39">
+<h2>34.&nbsp;&nbsp;0.12.3 - 2020-08-26<a class="headerlink" href="#id39" title="Link to this heading">#</a></h2>
+<dl class="simple myst">
+<dt>✨ NEW: Add definition lists.</dt><dd><p>This addition, enabled by <code class="docutils literal notranslate"><span class="pre">myst_deflist_enable</span> <span class="pre">=</span> <span class="pre">True</span></code>, allows for “Pandoc style” definition lists to be parsed and rendered, e.g.</p>
+</dd>
+</dl>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>Term 1
+: Definition
+</pre></div>
+</div>
+<p>See the <a class="reference external" href="https://myst-parser.readthedocs.io/en/latest/syntax/optional.html#definition-lists">Definition Lists documentation</a> for further details.</p>
+<dl class="simple myst">
+<dt>👌 IMPROVE: mathjax_config override.</dt><dd><p>Only <code class="docutils literal notranslate"><span class="pre">mathjax_config[&quot;tex2jax&quot;]</span></code> will now be overridden, in order to not interfere with other user configurations, such as adding TeX macros.
+The configuration name has also changed from <code class="docutils literal notranslate"><span class="pre">myst_override_mathjax</span></code> to <code class="docutils literal notranslate"><span class="pre">myst_update_mathjax</span></code>.
+See <a class="reference external" href="https://myst-parser.readthedocs.io/en/latest/syntax/syntax.html#mathjax-and-math-parsing">Mathjax and math parsing</a> for further details.</p>
+</dd>
+</dl>
+</section>
+<section id="id40">
+<h2>35.&nbsp;&nbsp;0.12.2 - 2020-08-25<a class="headerlink" href="#id40" title="Link to this heading">#</a></h2>
+<dl class="simple myst">
+<dt>✨ NEW: Add the <code class="docutils literal notranslate"><span class="pre">eval-rst</span></code> directive</dt><dd><p>This directive parses its contents as ReStructuredText, which integrates back into the rest of the document, e.g. for cross-referencing. See <a class="reference external" href="https://myst-parser.readthedocs.io/en/latest/syntax/syntax.html#how-directives-parse-content">this documentation</a> for further explanation.</p>
+<p>In particular, this addition solves some outstanding user requests:</p>
+<ul class="simple">
+<li><p>How-to <a class="reference external" href="https://myst-parser.readthedocs.io/en/latest/using/howto.html#include-rst-files-into-a-markdown-file">include rST files into a Markdown file</a></p></li>
+<li><p>How-to <a class="reference external" href="https://myst-parser.readthedocs.io/en/latest/using/howto.html#use-sphinx-ext-autodoc-in-markdown-files">Use sphinx.ext.autodoc in Markdown files</a></p></li>
+</ul>
+<p>Thanks to <a class="github reference external" href="https://github.com/stephenroller">&#64;stephenroller</a> for the contribution 🎉</p>
+</dd>
+</dl>
+</section>
+<section id="id41">
+<h2>36.&nbsp;&nbsp;0.12.1 - 2020-08-19<a class="headerlink" href="#id41" title="Link to this heading">#</a></h2>
+<p>✨ NEW: Add <code class="docutils literal notranslate"><span class="pre">myst_commonmark_only</span></code> config option, for restricting the parser to strict CommonMark (no extensions).</p>
+</section>
+<section id="id42">
+<h2>37.&nbsp;&nbsp;0.12.0 - 2020-08-19<a class="headerlink" href="#id42" title="Link to this heading">#</a></h2>
+<section id="breaking">
+<h3>37.1.&nbsp;&nbsp;‼️ BREAKING<a class="headerlink" href="#breaking" title="Link to this heading">#</a></h3>
+<p>If you are using math in your documents, be sure to read the updated <a class="reference external" href="https://myst-parser.readthedocs.io/en/latest/syntax/syntax.html#math-shortcuts">Math syntax guide</a>!
+In particular, the Mathjax configuration is now overridden, such that LaTeX environments will only be rendered if <code class="docutils literal notranslate"><span class="pre">myst_amsmath_enable=True</span></code> is set.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">myst_math_delimiters</span></code> option has also been removed (please open an issue if you would like brackets math parsing to be re-implemented).</p>
+<p>In addition the <code class="docutils literal notranslate"><span class="pre">myst_html_img</span></code> option name has been changed to <code class="docutils literal notranslate"><span class="pre">myst_html_img_enable</span></code>.</p>
+<p>Some underlying code has also been refactored, to centralise handling of configuration options (see <a class="reference external" href="https://github.com/executablebooks/MyST-Parser/commit/98573b9c6e3602ab31d627b5266ae5c1ba2c9e5f">commit 98573b9</a>).</p>
+</section>
+<section id="improved">
+<h3>37.2.&nbsp;&nbsp;Improved 👌<a class="headerlink" href="#improved" title="Link to this heading">#</a></h3>
+<p>More configuration options for math parsing (see <a class="reference external" href="https://myst-parser.readthedocs.io/en/latest/using/intro.html#myst-configuration-options">MyST configuration options</a>).</p>
+</section>
+</section>
+<section id="id43">
+<h2>38.&nbsp;&nbsp;0.11.2 - 2020-07-13<a class="headerlink" href="#id43" title="Link to this heading">#</a></h2>
+<section id="added">
+<h3>38.1.&nbsp;&nbsp;Added ✨<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;img</span> <span class="pre">src=&quot;file.png&quot;</span> <span class="pre">width=&quot;200px&quot;&gt;</span></code> tag parsing to sphinx representation, see <a class="reference external" href="https://myst-parser.readthedocs.io/en/latest/syntax/syntax.html#images">the image syntax guide</a></p></li>
+</ul>
+</section>
+<section id="id44">
+<h3>38.2.&nbsp;&nbsp;Improved 👌<a class="headerlink" href="#id44" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">[title](link)</span></code> syntax now works with intersphinx references.
+Recognised URI schemas can also be configured, see the <a class="reference external" href="https://myst-parser.readthedocs.io/en/latest/using/intro.html#myst-configuration-options">configuration options</a></p></li>
+</ul>
+</section>
+</section>
+<section id="id45">
+<h2>39.&nbsp;&nbsp;0.11.1 - 2020-07-12<a class="headerlink" href="#id45" title="Link to this heading">#</a></h2>
+<section id="fix">
+<h3>39.1.&nbsp;&nbsp;Fix<a class="headerlink" href="#fix" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Correctly pin required minimum markdown-it-py version</p></li>
+</ul>
+</section>
+</section>
+<section id="id46">
+<h2>40.&nbsp;&nbsp;0.11.0 - 2020-07-12<a class="headerlink" href="#id46" title="Link to this heading">#</a></h2>
+<section id="id47">
+<h3>40.1.&nbsp;&nbsp;Added ✨<a class="headerlink" href="#id47" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>Special admonition directive syntax (optional):</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>:::{note}
+This text is <span class="gs">**standard**</span> <span class="ge">_Markdown_</span>
+:::
+</pre></div>
+</div>
+<p>See <a class="reference external" href="https://myst-parser.readthedocs.io/en/latest/syntax/syntax.html#admonition-directives-special-syntax-optional">the syntax guide section</a> for details.</p>
+</li>
+<li><p>Direct parsing of <a class="reference external" href="https://ctan.org/pkg/amsmath">amsmath</a> LaTeX equations (optional).
+See <a class="reference external" href="https://myst-parser.readthedocs.io/en/latest/syntax/syntax.html#direct-latex-math-optional">the syntax guide section</a> for details.</p></li>
+</ul>
+</section>
+<section id="id48">
+<h3>40.2.&nbsp;&nbsp;Breaking ‼️<a class="headerlink" href="#id48" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Sphinx configuration options are now set as separate variables, rather than a single dict.
+See <a class="reference external" href="https://myst-parser.readthedocs.io/en/latest/using/intro.html#myst-configuration-options">MyST configuration options</a> for details.</p></li>
+</ul>
+</section>
+</section>
+<section id="id49">
+<h2>41.&nbsp;&nbsp;0.10.0 - 2020-07-08<a class="headerlink" href="#id49" title="Link to this heading">#</a></h2>
+<p>(<a class="reference external" href="https://github.com/executablebooks/MyST-Parser/compare/v0.9.1...aaed58808af485c29bbbf73c5aac10697bfa08b9">full changelog</a>)</p>
+<section id="id50">
+<h3>41.1.&nbsp;&nbsp;Improved 👌<a class="headerlink" href="#id50" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Support Sphinx version 3 in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/197#">PR #197</a> (<a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a>)</p></li>
+<li><p>Update Trove Classifiers in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/192#">PR #192</a> (<a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a>)</p></li>
+<li><p>Add functionality to use docutils specialized role in <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/pull/189#">PR #189</a> (<a class="github reference external" href="https://github.com/chrisjsewell">&#64;chrisjsewell</a>)</p></li>
+</ul>
+</section>
+<section id="contributors-to-this-release">
+<h3>41.2.&nbsp;&nbsp;Contributors to this release<a class="headerlink" href="#contributors-to-this-release" title="Link to this heading">#</a></h3>
+<p>(<a class="reference external" href="https://github.com/executablebooks/MyST-Parser/graphs/contributors?from=2020-07-20&amp;amp;to=2020-08-07&amp;amp;type=c">GitHub contributors page for this release</a>)</p>
+<p><a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3AAakashGfude+updated%3A2020-07-20..2020-08-07&amp;amp;type=Issues">&#64;AakashGfude</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Aasmeurer+updated%3A2020-07-20..2020-08-07&amp;amp;type=Issues">&#64;asmeurer</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Acholdgraf+updated%3A2020-07-20..2020-08-07&amp;amp;type=Issues">&#64;choldgraf</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Achrisjsewell+updated%3A2020-07-20..2020-08-07&amp;amp;type=Issues">&#64;chrisjsewell</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Acodecov+updated%3A2020-07-20..2020-08-07&amp;amp;type=Issues">&#64;codecov</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Awebknjaz+updated%3A2020-07-20..2020-08-07&amp;amp;type=Issues">&#64;webknjaz</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Awelcome+updated%3A2020-07-20..2020-08-07&amp;amp;type=Issues">&#64;welcome</a></p>
+</section>
+</section>
+<section id="past-releases">
+<h2>42.&nbsp;&nbsp;Past Releases<a class="headerlink" href="#past-releases" title="Link to this heading">#</a></h2>
+<section id="contributors">
+<h3>42.1.&nbsp;&nbsp;Contributors<a class="headerlink" href="#contributors" title="Link to this heading">#</a></h3>
+<p>(<a class="reference external" href="https://github.com/executablebooks/MyST-Parser/graphs/contributors?from=2020-01-01&amp;amp;to=2020-07-20&amp;amp;type=c">GitHub contributors page for these releases</a>)</p>
+<p><a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Aakhmerov+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;akhmerov</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Aasmeurer+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;asmeurer</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Acertik+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;certik</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Acholdgraf+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;choldgraf</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Achrisjsewell+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;chrisjsewell</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Acodecov+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;codecov</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Adhermes+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;dhermes</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Afilippo82+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;filippo82</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Ajlperla+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;jlperla</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Ajstac+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;jstac</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Amartinagvilas+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;martinagvilas</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Amlncn+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;mlncn</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Ammcky+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;mmcky</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Amoorepants+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;moorepants</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Anajuzilu+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;najuzilu</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Anathancarter+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;nathancarter</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Apauleveritt+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;pauleveritt</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Aphaustin+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;phaustin</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Arossbar+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;rossbar</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Arowanc1+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;rowanc1</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Asbliven+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;sbliven</a> | <a class="reference external" href="https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-Parser+involves%3Awebknjaz+updated%3A2020-01-01..2020-07-20&amp;amp;type=Issues">&#64;webknjaz</a></p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../faq/index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">FAQ</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Contribute</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">5.0.0 - 2026-01-15</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">‼️ Breaking Changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dependency-upgrades">⬆️ Dependency Upgrades</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#improvements">👌 Improvements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation">📚 Documentation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#internal-maintenance">🔧 Internal / Maintenance</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">4.0.1 - 2025-02-12</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">4.0.0 - 2024-08-05</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">3.0.1 - 2024-04-28</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bug-fixes">🐛 Bug Fixes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">3.0.0 - 2024-04-23</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#upgraded-dependencies">Upgraded dependencies</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Improvements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#internal">Internal</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Documentation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">2.0.0 - 2023-06-13</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">1.0.0 - 2023-03-07</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">0.19.2 - 2023-03-02</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">0.19.1 - 2023-03-07</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">0.19.0 - 2023-03-01</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rewritten-documentation">📚 Rewritten documentation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#add-sphinx-6-support-drop-sphinx-4">⬆️ Add Sphinx 6 support, drop Sphinx 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extended-docutils-single-page-support">📄 Extended docutils (single-page) support</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extended-markdown-links">🔗 Extended Markdown links</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#attributes-syntax"><code class="docutils literal notranslate"><span class="pre">{}</span></code> Attributes syntax</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#miscellaneous-improvements">👌 Miscellaneous improvements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-contributions">Additional contributions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">0.18.1 - 2022-27-09</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">0.18.0 - 2022-06-07</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">Breaking changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#key-prs">Key PRs</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">0.17.2 - 2022-04-17</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">0.17.1 - 2022-04-15</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">0.17.0 - 2022-02-11</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#markdown-link-resolution-improvements">‼️ Markdown link resolution improvements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dollarmath-is-now-disabled-by-default">‼️ Dollarmath is now disabled by default</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#drop-python-3-6-support">⬆️ Drop Python 3.6 support</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#add-the-strikethrough-extension-and-myst-gfm-only-configuration">✨ Add the <code class="docutils literal notranslate"><span class="pre">strikethrough</span></code> extension and <code class="docutils literal notranslate"><span class="pre">myst_gfm_only</span></code> configuration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#add-myst-title-to-header-configuration">✨ Add <code class="docutils literal notranslate"><span class="pre">myst_title_to_header</span></code> configuration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#internal-improvements">👌 Internal improvements</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">0.16.1 - 2021-12-16</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">0.16.0 - 2021-12-06</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#upgrade-of-markdown-parser">Upgrade of Markdown parser</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#improvements-for-docutils-only-use">Improvements for Docutils-only use</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#include-myst-files-in-rst-files">Include MyST files in RST files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#addition-of-the-fieldlist-syntax-extension">Addition of the <code class="docutils literal notranslate"><span class="pre">fieldlist</span></code> syntax extension</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#improvements-to-table-rendering">Improvements to table rendering</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pull-requests">Pull Requests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new-contributors">New Contributors</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">0.15.2 - 2021-08-26</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">0.15.1 - 2021-06-18</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">0.15.0 - 2021-06-13</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#upgraded-to-sphinx-v4">Upgraded to <code class="docutils literal notranslate"><span class="pre">sphinx</span></code> v4 ⬆️</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed-mathjax-handling">Changed MathJax handling ♻️</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#set-url-scheme-defaults">Set URL scheme defaults ‼️</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added-myst-heading-slug-func-option">Added <code class="docutils literal notranslate"><span class="pre">myst_heading_slug_func</span></code> option 👌</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">0.14.0 - 2021-05-04</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#upgrade-to-markdown-it-py-v1-0">Upgrade to <code class="docutils literal notranslate"><span class="pre">markdown-it-py</span></code> v1.0 ⬆️</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">New Features ✨</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#remove-v0-13-deprecations">Remove v0.13 deprecations ‼️</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fix-extraction-of-nested-footnotes">Fix extraction of nested footnotes 🐛</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">0.13.7 - 2021-04-25</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">0.13.6 - 2021-04-10</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">0.13.5 - 2021-02-15</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">0.13.3 - 2021-01-20</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">0.13.2 - 2021-01-20</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">0.13.1 - 2020-12-31</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">0.13.0 - 2020-12-18</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deprecations">🗑 Deprecations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new">✨ New</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id33">👌 Improvements</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id34">0.12.10 - 2020-09-21</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id35">0.12.9 - 2020-09-08</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id36">0.12.7 - 2020-08-31</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id37">0.12.5 - 2020-08-28</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id38">0.12.4 - 2020-08-27</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id39">0.12.3 - 2020-08-26</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id40">0.12.2 - 2020-08-25</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id41">0.12.1 - 2020-08-19</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id42">0.12.0 - 2020-08-19</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking">‼️ BREAKING</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#improved">Improved 👌</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id43">0.11.2 - 2020-07-13</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added ✨</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id44">Improved 👌</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id45">0.11.1 - 2020-07-12</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fix">Fix</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id46">0.11.0 - 2020-07-12</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id47">Added ✨</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id48">Breaking ‼️</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id49">0.10.0 - 2020-07-08</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id50">Improved 👌</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#contributors-to-this-release">Contributors to this release</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#past-releases">Past Releases</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#contributors">Contributors</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Executable Book Project
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Executable Book Project.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Mar 19, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

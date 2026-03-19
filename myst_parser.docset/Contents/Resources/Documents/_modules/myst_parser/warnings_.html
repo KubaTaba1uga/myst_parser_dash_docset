@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>myst_parser.warnings_</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/local.css?v=75cb3a9e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=1ae7504c"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/myst_parser/warnings_';</script>
+    <link rel="icon" href="../../_static/logo-square.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="5.0.0" />
+    <meta name="docbuild:last-update" content="Mar 19, 2026"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo-wide.svg" class="logo__image only-light" alt=" - Home"/>
+    <img src="../../_static/logo-wide.svg" class="logo__image only-dark pst-js-only" alt=" - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../index.html">
+                    🔎 Overview
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../intro.html">🚀 Get Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../live-preview.html">⚡ Live Preview</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">✏️ Authoring</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/typography.html">Typography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/admonitions.html">Admonitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/images_and_figures.html">Images and figures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/tables.html">Tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/code_and_apis.html">Source code and APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/cross-referencing.html">Cross-references</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/math.html">Math and equations</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../configuration.html">Configuration</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../syntax/organising_content.html">Organising content</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../syntax/examples/content_child1.html">Content child 1</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../syntax/examples/content_child2.html">Content child 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/optional.html">Syntax Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/roles-and-directives.html">Roles and Directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../docutils.html">Single Page Builds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq/index.html">FAQ</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📖 Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../develop/_changelog.html">Changelog</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../develop/index.html">Contribute</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../develop/contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../develop/architecture.html">The MyST implementation architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../develop/test_infrastructure.html">Testing Infrastructure</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/reference.html">Syntax tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../develop/background.html">Background</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../apidocs/index.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.config.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.main</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.config.dc_validators.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.dc_validators</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.parsers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.parsers.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.parsers.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.options</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.parsers.mdit.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.mdit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.parsers.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.docutils_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.parsers.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.sphinx_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.parsers.parse_html.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.mdit_to_docutils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.mdit_to_docutils.transforms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.transforms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.mdit_to_docutils.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.mdit_to_docutils.html_to_nodes.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.html_to_nodes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.mdit_to_docutils.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.sphinx_ext.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.sphinx_ext.mathjax.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.mathjax</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.sphinx_ext.myst_refs.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.myst_refs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.sphinx_ext.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.sphinx_ext.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.main</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.inventory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.inventory</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.cli.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.cli</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.warnings_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.warnings_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.docutils_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.mocking.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mocking</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/MyST-Parser" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/MyST-Parser/issues/new?title=Issue%20on%20page%20%2F_modules/myst_parser/warnings_.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for myst_parser.warnings_</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Central handling of warnings for the myst extension.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">docutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">utils</span>
+
+
+<div class="viewcode-block" id="MystWarnings">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.warnings_.html#myst_parser.warnings_.MystWarnings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MystWarnings</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;MyST warning types.&quot;&quot;&quot;</span>
+
+    <span class="n">DEPRECATED</span> <span class="o">=</span> <span class="s2">&quot;deprecated&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Deprecated usage.&quot;&quot;&quot;</span>
+    <span class="n">NOT_SUPPORTED</span> <span class="o">=</span> <span class="s2">&quot;not_supported&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Functionality that is not yet supported in docutils.&quot;&quot;&quot;</span>
+
+    <span class="n">RENDER_METHOD</span> <span class="o">=</span> <span class="s2">&quot;render&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The render method is not implemented.&quot;&quot;&quot;</span>
+
+    <span class="n">MD_TOPMATTER</span> <span class="o">=</span> <span class="s2">&quot;topmatter&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Issue reading front-matter.&quot;&quot;&quot;</span>
+    <span class="n">MD_DEF_DUPE</span> <span class="o">=</span> <span class="s2">&quot;duplicate_def&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Duplicate Markdown reference definition.&quot;&quot;&quot;</span>
+    <span class="n">MD_HEADING_NON_CONSECUTIVE</span> <span class="o">=</span> <span class="s2">&quot;header&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Non-consecutive heading levels.&quot;&quot;&quot;</span>
+
+    <span class="n">DIRECTIVE_PARSING</span> <span class="o">=</span> <span class="s2">&quot;directive_parse&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Issue parsing directive.&quot;&quot;&quot;</span>
+    <span class="n">DIRECTIVE_OPTION</span> <span class="o">=</span> <span class="s2">&quot;directive_option&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Issue parsing directive options.&quot;&quot;&quot;</span>
+    <span class="n">DIRECTIVE_OPTION_COMMENTS</span> <span class="o">=</span> <span class="s2">&quot;directive_comments&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Directive options has # comments, which may not be supported in future versions.&quot;&quot;&quot;</span>
+    <span class="n">DIRECTIVE_BODY</span> <span class="o">=</span> <span class="s2">&quot;directive_body&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Issue parsing directive body.&quot;&quot;&quot;</span>
+    <span class="n">UNKNOWN_DIRECTIVE</span> <span class="o">=</span> <span class="s2">&quot;directive_unknown&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Unknown directive.&quot;&quot;&quot;</span>
+    <span class="n">UNKNOWN_ROLE</span> <span class="o">=</span> <span class="s2">&quot;role_unknown&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Unknown role.&quot;&quot;&quot;</span>
+
+    <span class="c1"># cross-reference resolution</span>
+    <span class="n">XREF_AMBIGUOUS</span> <span class="o">=</span> <span class="s2">&quot;xref_ambiguous&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Multiple targets were found for a cross-reference.&quot;&quot;&quot;</span>
+    <span class="n">XREF_MISSING</span> <span class="o">=</span> <span class="s2">&quot;xref_missing&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A target was not found for a cross-reference.&quot;&quot;&quot;</span>
+    <span class="n">INV_LOAD</span> <span class="o">=</span> <span class="s2">&quot;inv_retrieval&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Failure to retrieve or load an inventory.&quot;&quot;&quot;</span>
+    <span class="n">IREF_MISSING</span> <span class="o">=</span> <span class="s2">&quot;iref_missing&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A target was not found for an inventory reference.&quot;&quot;&quot;</span>
+    <span class="n">IREF_AMBIGUOUS</span> <span class="o">=</span> <span class="s2">&quot;iref_ambiguous&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Multiple targets were found for an inventory reference.&quot;&quot;&quot;</span>
+    <span class="n">LEGACY_DOMAIN</span> <span class="o">=</span> <span class="s2">&quot;domains&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A legacy domain found, which does not support `resolve_any_xref`.&quot;&quot;&quot;</span>
+
+    <span class="c1"># extensions</span>
+    <span class="n">HEADING_SLUG</span> <span class="o">=</span> <span class="s2">&quot;heading_slug&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;An error occurred computing a heading slug.&quot;&quot;&quot;</span>
+    <span class="n">STRIKETHROUGH</span> <span class="o">=</span> <span class="s2">&quot;strikethrough&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Strikethrough warning, since only implemented in HTML.&quot;&quot;&quot;</span>
+    <span class="n">HTML_PARSE</span> <span class="o">=</span> <span class="s2">&quot;html&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;HTML could not be parsed.&quot;&quot;&quot;</span>
+    <span class="n">INVALID_ATTRIBUTE</span> <span class="o">=</span> <span class="s2">&quot;attribute&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Invalid attribute value.&quot;&quot;&quot;</span>
+    <span class="n">SUBSTITUTION</span> <span class="o">=</span> <span class="s2">&quot;substitution&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Substitution could not be resolved.&quot;&quot;&quot;</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_suppressed_warning</span><span class="p">(</span>
+    <span class="nb">type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">subtype</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">suppress_warnings</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check whether the warning is suppressed or not.</span>
+
+<span class="sd">    Mirrors:</span>
+<span class="sd">    https://github.com/sphinx-doc/sphinx/blob/47d9035bca9e83d6db30a0726a02dc9265bd66b1/sphinx/util/logging.py</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">type</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="n">subtarget</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+
+    <span class="k">for</span> <span class="n">warning_type</span> <span class="ow">in</span> <span class="n">suppress_warnings</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">&quot;.&quot;</span> <span class="ow">in</span> <span class="n">warning_type</span><span class="p">:</span>
+            <span class="n">target</span><span class="p">,</span> <span class="n">subtarget</span> <span class="o">=</span> <span class="n">warning_type</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">target</span><span class="p">,</span> <span class="n">subtarget</span> <span class="o">=</span> <span class="n">warning_type</span><span class="p">,</span> <span class="kc">None</span>
+
+        <span class="k">if</span> <span class="n">target</span> <span class="o">==</span> <span class="nb">type</span> <span class="ow">and</span> <span class="n">subtarget</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">subtype</span><span class="p">,</span> <span class="s2">&quot;*&quot;</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">True</span>
+
+    <span class="k">return</span> <span class="kc">False</span>
+
+
+<div class="viewcode-block" id="create_warning">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.warnings_.html#myst_parser.warnings_.create_warning">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_warning</span><span class="p">(</span>
+    <span class="n">document</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">document</span><span class="p">,</span>
+    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">subtype</span><span class="p">:</span> <span class="n">MystWarnings</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">wtype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">node</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">line</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">append_to</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">nodes</span><span class="o">.</span><span class="n">system_message</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generate a warning, logging if it is necessary.</span>
+
+<span class="sd">    If the warning type is listed in the ``suppress_warnings`` configuration,</span>
+<span class="sd">    then ``None`` will be returned and no warning logged.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># In general we want to both create a warning node within the document AST,</span>
+    <span class="c1"># and also log the warning to output it in the CLI etc.</span>
+    <span class="c1"># docutils and sphinx have different ways of doing this, so we need to handle both.</span>
+    <span class="c1"># Note also that in general we want to show the type/subtype in the warning message,</span>
+    <span class="c1"># but this was added as an option to sphinx in v7.3, and made the default in v8.0.</span>
+
+    <span class="n">type_str</span> <span class="o">=</span> <span class="n">wtype</span> <span class="k">if</span> <span class="n">wtype</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">&quot;myst&quot;</span>
+    <span class="n">subtype_str</span> <span class="o">=</span> <span class="n">subtype</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">subtype</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">subtype</span><span class="o">.</span><span class="n">value</span>
+
+    <span class="n">message_with_type</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="s2"> [</span><span class="si">{</span><span class="n">type_str</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">subtype_str</span><span class="si">}</span><span class="s2">]&quot;</span>
+
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">document</span><span class="o">.</span><span class="n">settings</span><span class="p">,</span> <span class="s2">&quot;env&quot;</span><span class="p">):</span>
+        <span class="c1"># Sphinx</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">sphinx.util.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">getLogger</span>
+
+        <span class="n">logger</span> <span class="o">=</span> <span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+            <span class="n">message</span><span class="p">,</span>
+            <span class="nb">type</span><span class="o">=</span><span class="n">type_str</span><span class="p">,</span>
+            <span class="n">subtype</span><span class="o">=</span><span class="n">subtype_str</span><span class="p">,</span>
+            <span class="n">location</span><span class="o">=</span><span class="n">node</span> <span class="k">if</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">(</span><span class="n">document</span><span class="p">[</span><span class="s2">&quot;source&quot;</span><span class="p">],</span> <span class="n">line</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">_is_suppressed_warning</span><span class="p">(</span>
+            <span class="n">type_str</span><span class="p">,</span> <span class="n">subtype_str</span><span class="p">,</span> <span class="n">document</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">env</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">suppress_warnings</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">_source</span><span class="p">,</span> <span class="n">_line</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">get_source_line</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">_source</span><span class="p">,</span> <span class="n">_line</span> <span class="o">=</span> <span class="n">document</span><span class="p">[</span><span class="s2">&quot;source&quot;</span><span class="p">],</span> <span class="n">line</span>
+        <span class="n">msg_node</span> <span class="o">=</span> <span class="n">_create_warning_node</span><span class="p">(</span><span class="n">message_with_type</span><span class="p">,</span> <span class="n">_source</span><span class="p">,</span> <span class="n">_line</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># docutils</span>
+        <span class="k">if</span> <span class="n">_is_suppressed_warning</span><span class="p">(</span>
+            <span class="n">type_str</span><span class="p">,</span> <span class="n">subtype_str</span><span class="p">,</span> <span class="n">document</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">myst_suppress_warnings</span> <span class="ow">or</span> <span class="p">[]</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">kwargs</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;base_node&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">node</span>
+        <span class="k">elif</span> <span class="n">line</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;line&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">line</span>
+        <span class="n">msg_node</span> <span class="o">=</span> <span class="n">document</span><span class="o">.</span><span class="n">reporter</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">message_with_type</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">append_to</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">append_to</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">msg_node</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">msg_node</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_create_warning_node</span><span class="p">(</span>
+    <span class="n">msg</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">line</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">nodes</span><span class="o">.</span><span class="n">system_message</span><span class="p">:</span>
+    <span class="n">kwargs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;line&quot;</span><span class="p">:</span> <span class="n">line</span><span class="p">}</span> <span class="k">if</span> <span class="n">line</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{}</span>
+    <span class="k">return</span> <span class="n">nodes</span><span class="o">.</span><span class="n">system_message</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">&quot;WARNING&quot;</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Executable Book Project
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Executable Book Project.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Mar 19, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

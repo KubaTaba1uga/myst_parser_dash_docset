@@ -1,0 +1,932 @@
+
+<!DOCTYPE html>
+
+<html data-content_root="../" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Cross-references" property="og:title"/>
+<meta content="website" property="og:type"/>
+<meta content="https://myst-parser.readthedocs.io/en/syntax/cross-referencing.html" property="og:url"/>
+<meta content="MyST Parser" property="og:site_name"/>
+<meta content="MyST-Parser offers powerful cross-referencing features, to link to URLs, documents, headers, figures and more, that are portable across output formats and generate warnings when broken. This page c..." property="og:description"/>
+<meta content="https://repository-images.githubusercontent.com/240151150/316bc480-cc23-11eb-96fc-4ab2f981a65d" property="og:image"/>
+<meta content="MyST Parser" property="og:image:alt"/>
+<meta content="MyST-Parser offers powerful cross-referencing features, to link to URLs, documents, headers, figures and more, that are portable across output formats and generate warnings when broken. This page c..." name="description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<title>Cross-references</title>
+<script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+<!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+<noscript>
+<style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+</noscript>
+<!-- Loaded before other Sphinx assets -->
+<link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../_static/pygments.css?v=8f2a1f02" rel="stylesheet" type="text/css"/>
+<link href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" rel="stylesheet" type="text/css"/>
+<link href="../_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="../_static/togglebutton.css?v=9c3e77be" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/local.css?v=75cb3a9e" rel="stylesheet" type="text/css"/>
+<!-- So that users can add custom icons -->
+<script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+<!-- Pre-loaded scripts that we'll load fully later -->
+<link as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<link as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+<script src="../_static/doctools.js?v=9bcbadda"></script>
+<script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=f281be69"></script>
+<script>let toggleHintShow = 'Click to show';</script>
+<script>let toggleHintHide = 'Click to hide';</script>
+<script>let toggleOpenOnPrint = 'true';</script>
+<script src="../_static/togglebutton.js?v=1ae7504c"></script>
+<script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+<script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
+<script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
+<script defer="defer" src="../_static/tippy/syntax/cross-referencing.78df5b0b-16ff-49b8-8b2d-a26cd4d17103.js"></script>
+<script>DOCUMENTATION_OPTIONS.pagename = 'syntax/cross-referencing';</script>
+<link href="../_static/logo-square.svg" rel="icon"/>
+<link href="../genindex.html" rel="index" title="Index"/>
+<link href="../search.html" rel="search" title="Search"/>
+<link href="math.html" rel="next" title="Math and equations"/>
+<link href="code_and_apis.html" rel="prev" title="Source code and APIs"/>
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta content="en" name="docsearch:language"/>
+<meta content="5.0.0" name="docsearch:version"/>
+<meta content="Mar 19, 2026" name="docbuild:last-update"/>
+</meta></head>
+<body data-bs-root-margin="0px 0px -60%" data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-default-mode="" data-offset="180">
+<div class="skip-link d-print-none" id="pst-skip-link"><a href="#main-content">Skip to main content</a></div>
+<div id="pst-scroll-pixel-helper"></div>
+<button class="btn rounded-pill" id="pst-back-to-top" type="button">
+<i class="fa-solid fa-arrow-up"></i>Back to top</button>
+<dialog id="pst-search-dialog">
+<form action="../search.html" class="bd-search d-flex align-items-center" method="get">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input aria-label="Search..." autocapitalize="off" autocomplete="off" autocorrect="off" class="form-control" name="q" placeholder="Search..." spellcheck="false" type="search"/>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+</dialog>
+<div class="pst-async-banner-revealer d-none">
+<aside aria-label="Version warning" class="d-none d-print-none" id="bd-header-version-warning"></aside>
+</div>
+<header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+</header>
+<div class="bd-container">
+<div class="bd-container__inner bd-page-width">
+<dialog id="pst-primary-sidebar-modal"></dialog>
+<div class="bd-sidebar-primary bd-sidebar" id="pst-primary-sidebar">
+<div class="sidebar-header-items sidebar-primary__section">
+</div>
+<div class="sidebar-primary-items__start sidebar-primary__section">
+<div class="sidebar-primary-item">
+<a class="navbar-brand logo" href="../index.html">
+<img alt=" - Home" class="logo__image only-light" src="../_static/logo-wide.svg"/>
+<img alt=" - Home" class="logo__image only-dark pst-js-only" src="../_static/logo-wide.svg"/>
+</a></div>
+<div class="sidebar-primary-item">
+<button aria-label="Search" class="btn search-button-field search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass"></i>
+<span class="search-button__default-text">Search</span>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+<div class="sidebar-primary-item"><nav aria-label="Main" class="bd-links bd-docs-nav">
+<div class="bd-toc-item navbar-nav active">
+<ul class="nav bd-sidenav bd-sidenav__home-link">
+<li class="toctree-l1">
+<a class="reference internal" href="../index.html">
+                    🔎 Overview
+                </a>
+</li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../intro.html">🚀 Get Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../live-preview.html">⚡ Live Preview</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">✏️ Authoring</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="typography.html">Typography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="admonitions.html">Admonitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="images_and_figures.html">Images and figures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tables.html">Tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="code_and_apis.html">Source code and APIs</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Cross-references</a></li>
+<li class="toctree-l1"><a class="reference internal" href="math.html">Math and equations</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="organising_content.html">Organising content</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="examples/content_child1.html">Content child 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/content_child2.html">Content child 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="optional.html">Syntax Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roles-and-directives.html">Roles and Directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../docutils.html">Single Page Builds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq/index.html">FAQ</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📖 Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../develop/_changelog.html">Changelog</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../develop/index.html">Contribute</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../develop/contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/architecture.html">The MyST implementation architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/test_infrastructure.html">Testing Infrastructure</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Syntax tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../develop/background.html">Background</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../apidocs/index.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.config.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.main</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.config.dc_validators.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.dc_validators</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.options</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.mdit.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.mdit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.docutils_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.sphinx_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.parse_html.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.transforms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.transforms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.html_to_nodes.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.html_to_nodes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.mathjax.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.mathjax</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.myst_refs.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.myst_refs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.main</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.inventory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.inventory</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.cli.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.cli</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.warnings_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.warnings_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.docutils_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mocking.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mocking</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+</div>
+<div class="sidebar-primary-items__end sidebar-primary__section">
+<div class="sidebar-primary-item">
+<div class="flat" data-ea-manual="true" data-ea-publisher="readthedocs" data-ea-type="readthedocs-sidebar" id="ethical-ad-placement">
+</div></div>
+</div>
+</div>
+<main class="bd-main" id="main-content" role="main">
+<div class="sbt-scroll-pixel-helper"></div>
+<div class="bd-content">
+<div class="bd-article-container">
+<div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+<div class="header-article-items__start">
+<div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle primary sidebar">
+<span class="fa-solid fa-bars"></span>
+</button></div>
+</div>
+<div class="header-article-items__end">
+<div class="header-article-item">
+<div class="article-header-buttons">
+<div class="dropdown dropdown-source-buttons">
+<button aria-expanded="false" aria-label="Source repositories" class="btn dropdown-toggle" data-bs-toggle="dropdown" type="button">
+<i class="fab fa-github"></i>
+</button>
+<ul class="dropdown-menu">
+<li><a class="btn btn-sm btn-source-repository-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="https://github.com/executablebooks/MyST-Parser" target="_blank" title="Source repository">
+<span class="btn__icon-container">
+<i class="fab fa-github"></i>
+</span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+<li><a class="btn btn-sm btn-source-edit-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="https://github.com/executablebooks/MyST-Parser/edit/master/docs/syntax/cross-referencing.md" target="_blank" title="Suggest edit">
+<span class="btn__icon-container">
+<i class="fas fa-pencil-alt"></i>
+</span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+<li><a class="btn btn-sm btn-source-issues-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="https://github.com/executablebooks/MyST-Parser/issues/new?title=Issue%20on%20page%20%2Fsyntax/cross-referencing.html&amp;body=Your%20issue%20content%20here." target="_blank" title="Open an issue">
+<span class="btn__icon-container">
+<i class="fas fa-lightbulb"></i>
+</span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="dropdown dropdown-download-buttons">
+<button aria-expanded="false" aria-label="Download this page" class="btn dropdown-toggle" data-bs-toggle="dropdown" type="button">
+<i class="fas fa-download"></i>
+</button>
+<ul class="dropdown-menu">
+<li><a class="btn btn-sm btn-download-source-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="../_sources/syntax/cross-referencing.md" target="_blank" title="Download source file">
+<span class="btn__icon-container">
+<i class="fas fa-file"></i>
+</span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+<li>
+<button class="btn btn-sm btn-download-pdf-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" onclick="window.print()" title="Print to PDF">
+<span class="btn__icon-container">
+<i class="fas fa-file-pdf"></i>
+</span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+</ul>
+</div>
+<button class="btn btn-sm btn-fullscreen-button pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" onclick="toggleFullScreen()" title="Fullscreen mode">
+<span class="btn__icon-container">
+<i class="fas fa-expand"></i>
+</span>
+</button>
+<button aria-label="Color mode" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" data-bs-placement="bottom" data-bs-title="Color mode" data-bs-toggle="tooltip">
+<i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+<i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+<i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+</button>
+<button aria-label="Search" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle secondary sidebar">
+<span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+</div>
+</div>
+</div>
+<div class="onlyprint" id="jb-print-docs-body">
+<h1>Cross-references</h1>
+<!-- Table of contents -->
+<div id="print-main-content">
+<div id="jb-print-toc">
+<div>
+<h2> Contents </h2>
+</div>
+<nav aria-label="Page">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-explicit-targets">Creating explicit targets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implicit-targets">Implicit targets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#markdown-link-syntax">Markdown link syntax</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#default-destination-resolution">Default destination resolution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explicit-vs-implicit-link-text">Explicit vs implicit link text</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#autolinks">Autolinks</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#inline-links-with-implicit-text">Inline links with implicit text</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#inline-links-with-explicit-text">Inline links with explicit text</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#customising-external-url-resolution">Customising external URL resolution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cross-project-intersphinx-links">Cross-project (intersphinx) links</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reference-roles">Reference roles</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#handling-invalid-references">Handling invalid references</a></li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div id="searchbox"></div>
+<article class="bd-article">
+<section class="tex2jax_ignore mathjax_ignore" id="cross-references">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Cross-references"></a><span id="syntax-referencing"></span><h1>Cross-references<a class="headerlink" href="#cross-references" title="Link to this heading">#</a></h1>
+<p>MyST-Parser offers powerful cross-referencing features, to link to URLs, documents, headers, figures and more,
+that are <strong>portable</strong> across output formats and generate <strong>warnings</strong> when broken.</p>
+<p>This page covers the basics of setting up referenceable targets for content and how to reference them.</p>
+<section id="creating-explicit-targets">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Creating explicit targets"></a><span id="syntax-targets"></span><h2>1.  Creating explicit targets<a class="headerlink" href="#creating-explicit-targets" title="Link to this heading">#</a></h2>
+<p>Targets are used to define custom anchors that you can refer to elsewhere in your documentation.</p>
+<p>There are three primary ways to create targets:</p>
+<ol class="arabic simple">
+<li><p>Annotating a syntax block with <code class="docutils literal notranslate"><span class="pre">(target)=</span></code></p></li>
+<li><p>Annotating a syntax block/inline/span with an <code class="docutils literal notranslate"><span class="pre">{#id}</span></code> attribute (using the <a class="reference internal" href="optional.html#syntax-attributes-block"><span class="std std-ref">attrs_block</span></a> and <a class="reference internal" href="optional.html#syntax-attributes-inline"><span class="std std-ref">attrs_inline</span></a> extensions)</p></li>
+<li><p>Adding a <code class="docutils literal notranslate"><span class="pre">name</span></code> option to a directive</p></li>
+</ol>
+<div class="myst-example docutils">
+<div class="myst-example-source docutils">
+<div class="highlight-myst notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="nl">heading-target</span><span class="p">)=</span>
+<span class="gu">### Heading</span>
+
+{#paragraph-target}
+This is a paragraph, with an <span class="sb">`id`</span> attribute.
+
+This is a [span with an <span class="sb">`id`</span> attribute]{#span-target}.
+
+<span class="p">:::</span><span class="nt">{note}</span>
+<span class="p">:</span><span class="gs">name</span><span class="p">:</span> directive-target
+
+This is a directive with a <span class="sb">`name`</span> option
+<span class="p">:::</span>
+
+[<span class="nt">reference1</span>](<span class="na">#heading-target</span>), [<span class="nt">reference2</span>](<span class="na">#paragraph-target</span>),
+[<span class="nt">reference3</span>](<span class="na">#span-target</span>), [<span class="nt">reference4</span>](<span class="na">#directive-target</span>)
+</pre></div>
+</div>
+</div>
+<div class="myst-example-render docutils">
+<h3 class="rubric" id="heading"><a class="dashAnchor" name="//apple_ref/cpp/Section/Heading"></a><span id="heading-target"></span>Heading</h3>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/paragraph-target"></a><p id="paragraph-target">This is a paragraph, with an <code class="docutils literal notranslate"><span class="pre">id</span></code> attribute.</p>
+<p>This is a <a class="dashAnchor" name="//apple_ref/cpp/Section/span-target"></a><span id="span-target">span with an <code class="docutils literal notranslate"><span class="pre">id</span></code> attribute</span>.</p>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/directive-target"></a><div class="admonition note" id="directive-target">
+<p class="admonition-title">Note</p>
+<p>This is a directive with a <code class="docutils literal notranslate"><span class="pre">name</span></code> option</p>
+</div>
+<p><a class="reference internal" href="#heading-target">reference1</a>, <a class="reference internal" href="#paragraph-target">reference2</a>,
+<a class="reference internal" href="#span-target">reference3</a>, <a class="reference internal" href="#directive-target">reference4</a></p>
+</div>
+</div>
+<p>There are also other ways to create targets, specific to certain directives,
+such as <a class="reference internal" href="typography.html#syntax-glossaries"><span class="std std-ref">glossaries</span></a> create targets for terms, and <a class="reference internal" href="code_and_apis.html#syntax-apis"><span class="std std-ref">code APIs</span></a> create targets for objects:</p>
+<div class="myst-example docutils">
+<div class="myst-example-source docutils">
+<div class="highlight-myst notranslate"><div class="highlight"><pre><span></span>{.glossary}
+my other term
+: Definition of the term
+
+[<span class="nt">Link to a term</span>](<span class="na">&lt;#my other term&gt;</span>)
+
+```{py:class} mypackage.MyClass
+:nocontentsentry:
+Docstring content
+```
+
+[<span class="nt">Link to a class</span>](<span class="na">#mypackage.MyClass</span>)
+</pre></div>
+</div>
+</div>
+<div class="myst-example-render docutils">
+<dl class="simple myst glossary">
+<a class="dashAnchor" name="//apple_ref/cpp/Word/my other term"></a><dt id="term-my-other-term">my other term</dt><dd><p>Definition of the term</p>
+</dd>
+</dl>
+<p><a class="reference internal" href="#term-my-other-term"><span class="xref myst std std-term">Link to a term</span></a></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mypackage.MyClass">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">mypackage.</span></span><span class="sig-name descname"><span class="pre">MyClass</span></span><a class="dashAnchor" name="//apple_ref/cpp/Class/mypackage.MyClass"></a><a class="headerlink" href="#mypackage.MyClass" title="Link to this definition">#</a></dt>
+<dd><p>Docstring content</p>
+</dd></dl>
+<p><a class="reference internal" href="#mypackage.MyClass" title="mypackage.MyClass"><span class="xref myst py py-class">Link to a class</span></a></p>
+</div>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="typography.html#syntax-footnotes"><span class="std std-ref">footnotes section</span></a>, covers how to create and link to footnotes,
+and the <a class="reference external" href="https://pypi.org/project/sphinxcontrib-bibtex/">sphinxcontrib.bibtex</a> extension provides a means to reference bibliographies.</p>
+</div>
+</section>
+<section id="implicit-targets">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Implicit targets"></a><span id="syntax-implicit-targets"></span><h2>2.  Implicit targets<a class="headerlink" href="#implicit-targets" title="Link to this heading">#</a></h2>
+<p>Whole documents can be referenced by path.
+Headings within documents can also be assigned an implicit target,
+by setting the <code class="docutils literal notranslate"><span class="pre">myst_heading_anchors</span></code> configuration option.
+This is should be set to an integer, between 1 and 6, indicating the depth of headings to assign targets to.</p>
+<p>The anchor “slugs” are created according to the <a class="reference external" href="https://github.com/Flet/github-slugger">GitHub implementation</a>: heading titles are lower cased, punctuation is removed, spaces are replaced with <code class="docutils literal notranslate"><span class="pre">-</span></code>, and uniqueness is enforced by suffix enumeration.</p>
+<p>For example, using <code class="docutils literal notranslate"><span class="pre">myst_heading_anchors</span> <span class="pre">=</span> <span class="pre">2</span></code>:</p>
+<div class="myst-example docutils">
+<div class="myst-example-source docutils">
+<div class="highlight-myst notranslate"><div class="highlight"><pre><span></span><span class="gu">## A heading with slug</span>
+
+<span class="gu">## A heading with slug</span>
+
+<span class="p">&lt;</span><span class="sx">project:</span><span class="nl">#a-heading-with-slug</span><span class="p">&gt;</span>
+
+[<span class="nt">Explicit title</span>](<span class="na">#a-heading-with-slug-1</span>)
+</pre></div>
+</div>
+</div>
+<div class="myst-example-render docutils">
+<h2 class="rubric" id="a-heading-with-slug">A heading with slug</h2>
+<h2 class="rubric" id="id1">A heading with slug</h2>
+<p><a class="reference internal" href="#a-heading-with-slug"><span class="std std-ref">A heading with slug</span></a></p>
+<p><a class="reference internal" href="#id1">Explicit title</a></p>
+</div>
+</div>
+<p>For more information see the <a class="reference internal" href="optional.html#syntax-header-anchors"><span class="std std-ref">auto-generated header anchors</span></a> section.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>In general, it is discouraged to rely on implicit targets,
+since they are easy to break, if for example a document/heading is moved or renamed.</p>
+</div>
+</section>
+<section id="markdown-link-syntax">
+<h2>3.  Markdown link syntax<a class="headerlink" href="#markdown-link-syntax" title="Link to this heading">#</a></h2>
+<p>Markdown links come in three forms:</p>
+<p><em>Autolinks</em> are <a class="reference external" href="https://en.wikipedia.org/wiki/Uniform_Resource_Identifier">URIs</a> surrounded by <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>, which must always have a scheme:</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>&lt;scheme:path?query#fragment&gt;
+</pre></div>
+</div>
+<p><em>Inline links</em> allow for optional explicit text and titles (in HTML titles are rendered as tooltips):</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>[<span class="nt">Explicit *Markdown* text</span>](<span class="na">destination "optional explicit title"</span>)
+</pre></div>
+</div>
+<p>or, if the destination contains spaces,</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>[<span class="nt">Explicit *Markdown* text</span>](<span class="na">&lt;a destination&gt; "optional explicit title"</span>)
+</pre></div>
+</div>
+<p><em>Reference links</em> define the destination separately in the document, and can be used multiple times:</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>[<span class="nt">Explicit *Markdown* text</span>][<span class="nl">label</span>]
+[<span class="nt">Another link</span>][<span class="nl">label</span>]
+
+[<span class="nl">label</span>]: <span class="na">destination "optional explicit title"</span>
+</pre></div>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference external" href="https://spec.commonmark.org/0.30/#links">CommonMark specification</a></p>
+</div>
+<section id="default-destination-resolution">
+<h3>3.1.  Default destination resolution<a class="headerlink" href="#default-destination-resolution" title="Link to this heading">#</a></h3>
+<p>The destination of a link can resolve to either an <strong>external</strong> target,
+such as a <a class="reference external" href="https://en.wikipedia.org/wiki/URL">URL</a> to another website,
+or an <strong>internal</strong> target, such as a file, heading or figure within the same project.</p>
+<p>By default, MyST will resolve link destinations according to the following rules:</p>
+<ol class="arabic simple">
+<li><p>Destination beginning with a scheme (e.g. <code class="docutils literal notranslate"><span class="pre">xxx:</span></code>), will be handled according to that scheme:</p>
+<ol class="lowerroman simple">
+<li><p>Destinations beginning with <code class="docutils literal notranslate"><span class="pre">project:</span></code> will be treated as internal references</p></li>
+<li><p>Destinations beginning with <code class="docutils literal notranslate"><span class="pre">path:</span></code> will be treated as downloadable files</p></li>
+<li><p>Destinations beginning with <code class="docutils literal notranslate"><span class="pre">inv:</span></code> will be treated as intersphinx references</p></li>
+<li><p>Autolinks or destinations beginning with  <code class="docutils literal notranslate"><span class="pre">http:</span></code>, <code class="docutils literal notranslate"><span class="pre">https:</span></code>, <code class="docutils literal notranslate"><span class="pre">ftp:</span></code>, or <code class="docutils literal notranslate"><span class="pre">mailto:</span></code> will be treated as external <a class="reference external" href="https://en.wikipedia.org/wiki/URL">URL</a> links.</p></li>
+</ol>
+</li>
+<li><p>Destinations which point to a local file path are treated as links to that file.</p>
+<ol class="lowerroman simple">
+<li><p>If the destination is a relative path, it is resolved relative to the current file.</p></li>
+<li><p>If the destination is an absolute path (starts with <code class="docutils literal notranslate"><span class="pre">/</span></code>), it is resolved relative to the root of the project (i.e. the source directory).</p></li>
+<li><p>If that path relates to another document in the project (e.g. a <code class="docutils literal notranslate"><span class="pre">.md</span></code> or <code class="docutils literal notranslate"><span class="pre">.rst</span></code> file), then it will link to the first heading in that document.</p></li>
+<li><p>Links to project documents can also include a <code class="docutils literal notranslate"><span class="pre">#</span></code> fragment identifier, to link to a specific heading in that document.</p></li>
+<li><p>If the path is to a non-source file (e.g. a <code class="docutils literal notranslate"><span class="pre">.png</span></code> or <code class="docutils literal notranslate"><span class="pre">.pdf</span></code> file), then the link will be to the file itself, e.g. to download it.</p></li>
+</ol>
+</li>
+<li><p>Destinations beginning with <code class="docutils literal notranslate"><span class="pre">#</span></code> will be treated as internal references.</p>
+<ol class="lowerroman simple">
+<li><p>First, explicit targets in the same file are searched for, if not found</p></li>
+<li><p>Then, implicit targets in the same file are searched for, if not found</p></li>
+<li><p>Then, explicit targets across the whole project are searched for, if not found</p></li>
+<li><p>Then, intersphinx references are searched for, if not found</p></li>
+<li><p>A warning is emitted and the destination is left as an external link.</p></li>
+</ol>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Local file path resolution and cross-project references are not available in <a class="reference internal" href="../docutils.html#myst-docutils"><span class="std std-ref">single page builds</span></a></p>
+</div>
+</section>
+<section id="explicit-vs-implicit-link-text">
+<h3>3.2.  Explicit vs implicit link text<a class="headerlink" href="#explicit-vs-implicit-link-text" title="Link to this heading">#</a></h3>
+<p>If the link text is explicitly given, e.g. <code class="docutils literal notranslate"><span class="pre">[text](#dest)</span></code>, then the rendered text will be that.
+This text can contain nested inline markup, such as <code class="code docutils literal highlight highlight-md">[<span class="ge">*emphasis*</span>](#syntax/emphasis)</code>.</p>
+<p>If no text is given or it is an auto-link, e.g. <code class="docutils literal notranslate"><span class="pre">[](#dest)</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;project:#dest&gt;</span></code>, then MyST will attempt to resolve an implicit text.
+For example, if the destination is a heading, then the heading text will be used as the link text,
+or if the destination is a figure/table then the caption will be used as the link text.
+Otherwise, the link text will be the destination itself.</p>
+</section>
+<section id="examples">
+<h3>3.3.  Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h3>
+<section id="autolinks">
+<h4>Autolinks<a class="headerlink" href="#autolinks" title="Link to this heading">#</a></h4>
+<div class="myst-example docutils">
+<div class="myst-example-source docutils">
+<div class="highlight-myst notranslate"><div class="highlight"><pre><span></span><span class="p">:</span><span class="gs">External URL</span><span class="p">:</span> <span class="p">&lt;</span><span class="sx">https:</span><span class="nl">//example.com</span><span class="p">&gt;</span>
+<span class="p">:</span><span class="gs">Internal target reference</span><span class="p">:</span> <span class="p">&lt;</span><span class="sx">project:</span><span class="nl">#cross-references</span><span class="p">&gt;</span>
+<span class="p">:</span><span class="gs">Internal file reference</span><span class="p">:</span> <span class="p">&lt;</span><span class="sx">project:</span><span class="nl">../intro.md</span><span class="p">&gt;</span>
+<span class="p">:</span><span class="gs">Internal file -&gt; heading reference</span><span class="p">:</span> <span class="p">&lt;</span><span class="sx">project:</span><span class="nl">../intro.md#-get-started</span><span class="p">&gt;</span>
+<span class="p">:</span><span class="gs">Downloadable file</span><span class="p">:</span> <span class="p">&lt;</span><span class="sx">path:</span><span class="nl">example.txt</span><span class="p">&gt;</span>
+<span class="p">:</span><span class="gs">Intersphinx reference</span><span class="p">:</span> <span class="p">&lt;</span><span class="sx">inv:</span><span class="nl">sphinx:std#index</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+</div>
+<div class="myst-example-render docutils">
+<dl class="myst field-list simple">
+<dt class="field-odd">External URL<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://example.com">https://example.com</a></p>
+</dd>
+<dt class="field-even">Internal target reference<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#cross-references"><span class="std std-ref">Cross-references</span></a></p>
+</dd>
+<dt class="field-odd">Internal file reference<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../intro.html"><span class="std std-doc">🚀 Get Started</span></a></p>
+</dd>
+<dt class="field-even">Internal file -&gt; heading reference<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../intro.html#get-started"><span class="std std-ref">🚀 Get Started</span></a></p>
+</dd>
+<dt class="field-odd">Downloadable file<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference download internal" download="" href="../_downloads/1f1065673e6d5a0b80612c37b16458e7/example.txt"><code class="xref download myst docutils literal notranslate"><span class="pre">example.txt</span></code></a></p>
+</dd>
+<dt class="field-even">Intersphinx reference<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/index.html" title="Sphinx 9.1.0">Sphinx</a></p>
+</dd>
+</dl>
+</div>
+</div>
+</section>
+<section id="inline-links-with-implicit-text">
+<h4>Inline links with implicit text<a class="headerlink" href="#inline-links-with-implicit-text" title="Link to this heading">#</a></h4>
+<div class="myst-example docutils">
+<div class="myst-example-source docutils">
+<div class="highlight-myst notranslate"><div class="highlight"><pre><span></span><span class="p">:</span><span class="gs">External URL</span><span class="p">:</span> [](https://example.com)
+<span class="p">:</span><span class="gs">Internal target reference</span><span class="p">:</span> [](#cross-references)
+<span class="p">:</span><span class="gs">Internal file reference</span><span class="p">:</span> [](../intro.md)
+<span class="p">:</span><span class="gs">Internal file -&gt; heading reference</span><span class="p">:</span> [](../intro.md#-get-started)
+<span class="p">:</span><span class="gs">Downloadable file</span><span class="p">:</span> [](example.txt)
+<span class="p">:</span><span class="gs">Intersphinx reference</span><span class="p">:</span> [](inv:sphinx:std#index)
+</pre></div>
+</div>
+</div>
+<div class="myst-example-render docutils">
+<dl class="myst field-list simple">
+<dt class="field-odd">External URL<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://example.com"></a></p>
+</dd>
+<dt class="field-even">Internal target reference<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#cross-references"><span class="std std-ref">Cross-references</span></a></p>
+</dd>
+<dt class="field-odd">Internal file reference<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../intro.html"><span class="std std-doc">🚀 Get Started</span></a></p>
+</dd>
+<dt class="field-even">Internal file -&gt; heading reference<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../intro.html#get-started"><span class="std std-ref">🚀 Get Started</span></a></p>
+</dd>
+<dt class="field-odd">Downloadable file<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference download internal" download="" href="../_downloads/1f1065673e6d5a0b80612c37b16458e7/example.txt"><code class="xref download myst docutils literal notranslate"><span class="pre">example.txt</span></code></a></p>
+</dd>
+<dt class="field-even">Intersphinx reference<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/index.html" title="Sphinx 9.1.0">Sphinx</a></p>
+</dd>
+</dl>
+</div>
+</div>
+</section>
+<section id="inline-links-with-explicit-text">
+<h4>Inline links with explicit text<a class="headerlink" href="#inline-links-with-explicit-text" title="Link to this heading">#</a></h4>
+<div class="myst-example docutils">
+<div class="myst-example-source docutils">
+<div class="highlight-myst notranslate"><div class="highlight"><pre><span></span><span class="p">:</span><span class="gs">External URL</span><span class="p">:</span> [<span class="nt">Explicit text</span>](<span class="na">https://example.com</span>)
+<span class="p">:</span><span class="gs">Internal target reference</span><span class="p">:</span> [<span class="nt">Explicit text</span>](<span class="na">#cross-references</span>)
+<span class="p">:</span><span class="gs">Internal file reference</span><span class="p">:</span> [<span class="nt">Explicit text</span>](<span class="na">../intro.md</span>)
+<span class="p">:</span><span class="gs">Internal file -&gt; heading reference</span><span class="p">:</span> [<span class="nt">Explicit text</span>](<span class="na">../intro.md#-get-started</span>)
+<span class="p">:</span><span class="gs">Downloadable file</span><span class="p">:</span> [<span class="nt">Explicit text</span>](<span class="na">example.txt</span>)
+<span class="p">:</span><span class="gs">Intersphinx reference</span><span class="p">:</span> [<span class="nt">Explicit text</span>](<span class="na">inv:sphinx:std#index</span>)
+</pre></div>
+</div>
+</div>
+<div class="myst-example-render docutils">
+<dl class="myst field-list simple">
+<dt class="field-odd">External URL<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://example.com">Explicit text</a></p>
+</dd>
+<dt class="field-even">Internal target reference<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#cross-references">Explicit text</a></p>
+</dd>
+<dt class="field-odd">Internal file reference<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../intro.html"><span class="std std-doc">Explicit text</span></a></p>
+</dd>
+<dt class="field-even">Internal file -&gt; heading reference<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../intro.html#get-started"><span class="std std-ref">Explicit text</span></a></p>
+</dd>
+<dt class="field-odd">Downloadable file<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference download internal" download="" href="../_downloads/1f1065673e6d5a0b80612c37b16458e7/example.txt"><span class="xref download myst">Explicit text</span></a></p>
+</dd>
+<dt class="field-even">Intersphinx reference<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/index.html" title="Sphinx 9.1.0">Explicit text</a></p>
+</dd>
+</dl>
+</div>
+</div>
+</section>
+</section>
+<section id="customising-external-url-resolution">
+<h3>3.4.  Customising external URL resolution<a class="headerlink" href="#customising-external-url-resolution" title="Link to this heading">#</a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 0.19: </span><code class="docutils literal notranslate"><span class="pre">myst_url_schemes</span></code> now allows for customising how the links are converted to URLs,
+and the <code class="docutils literal notranslate"><span class="pre">attrs_inline</span></code> extension can be used to specify certain links as external.</p>
+</div>
+<p>By default, all links which begin with <code class="docutils literal notranslate"><span class="pre">http:</span></code>, <code class="docutils literal notranslate"><span class="pre">https:</span></code>, <code class="docutils literal notranslate"><span class="pre">ftp:</span></code>, or <code class="docutils literal notranslate"><span class="pre">mailto:</span></code> will be treated as external <a class="reference external" href="https://en.wikipedia.org/wiki/URL">URL</a> links.
+You can customise this behaviour in a number of ways using <a class="reference internal" href="../configuration.html"><span class="std std-doc">configuration options</span></a>.</p>
+<p>Most simply, by setting the <code class="docutils literal notranslate"><span class="pre">myst_all_links_external</span></code> configuration option to <code class="docutils literal notranslate"><span class="pre">True</span></code>,
+all links will be treated as external <a class="reference external" href="https://en.wikipedia.org/wiki/URL">URL</a> links.</p>
+<p>To apply selectively to specific links, you can enable the <a class="reference internal" href="optional.html#syntax-attributes-inline"><span class="std std-ref">attrs_inline</span></a> extension,
+then add an <code class="docutils literal notranslate"><span class="pre">external</span></code> class to the link.<br/>
+For example, <code class="docutils literal notranslate"><span class="pre">[my-external-link](my-external-link){.external}</span></code> becomes <a class="external reference" href="my-external-link">my-external-link</a>.</p>
+<p>To specify a custom list of URL schemes, you can set the <code class="docutils literal notranslate"><span class="pre">myst_url_schemes</span></code> configuration option.
+By default this is set to <code class="docutils literal notranslate"><span class="pre">["http",</span> <span class="pre">"https",</span> <span class="pre">"ftp",</span> <span class="pre">"mailto"]</span></code>.</p>
+<p>As well as being a list of strings, <code class="docutils literal notranslate"><span class="pre">myst_url_schemes</span></code> can also be a dictionary,
+where the keys are the URL schemes, and the values define how the links are converted to URLs.
+This allows you to customise the conversion of links to URLs for specific schemes, for example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">myst_url_schemes</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"http"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="s2">"https"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="s2">"wiki"</span><span class="p">:</span> <span class="s2">"https://en.wikipedia.org/wiki/{{path}}#{{fragment}}"</span><span class="p">,</span>
+    <span class="s2">"doi"</span><span class="p">:</span> <span class="s2">"https://doi.org/{{path}}"</span><span class="p">,</span>
+    <span class="s2">"gh-issue"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"url"</span><span class="p">:</span> <span class="s2">"https://github.com/executablebooks/MyST-Parser/issue/{{path}}#{{fragment}}"</span><span class="p">,</span>
+        <span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Issue #{{path}}"</span><span class="p">,</span>
+        <span class="s2">"classes"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"github"</span><span class="p">],</span>
+    <span class="p">},</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Allows for links such as:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">[URI](wiki:Uniform_Resource_Identifier#URI_references)</span></code> is converted to <a class="reference external" href="https://en.wikipedia.org/wiki/Uniform_Resource_Identifier#URI_references">URI</a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;doi:10.1186/gm483&gt;</span></code> is converted to <a class="reference external" href="https://doi.org/10.1186/gm483">doi:10.1186/gm483</a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;gh-issue:639&gt;</span></code> is converted to <a class="github reference external" href="https://github.com/executablebooks/MyST-Parser/issue/639#">Issue #639</a></p></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>You can also use the <a class="reference external" href="https://sphinx-tippy.readthedocs.io">sphinx-tippy</a> extension to add rich “hover” tooltips to links.</p>
+<p>Adding the <code class="docutils literal notranslate"><span class="pre">github</span></code> class above integrates well the <a class="reference external" href="https://pydata-sphinx-theme.readthedocs.io/en/stable/user_guide/theme-elements.html#link-shortening-for-git-repository-services">pydata-sphinx-theme’s GitHub link formatting</a></p>
+</div>
+<p>The value of each scheme can be:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">None</span></code>: the link is converted directly to an external URL.</p></li>
+<li><p>A string: the link is converted to an external URL using the string as a template.</p></li>
+<li><p>A dictionary: the link is converted to an external URL using the dictionary’s <code class="docutils literal notranslate"><span class="pre">url</span></code> key as a template.</p>
+<ul>
+<li><p>The (optional) <code class="docutils literal notranslate"><span class="pre">title</span></code> key is a template for the link’s implicit title, i.e. it is used if the link has no explicit title.</p></li>
+<li><p>The (optional) <code class="docutils literal notranslate"><span class="pre">classes</span></code> key is a list of classes to add to the link.</p></li>
+</ul>
+</li>
+</ul>
+<p>The templates for <code class="docutils literal notranslate"><span class="pre">url</span></code> and <code class="docutils literal notranslate"><span class="pre">title</span></code> can use variables (enclosed by <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">}}</span></code>), which are substituted for the corresponding parts of the link <code class="docutils literal notranslate"><span class="pre">&lt;scheme&gt;://&lt;netloc&gt;/&lt;path&gt;;&lt;params&gt;?&lt;query&gt;#&lt;fragment&gt;</span></code> (or the full link using <code class="docutils literal notranslate"><span class="pre">uri</span></code>).
+For example:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">scheme</span></code>: the URL scheme, e.g. <code class="docutils literal notranslate"><span class="pre">wiki</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">path</span></code>: the path part of the URL, e.g. <code class="docutils literal notranslate"><span class="pre">Uniform_Resource_Identifier</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fragment</span></code>: the fragment part of the URL, e.g. <code class="docutils literal notranslate"><span class="pre">URI_references</span></code>.</p></li>
+</ul>
+</section>
+<section id="cross-project-intersphinx-links">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Cross-project (intersphinx) links"></a><span id="syntax-inv-links"></span><h3>3.5.  Cross-project (intersphinx) links<a class="headerlink" href="#cross-project-intersphinx-links" title="Link to this heading">#</a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 0.19.</span></p>
+</div>
+<p>Each Sphinx HTML build creates a file named <code class="docutils literal notranslate"><span class="pre">objects.inv</span></code> that contains a mapping from referenceable objects to <a class="reference external" href="https://en.wikipedia.org/wiki/Uniform_Resource_Identifier">URIs</a> relative to the HTML set’s root.
+Each object is uniquely identified by a <code class="docutils literal notranslate"><span class="pre">domain</span></code>, <code class="docutils literal notranslate"><span class="pre">type</span></code>, and <code class="docutils literal notranslate"><span class="pre">name</span></code>.
+As well as the relative location, the object can also include implicit <code class="docutils literal notranslate"><span class="pre">text</span></code> for the reference (like the text for a heading).</p>
+<p>You can use the <code class="docutils literal notranslate"><span class="pre">myst-inv</span></code> command line tool (installed with <code class="docutils literal notranslate"><span class="pre">myst_parser</span></code>) to visualise and filter any remote URL or local file path to this inventory file (or its parent):</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># $ myst-inv https://www.sphinx-doc.org/en/master -n index</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sphinx</span>
+<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6.2.0</span>
+<span class="nt">base_url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.sphinx-doc.org/en/master</span>
+<span class="nt">objects</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rst</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">role</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">index</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">loc</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">usage/restructuredtext/directives.html#role-index</span>
+<span class="w">        </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">std</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">doc</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">index</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">loc</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">index.html</span>
+<span class="w">        </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Welcome</span>
+</pre></div>
+</div>
+<p>To load external inventories into your Sphinx project, you must load the <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/extensions/intersphinx.html" title="Sphinx 9.1.0"><code class="docutils literal notranslate"><span class="pre">sphinx.ext.intersphinx</span></code> extension</a>, and set the <code class="docutils literal notranslate"><span class="pre">intersphinx_mapping</span></code> configuration option.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">extensions</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"myst_parser"</span><span class="p">,</span> <span class="s2">"sphinx.ext.intersphinx"</span><span class="p">]</span>
+<span class="n">intersphinx_mapping</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"sphinx"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"https://www.sphinx-doc.org/en/master"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Docutils configuration</p>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">docutils.conf</span></code> configuration file, for more details see <a class="reference internal" href="../docutils.html#myst-docutils"><span class="std std-ref">Single Page Builds</span></a>.</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[general]</span>
+<span class="na">myst-inventories</span><span class="o">:</span>
+<span class="w">  </span><span class="na">sphinx</span><span class="o">:</span><span class="w"> </span><span class="s">["https://www.sphinx-doc.org/en/master", null]</span>
+</pre></div>
+</div>
+</div>
+<p>you can then reference inventory objects by prefixing the <code class="docutils literal notranslate"><span class="pre">inv</span></code> schema to the destination <a class="reference external" href="https://en.wikipedia.org/wiki/Uniform_Resource_Identifier">URI</a>: <code class="docutils literal notranslate"><span class="pre">inv:key:domain:type#name</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">key</span></code>, <code class="docutils literal notranslate"><span class="pre">domain</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code> are optional, e.g. for <code class="docutils literal notranslate"><span class="pre">inv:#name</span></code>, all inventories, domains and types will be searched, with a <a class="reference internal" href="../configuration.html#myst-warnings"><span class="std std-ref">warning emitted</span></a> if multiple matches are found.</p>
+<p>Additionally, <code class="docutils literal notranslate"><span class="pre">*</span></code> is a wildcard which matches zero or more characters, e.g. <code class="docutils literal notranslate"><span class="pre">inv:*:std:doc#a*</span></code> will match all <code class="docutils literal notranslate"><span class="pre">std:doc</span></code> objects in all inventories, with a <code class="docutils literal notranslate"><span class="pre">name</span></code> beginning with <code class="docutils literal notranslate"><span class="pre">a</span></code>.
+Note, to match to a literal <code class="docutils literal notranslate"><span class="pre">*</span></code> use <code class="docutils literal notranslate"><span class="pre">\*</span></code>.</p>
+<p>Here are some examples:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Type</p></th>
+<th class="head"><p>Syntax</p></th>
+<th class="head"><p>Rendered</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Autolink, full</p></td>
+<td><p><code class="code docutils literal highlight highlight-myst"><span class="p">&lt;</span><span class="sx">inv:</span><span class="nl">sphinx:std:doc#index</span><span class="p">&gt;</span></code></p></td>
+<td><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/index.html" title="Sphinx 9.1.0">Sphinx</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Link, full</p></td>
+<td><p><code class="code docutils literal highlight highlight-myst">[<span class="nt">Sphinx</span>](<span class="na">inv:sphinx:std:doc#index</span>)</code></p></td>
+<td><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/index.html" title="Sphinx 9.1.0">Sphinx</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Autolink, no type</p></td>
+<td><p><code class="code docutils literal highlight highlight-myst"><span class="p">&lt;</span><span class="sx">inv:</span><span class="nl">sphinx:std#index</span><span class="p">&gt;</span></code></p></td>
+<td><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/index.html" title="Sphinx 9.1.0">Sphinx</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Autolink, no domain</p></td>
+<td><p><code class="code docutils literal highlight highlight-myst"><span class="p">&lt;</span><span class="sx">inv:</span><span class="nl">sphinx:*:doc#index</span><span class="p">&gt;</span></code></p></td>
+<td><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/index.html" title="Sphinx 9.1.0">Sphinx</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Autolink, only name</p></td>
+<td><p><code class="code docutils literal highlight highlight-myst"><span class="p">&lt;</span><span class="sx">inv:</span><span class="nl">#*.Sphinx</span><span class="p">&gt;</span></code></p></td>
+<td><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/extdev/appapi.html#sphinx.application.Sphinx" title="Sphinx 9.1.0"><code class="docutils literal notranslate"><span class="pre">sphinx.application.Sphinx</span></code></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="reference-roles">
+<h2>4.  Reference roles<a class="headerlink" href="#reference-roles" title="Link to this heading">#</a></h2>
+<p>Sphinx offers numerous <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/roles.html" title="Sphinx 9.1.0"><span class="xref myst">roles for referencing</span></a> specific objects.</p>
+<p>These can also be used within MyST documents, although it is recommended to use the Markdown syntax where possible, which is more portable and native to MyST.</p>
+<div class="myst-example docutils">
+<div class="myst-example-source docutils">
+<div class="highlight-myst notranslate"><div class="highlight"><pre><span></span><span class="k">-</span><span class="w"> </span><span class="p">{</span><span class="ow">ref</span><span class="p">}</span><span class="sb">`syntax/referencing`</span>, <span class="p">{</span><span class="ow">ref</span><span class="p">}</span><span class="sb">`Explicit text &lt;syntax/referencing&gt;`</span>
+<span class="k">-</span><span class="w"> </span><span class="p">{</span><span class="ow">term</span><span class="p">}</span><span class="sb">`my other term`</span>
+<span class="k">-</span><span class="w"> </span><span class="p">{</span><span class="ow">doc</span><span class="p">}</span><span class="sb">`../intro`</span>, <span class="p">{</span><span class="ow">doc</span><span class="p">}</span><span class="sb">`Explicit text &lt;../intro&gt;`</span>
+<span class="k">-</span><span class="w"> </span><span class="p">{</span><span class="ow">download</span><span class="p">}</span><span class="sb">`example.txt`</span>, <span class="p">{</span><span class="ow">download</span><span class="p">}</span><span class="sb">`Explicit text &lt;example.txt&gt;`</span>
+<span class="k">-</span><span class="w"> </span><span class="p">{</span><span class="ow">py:class</span><span class="p">}</span><span class="sb">`mypackage.MyClass`</span>, <span class="p">{</span><span class="ow">py:class</span><span class="p">}</span><span class="sb">`Explicit text &lt;mypackage.MyClass&gt;`</span>
+<span class="k">-</span><span class="w"> </span><span class="p">{</span><span class="ow">external:class</span><span class="p">}</span><span class="sb">`sphinx.application.Sphinx`</span>, <span class="p">{</span><span class="ow">external:class</span><span class="p">}</span><span class="sb">`Explicit text &lt;sphinx.application.Sphinx&gt;`</span>
+<span class="k">-</span><span class="w"> </span><span class="p">{</span><span class="ow">external+sphinx:ref</span><span class="p">}</span><span class="sb">`code-examples`</span>, <span class="p">{</span><span class="ow">external+sphinx:ref</span><span class="p">}</span><span class="sb">`Explicit text &lt;code-examples&gt;`</span>
+
+---
+
+<span class="k">-</span><span class="w"> </span><span class="p">&lt;</span><span class="sx">project:</span><span class="nl">#syntax/referencing</span><span class="p">&gt;</span>, [][syntax], [<span class="nt">Explicit text</span>][<span class="nl">syntax</span>]
+<span class="k">-</span><span class="w"> </span>[](&lt;#my other term&gt;)
+<span class="k">-</span><span class="w"> </span><span class="p">&lt;</span><span class="sx">project:</span><span class="nl">../intro.md</span><span class="p">&gt;</span>, [<span class="nt">Explicit text</span>](<span class="na">../intro.md</span>)
+<span class="k">-</span><span class="w"> </span><span class="p">&lt;</span><span class="sx">path:</span><span class="nl">example.txt</span><span class="p">&gt;</span>, [<span class="nt">Explicit text</span>](<span class="na">example.txt</span>)
+<span class="k">-</span><span class="w"> </span><span class="p">&lt;</span><span class="sx">project:</span><span class="nl">#mypackage.MyClass</span><span class="p">&gt;</span>, [<span class="nt">Explicit text</span>](<span class="na">#mypackage.MyClass</span>)
+<span class="k">-</span><span class="w"> </span><span class="p">&lt;</span><span class="sx">inv:</span><span class="nl">#*Sphinx</span><span class="p">&gt;</span>, [<span class="nt">Explicit text</span>](<span class="na">#sphinx.application.Sphinx</span>)
+<span class="k">-</span><span class="w"> </span><span class="p">&lt;</span><span class="sx">inv:</span><span class="nl">sphinx#code-examples</span><span class="p">&gt;</span>, [<span class="nt">Explicit text</span>](<span class="na">inv:sphinx#code-examples</span>)
+
+[<span class="nl">syntax</span>]: <span class="na">#syntax/referencing</span>
+</pre></div>
+</div>
+</div>
+<div class="myst-example-render docutils">
+<ul class="simple">
+<li><p><a class="reference internal" href="#syntax-referencing"><span class="std std-ref">Cross-references</span></a>, <a class="reference internal" href="#syntax-referencing"><span class="std std-ref">Explicit text</span></a></p></li>
+<li><p><a class="reference internal" href="#term-my-other-term"><span class="xref std std-term">my other term</span></a></p></li>
+<li><p><a class="reference internal" href="../intro.html"><span class="doc">🚀 Get Started</span></a>, <a class="reference internal" href="../intro.html"><span class="doc">Explicit text</span></a></p></li>
+<li><p><a class="reference download internal" download="" href="../_downloads/1f1065673e6d5a0b80612c37b16458e7/example.txt"><code class="xref download docutils literal notranslate"><span class="pre">example.txt</span></code></a>, <a class="reference download internal" download="" href="../_downloads/1f1065673e6d5a0b80612c37b16458e7/example.txt"><code class="xref download docutils literal notranslate"><span class="pre">Explicit</span> <span class="pre">text</span></code></a></p></li>
+<li><p><a class="reference internal" href="#mypackage.MyClass" title="mypackage.MyClass"><code class="xref py py-class docutils literal notranslate"><span class="pre">mypackage.MyClass</span></code></a>, <a class="reference internal" href="#mypackage.MyClass" title="mypackage.MyClass"><code class="xref py py-class docutils literal notranslate"><span class="pre">Explicit</span> <span class="pre">text</span></code></a></p></li>
+<li><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/extdev/appapi.html#sphinx.application.Sphinx" title="(in Sphinx v9.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">sphinx.application.Sphinx</span></code></a>, <a class="reference external" href="https://www.sphinx-doc.org/en/master/extdev/appapi.html#sphinx.application.Sphinx" title="(in Sphinx v9.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Explicit</span> <span class="pre">text</span></code></a></p></li>
+<li><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#code-examples" title="(in Sphinx v9.1.0)"><span>Showing code examples</span></a>, <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#code-examples" title="(in Sphinx v9.1.0)"><span class="xref std std-ref">Explicit text</span></a></p></li>
+</ul>
+<hr class="docutils"/>
+<ul class="simple">
+<li><p><a class="reference internal" href="#syntax-referencing"><span class="std std-ref">Cross-references</span></a>, <a class="reference internal" href="#syntax-referencing"><span class="std std-ref">Cross-references</span></a>, <a class="reference internal" href="#syntax-referencing">Explicit text</a></p></li>
+<li><p><a class="reference internal" href="#term-my-other-term"><code class="xref myst std std-term docutils literal notranslate"><span class="pre">my</span> <span class="pre">other</span> <span class="pre">term</span></code></a></p></li>
+<li><p><a class="reference internal" href="../intro.html"><span class="std std-doc">🚀 Get Started</span></a>, <a class="reference internal" href="../intro.html"><span class="std std-doc">Explicit text</span></a></p></li>
+<li><p><a class="reference download internal" download="" href="../_downloads/1f1065673e6d5a0b80612c37b16458e7/example.txt"><code class="xref download myst docutils literal notranslate"><span class="pre">example.txt</span></code></a>, <a class="reference download internal" download="" href="../_downloads/1f1065673e6d5a0b80612c37b16458e7/example.txt"><span class="xref download myst">Explicit text</span></a></p></li>
+<li><p><a class="reference internal" href="#mypackage.MyClass" title="mypackage.MyClass"><code class="xref myst py py-class docutils literal notranslate"><span class="pre">mypackage.MyClass</span></code></a>, <a class="reference internal" href="#mypackage.MyClass" title="mypackage.MyClass"><span class="xref myst py py-class">Explicit text</span></a></p></li>
+<li><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/extdev/appapi.html#sphinx.application.Sphinx" title="Sphinx 9.1.0"><code class="docutils literal notranslate"><span class="pre">sphinx.application.Sphinx</span></code></a>, <a class="reference external" href="https://www.sphinx-doc.org/en/master/extdev/appapi.html#sphinx.application.Sphinx" title="Sphinx 9.1.0"><span class="xref myst">Explicit text</span></a></p></li>
+<li><p><a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#code-examples" title="Sphinx 9.1.0">Showing code examples</a>, <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#code-examples" title="Sphinx 9.1.0">Explicit text</a></p></li>
+</ul>
+</div>
+</div>
+</section>
+<section id="handling-invalid-references">
+<h2>5.  Handling invalid references<a class="headerlink" href="#handling-invalid-references" title="Link to this heading">#</a></h2>
+<p>When building your documentation, it is recommended to run in <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-nitpicky" title="Sphinx 9.1.0">nitpicky mode</a>, which will emit warnings for any invalid references.</p>
+<p>you may encounter warnings such as:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">intro</span><span class="o">.</span><span class="n">md</span><span class="p">:</span><span class="mi">1</span><span class="p">:</span> <span class="n">WARNING</span><span class="p">:</span> <span class="s1">'myst'</span> <span class="n">cross</span><span class="o">-</span><span class="n">reference</span> <span class="n">target</span> <span class="ow">not</span> <span class="n">found</span><span class="p">:</span> <span class="s1">'reference'</span> <span class="p">[</span><span class="n">myst</span><span class="o">.</span><span class="n">xref_missing</span><span class="p">]</span>
+
+<span class="n">intro</span><span class="o">.</span><span class="n">md</span><span class="p">:</span><span class="mi">2</span><span class="p">:</span> <span class="n">WARNING</span><span class="p">:</span> <span class="n">Multiple</span> <span class="n">matches</span> <span class="n">found</span> <span class="k">for</span> <span class="s1">'duplicate'</span><span class="p">:</span> <span class="n">inter</span><span class="p">:</span><span class="n">py</span><span class="p">:</span><span class="n">module</span><span class="p">:</span><span class="n">duplicate</span><span class="p">,</span> <span class="n">inter</span><span class="p">:</span><span class="n">std</span><span class="p">:</span><span class="n">label</span><span class="p">:</span><span class="n">duplicate</span> <span class="p">[</span><span class="n">myst</span><span class="o">.</span><span class="n">iref_ambiguous</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>To fully suppress a specific warning type, you can use the <code class="docutils literal notranslate"><span class="pre">suppress_warnings</span></code> configuration option, in Sphinx’s <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> file:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">suppress_warnings</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"myst.xref_missing"</span><span class="p">,</span> <span class="s2">"myst.iref_ambiguous"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>or in <code class="docutils literal notranslate"><span class="pre">docutils.conf</span></code> or <a class="reference internal" href="../docutils.html"><span class="std std-doc">command-line tool</span></a>:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[general]</span>
+<span class="na">myst-suppress-warnings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">myst.xref_missing, myst.iref_ambiguous</span>
+</pre></div>
+</div>
+<p>In Sphinx specific reference warnings can also be suppressed, using the <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-nitpick_ignore" title="Sphinx 9.1.0"><code class="docutils literal notranslate"><span class="pre">nitpick_ignore</span></code></a> and <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-nitpick_ignore_regex" title="Sphinx 9.1.0"><code class="docutils literal notranslate"><span class="pre">nitpick_ignore_regex</span></code></a> configuration options.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nitpick_ignore</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"myst"</span><span class="p">,</span> <span class="s2">"reference"</span><span class="p">)]</span>
+</pre></div>
+</div>
+<p>To handle ambiguous references,
+for intersphinx references see the <a class="reference internal" href="#syntax-inv-links"><span class="std std-ref">Cross-project (intersphinx) links</span></a> section,
+or the domains searched for all Markdown references can be restricted globally or per-document using the <a class="reference internal" href="../configuration.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">myst_ref_domains</span></code> configuration</span></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">myst_ref_domains</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"std"</span><span class="p">,</span> <span class="s2">"py"</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+</section>
+</article>
+<footer class="prev-next-footer d-print-none">
+<div class="prev-next-area">
+<a class="left-prev" href="code_and_apis.html" title="previous page">
+<i class="fa-solid fa-angle-left"></i>
+<div class="prev-next-info">
+<p class="prev-next-subtitle">previous</p>
+<p class="prev-next-title">Source code and APIs</p>
+</div>
+</a>
+<a class="right-next" href="math.html" title="next page">
+<div class="prev-next-info">
+<p class="prev-next-subtitle">next</p>
+<p class="prev-next-title">Math and equations</p>
+</div>
+<i class="fa-solid fa-angle-right"></i>
+</a>
+</div>
+</footer>
+</div>
+<dialog id="pst-secondary-sidebar-modal"></dialog>
+<div class="bd-sidebar-secondary bd-toc" id="pst-secondary-sidebar"><div class="sidebar-secondary-items sidebar-secondary__inner">
+<div class="sidebar-secondary-item"><div class="page-toc tocsection onthispage" id="pst-page-navigation-heading-2">
+<i class="fa-solid fa-list"></i> Contents
+  </div>
+<nav aria-labelledby="pst-page-navigation-heading-2" class="page-toc" id="pst-page-toc-nav">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-explicit-targets">Creating explicit targets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implicit-targets">Implicit targets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#markdown-link-syntax">Markdown link syntax</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#default-destination-resolution">Default destination resolution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explicit-vs-implicit-link-text">Explicit vs implicit link text</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#autolinks">Autolinks</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#inline-links-with-implicit-text">Inline links with implicit text</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#inline-links-with-explicit-text">Inline links with explicit text</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#customising-external-url-resolution">Customising external URL resolution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cross-project-intersphinx-links">Cross-project (intersphinx) links</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reference-roles">Reference roles</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#handling-invalid-references">Handling invalid references</a></li>
+</ul>
+</nav></div>
+</div></div>
+</div>
+<footer class="bd-footer-content">
+<div class="bd-footer-content__inner container">
+<div class="footer-item">
+<p class="component-author">
+By Executable Book Project
+</p>
+</div>
+<div class="footer-item">
+<p class="copyright">
+    
+      © Copyright 2026, Executable Book Project.
+      <br/>
+</p>
+</div>
+<div class="footer-item">
+<p class="last-updated">
+  Last updated on Mar 19, 2026.
+  <br/>
+</p>
+</div>
+<div class="footer-item">
+</div>
+</div>
+</footer>
+</main>
+</div>
+</div>
+<!-- Scripts loaded after <body> so the DOM is not blocked -->
+<script defer="" src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer="" src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+<footer class="bd-footer">
+</footer>
+</body>
+</html>

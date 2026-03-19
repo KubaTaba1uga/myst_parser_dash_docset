@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+
+<html data-content_root="../" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="FAQ" property="og:title"/>
+<meta content="website" property="og:type"/>
+<meta content="https://myst-parser.readthedocs.io/en/faq/index.html" property="og:url"/>
+<meta content="MyST Parser" property="og:site_name"/>
+<meta content="How-tos: These sections describe some common scenarios and use-cases for writing MyST with Sphinx. Include rST files into a Markdown file: As explained in this section, all MyST directives will par..." property="og:description"/>
+<meta content="https://repository-images.githubusercontent.com/240151150/316bc480-cc23-11eb-96fc-4ab2f981a65d" property="og:image"/>
+<meta content="MyST Parser" property="og:image:alt"/>
+<meta content="How-tos: These sections describe some common scenarios and use-cases for writing MyST with Sphinx. Include rST files into a Markdown file: As explained in this section, all MyST directives will par..." name="description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<title>FAQ</title>
+<script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+<!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+<noscript>
+<style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+</noscript>
+<!-- Loaded before other Sphinx assets -->
+<link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../_static/pygments.css?v=8f2a1f02" rel="stylesheet" type="text/css"/>
+<link href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" rel="stylesheet" type="text/css"/>
+<link href="../_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="../_static/togglebutton.css?v=9c3e77be" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/local.css?v=75cb3a9e" rel="stylesheet" type="text/css"/>
+<!-- So that users can add custom icons -->
+<script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+<!-- Pre-loaded scripts that we'll load fully later -->
+<link as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<link as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+<script src="../_static/doctools.js?v=9bcbadda"></script>
+<script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=f281be69"></script>
+<script>let toggleHintShow = 'Click to show';</script>
+<script>let toggleHintHide = 'Click to hide';</script>
+<script>let toggleOpenOnPrint = 'true';</script>
+<script src="../_static/togglebutton.js?v=1ae7504c"></script>
+<script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+<script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
+<script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
+<script defer="defer" src="../_static/tippy/faq/index.5d37ab19-f3b9-4e08-8f2f-603f459af172.js"></script>
+<script>DOCUMENTATION_OPTIONS.pagename = 'faq/index';</script>
+<link href="../_static/logo-square.svg" rel="icon"/>
+<link href="../genindex.html" rel="index" title="Index"/>
+<link href="../search.html" rel="search" title="Search"/>
+<link href="../develop/_changelog.html" rel="next" title="Changelog"/>
+<link href="../docutils.html" rel="prev" title="Single Page Builds"/>
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta content="en" name="docsearch:language"/>
+<meta content="5.0.0" name="docsearch:version"/>
+<meta content="Mar 19, 2026" name="docbuild:last-update"/>
+</meta></head>
+<body data-bs-root-margin="0px 0px -60%" data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-default-mode="" data-offset="180">
+<div class="skip-link d-print-none" id="pst-skip-link"><a href="#main-content">Skip to main content</a></div>
+<div id="pst-scroll-pixel-helper"></div>
+<button class="btn rounded-pill" id="pst-back-to-top" type="button">
+<i class="fa-solid fa-arrow-up"></i>Back to top</button>
+<dialog id="pst-search-dialog">
+<form action="../search.html" class="bd-search d-flex align-items-center" method="get">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input aria-label="Search..." autocapitalize="off" autocomplete="off" autocorrect="off" class="form-control" name="q" placeholder="Search..." spellcheck="false" type="search"/>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+</dialog>
+<div class="pst-async-banner-revealer d-none">
+<aside aria-label="Version warning" class="d-none d-print-none" id="bd-header-version-warning"></aside>
+</div>
+<header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+</header>
+<div class="bd-container">
+<div class="bd-container__inner bd-page-width">
+<dialog id="pst-primary-sidebar-modal"></dialog>
+<div class="bd-sidebar-primary bd-sidebar" id="pst-primary-sidebar">
+<div class="sidebar-header-items sidebar-primary__section">
+</div>
+<div class="sidebar-primary-items__start sidebar-primary__section">
+<div class="sidebar-primary-item">
+<a class="navbar-brand logo" href="../index.html">
+<img alt=" - Home" class="logo__image only-light" src="../_static/logo-wide.svg"/>
+<img alt=" - Home" class="logo__image only-dark pst-js-only" src="../_static/logo-wide.svg"/>
+</a></div>
+<div class="sidebar-primary-item">
+<button aria-label="Search" class="btn search-button-field search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass"></i>
+<span class="search-button__default-text">Search</span>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+<div class="sidebar-primary-item"><nav aria-label="Main" class="bd-links bd-docs-nav">
+<div class="bd-toc-item navbar-nav active">
+<ul class="nav bd-sidenav bd-sidenav__home-link">
+<li class="toctree-l1">
+<a class="reference internal" href="../index.html">
+                    🔎 Overview
+                </a>
+</li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../intro.html">🚀 Get Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../live-preview.html">⚡ Live Preview</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">✏️ Authoring</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../syntax/typography.html">Typography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/admonitions.html">Admonitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/images_and_figures.html">Images and figures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/tables.html">Tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/code_and_apis.html">Source code and APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/cross-referencing.html">Cross-references</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/math.html">Math and equations</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../syntax/organising_content.html">Organising content</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../syntax/examples/content_child1.html">Content child 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../syntax/examples/content_child2.html">Content child 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/optional.html">Syntax Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/roles-and-directives.html">Roles and Directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../docutils.html">Single Page Builds</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">FAQ</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📖 Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../develop/_changelog.html">Changelog</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../develop/index.html">Contribute</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../develop/contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/architecture.html">The MyST implementation architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/test_infrastructure.html">Testing Infrastructure</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../syntax/reference.html">Syntax tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../develop/background.html">Background</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../apidocs/index.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.config.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.main</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.config.dc_validators.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.dc_validators</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.options</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.mdit.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.mdit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.docutils_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.sphinx_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.parsers.parse_html.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.transforms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.transforms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.html_to_nodes.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.html_to_nodes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mdit_to_docutils.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.mathjax.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.mathjax</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.myst_refs.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.myst_refs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_ext.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.main</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.inventory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.inventory</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.cli.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.cli</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.warnings_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.warnings_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.docutils_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.mocking.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mocking</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../apidocs/myst_parser/myst_parser.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+</div>
+<div class="sidebar-primary-items__end sidebar-primary__section">
+<div class="sidebar-primary-item">
+<div class="flat" data-ea-manual="true" data-ea-publisher="readthedocs" data-ea-type="readthedocs-sidebar" id="ethical-ad-placement">
+</div></div>
+</div>
+</div>
+<main class="bd-main" id="main-content" role="main">
+<div class="sbt-scroll-pixel-helper"></div>
+<div class="bd-content">
+<div class="bd-article-container">
+<div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+<div class="header-article-items__start">
+<div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle primary sidebar">
+<span class="fa-solid fa-bars"></span>
+</button></div>
+</div>
+<div class="header-article-items__end">
+<div class="header-article-item">
+<div class="article-header-buttons">
+<div class="dropdown dropdown-source-buttons">
+<button aria-expanded="false" aria-label="Source repositories" class="btn dropdown-toggle" data-bs-toggle="dropdown" type="button">
+<i class="fab fa-github"></i>
+</button>
+<ul class="dropdown-menu">
+<li><a class="btn btn-sm btn-source-repository-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="https://github.com/executablebooks/MyST-Parser" target="_blank" title="Source repository">
+<span class="btn__icon-container">
+<i class="fab fa-github"></i>
+</span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+<li><a class="btn btn-sm btn-source-edit-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="https://github.com/executablebooks/MyST-Parser/edit/master/docs/faq/index.md" target="_blank" title="Suggest edit">
+<span class="btn__icon-container">
+<i class="fas fa-pencil-alt"></i>
+</span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+<li><a class="btn btn-sm btn-source-issues-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="https://github.com/executablebooks/MyST-Parser/issues/new?title=Issue%20on%20page%20%2Ffaq/index.html&amp;body=Your%20issue%20content%20here." target="_blank" title="Open an issue">
+<span class="btn__icon-container">
+<i class="fas fa-lightbulb"></i>
+</span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="dropdown dropdown-download-buttons">
+<button aria-expanded="false" aria-label="Download this page" class="btn dropdown-toggle" data-bs-toggle="dropdown" type="button">
+<i class="fas fa-download"></i>
+</button>
+<ul class="dropdown-menu">
+<li><a class="btn btn-sm btn-download-source-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="../_sources/faq/index.md" target="_blank" title="Download source file">
+<span class="btn__icon-container">
+<i class="fas fa-file"></i>
+</span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+<li>
+<button class="btn btn-sm btn-download-pdf-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" onclick="window.print()" title="Print to PDF">
+<span class="btn__icon-container">
+<i class="fas fa-file-pdf"></i>
+</span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+</ul>
+</div>
+<button class="btn btn-sm btn-fullscreen-button pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" onclick="toggleFullScreen()" title="Fullscreen mode">
+<span class="btn__icon-container">
+<i class="fas fa-expand"></i>
+</span>
+</button>
+<button aria-label="Color mode" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" data-bs-placement="bottom" data-bs-title="Color mode" data-bs-toggle="tooltip">
+<i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+<i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+<i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+</button>
+<button aria-label="Search" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle secondary sidebar">
+<span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+</div>
+</div>
+</div>
+<div class="onlyprint" id="jb-print-docs-body">
+<h1>FAQ</h1>
+<!-- Table of contents -->
+<div id="print-main-content">
+<div id="jb-print-toc">
+<div>
+<h2> Contents </h2>
+</div>
+<nav aria-label="Page">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-tos">How-tos</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#include-rst-files-into-a-markdown-file">Include rST files into a Markdown file</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#include-markdown-files-into-an-rst-file">Include Markdown files into an rST file</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#use-myst-in-jupyter-notebooks">Use MyST in Jupyter Notebooks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#include-a-file-from-outside-the-docs-folder-like-readme-md">Include a file from outside the docs folder (like README.md)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#use-sphinx-ext-autodoc-in-markdown-files">Use <code class="docutils literal notranslate"><span class="pre">sphinx.ext.autodoc</span></code> in Markdown files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#automatically-create-targets-for-section-headers">Automatically create targets for section headers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#suppress-warnings">Suppress warnings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sphinx-specific-page-front-matter">Sphinx-specific page front matter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#migrate-pre-existing-rst-into-myst">Migrate pre-existing rST into MyST</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#disable-markdown-syntax-for-the-parser">Disable Markdown syntax for the parser</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-errors-and-questions">Common errors and questions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-markup-language-should-i-use-inside-directives">What markup language should I use inside directives?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-doesnt-my-role-directive-recognize-markdown-link-syntax">Why doesn’t my role/directive recognize markdown link syntax?</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div id="searchbox"></div>
+<article class="bd-article">
+<section class="tex2jax_ignore mathjax_ignore" id="faq">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/FAQ"></a><span id="myst-sphinx"></span><h1>FAQ<a class="headerlink" href="#faq" title="Link to this heading">#</a></h1>
+<section id="how-tos">
+<h2>1.  How-tos<a class="headerlink" href="#how-tos" title="Link to this heading">#</a></h2>
+<p>These sections describe some common scenarios and use-cases for writing MyST with Sphinx.</p>
+<section id="include-rst-files-into-a-markdown-file">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Include rST files into a Markdown file"></a><span id="howto-include-rst"></span><h3>1.1.  Include rST files into a Markdown file<a class="headerlink" href="#include-rst-files-into-a-markdown-file" title="Link to this heading">#</a></h3>
+<p>As explained in <a class="reference internal" href="../syntax/roles-and-directives.html#syntax-directives-parsing"><span class="std std-ref">this section</span></a>, all MyST directives will parse their content as Markdown.
+Therefore, using the conventional <code class="docutils literal notranslate"><span class="pre">include</span></code> directive, will parse the file contents as Markdown:</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>```{include} snippets/include-md.md
+```
+</pre></div>
+</div>
+<p>Hallo I’m from a Markdown file, <a class="reference internal" href="#howto-autodoc">with a reference</a>.</p>
+<p>To include rST, we must first “wrap” the directive in the <a class="reference internal" href="../syntax/roles-and-directives.html#syntax-directives-parsing"><span class="std std-ref">eval-rst directive</span></a>:</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>```{eval-rst}
+.. include:: snippets/include-rst.rst
+```
+</pre></div>
+</div>
+<p>Hallo I’m from an rST file, <a class="reference internal" href="#howto-autodoc"><span class="std std-ref">with a reference</span></a>.</p>
+</section>
+<section id="include-markdown-files-into-an-rst-file">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Include Markdown files into an rST file"></a><span id="howto-include-md"></span><h3>1.2.  Include Markdown files into an rST file<a class="headerlink" href="#include-markdown-files-into-an-rst-file" title="Link to this heading">#</a></h3>
+<p>To include a MyST file within a ReStructuredText file, we can use the <code class="docutils literal notranslate"><span class="pre">parser</span></code> option of the <code class="docutils literal notranslate"><span class="pre">include</span></code> directive:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="ow">include</span><span class="p">::</span> include.md
+   <span class="nc">:parser:</span> myst_parser.sphinx_
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">parser</span></code> option requires <code class="docutils literal notranslate"><span class="pre">docutils&gt;=0.17</span></code></p>
+</div>
+</section>
+<section id="use-myst-in-jupyter-notebooks">
+<h3>1.3.  Use MyST in Jupyter Notebooks<a class="headerlink" href="#use-myst-in-jupyter-notebooks" title="Link to this heading">#</a></h3>
+<p>The <a class="reference external" href="https://myst-nb.readthedocs.io">MyST-NB</a> tool provides a Sphinx extension for parsing <strong>Jupyter Notebooks written with MyST Markdown</strong>. It includes features like automatically executing notebooks during documentation builds, storing notebook cell outputs in order to insert them elsewhere in your documentation, and more. See the <a class="reference external" href="https://myst-nb.readthedocs.io">MyST-NB documentation</a> for more information.</p>
+</section>
+<section id="include-a-file-from-outside-the-docs-folder-like-readme-md">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Include a file from outside the docs folder (like README.md)"></a><span id="howto-include-readme"></span><h3>1.4.  Include a file from outside the docs folder (like <a class="reference external" href="http://README.md">README.md</a>)<a class="headerlink" href="#include-a-file-from-outside-the-docs-folder-like-readme-md" title="Link to this heading">#</a></h3>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../syntax/organising_content.html#organising-content-include"><span class="std std-ref">Inserting other documents directly into the current document</span></a></p>
+</div>
+<p>You can include a file, including one from outside the project using e.g.:</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>```{include} ../README.md
+```
+</pre></div>
+</div>
+<p><strong>However</strong>, including a file will not usually resolve local links correctly, like <code class="docutils literal notranslate"><span class="pre">![](my-image.png)</span></code>, since it treats the text as if it originated from the “including file”.</p>
+<p>As of myst-parser version 0.12.7, a new, experimental feature has been added to resolve such links.
+You can now use for example:</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>Source:
+```{literalinclude} ../../example.md
+:language: md
+<span class="sb">```</span>
+<span class="sb">Included:</span>
+<span class="sb">```{include} ../../example.md</span>
+<span class="sb">:relative-docs: docs/</span>
+<span class="sb">:relative-images:</span>
+<span class="sb">```</span>
+</pre></div>
+</div>
+<p>Source:</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>[<span class="nt">Used in how-to</span>](<span class="na">docs/faq/index.md</span>)
+![<span class="nt">alt</span>](<span class="na">docs/_static/logo-wide.svg</span>)
+</pre></div>
+</div>
+<p>Included:</p>
+<p><a class="reference internal" href="#"><span class="std std-doc">Used in how-to</span></a>
+<img alt="alt" src="../_images/logo-wide.svg"/></p>
+<p>The include here attempts to re-write local links, to reference them from the correct location!
+The <code class="docutils literal notranslate"><span class="pre">relative-docs</span></code> must be given the prefix of any links to re-write, to distinguish them from sphinx cross-references.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The current functionality only works for Markdown style images and links.</p>
+<p>If you encounter any issues with this feature, please don’t hesitate to report it.</p>
+</div>
+</section>
+<section id="use-sphinx-ext-autodoc-in-markdown-files">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Use sphinx.ext.autodoc in Markdown files"></a><span id="howto-autodoc"></span><h3>1.5.  Use <code class="docutils literal notranslate"><span class="pre">sphinx.ext.autodoc</span></code> in Markdown files<a class="headerlink" href="#use-sphinx-ext-autodoc-in-markdown-files" title="Link to this heading">#</a></h3>
+<p>See <a class="reference internal" href="../syntax/code_and_apis.html#syntax-apis"><span class="std std-ref">Documenting whole APIs</span></a> for this information.</p>
+</section>
+<section id="automatically-create-targets-for-section-headers">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Automatically create targets for section headers"></a><span id="howto-autosectionlabel"></span><h3>1.6.  Automatically create targets for section headers<a class="headerlink" href="#automatically-create-targets-for-section-headers" title="Link to this heading">#</a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 0.13.0: </span>See <a class="reference internal" href="../syntax/cross-referencing.html#syntax-implicit-targets"><span class="std std-ref">Implicit targets</span></a> for this information.</p>
+</div>
+</section>
+<section id="suppress-warnings">
+<h3>1.7.  Suppress warnings<a class="headerlink" href="#suppress-warnings" title="Link to this heading">#</a></h3>
+<p>See <a class="reference internal" href="../configuration.html#myst-warnings"><span class="std std-ref">Build Warnings</span></a> for this information.</p>
+</section>
+<section id="sphinx-specific-page-front-matter">
+<h3>1.8.  Sphinx-specific page front matter<a class="headerlink" href="#sphinx-specific-page-front-matter" title="Link to this heading">#</a></h3>
+<p>Sphinx intercepts front matter and stores them within the global environment
+(as discussed in the <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/field-lists.html" title="Sphinx 9.1.0">sphinx documentation</a>).
+There are certain front-matter keys (or their translations) that are also recognised specifically by docutils and parsed to inline Markdown:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">author</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">authors</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">organization</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">address</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contact</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">version</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">revision</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">status</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">date</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">copyright</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dedication</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">abstract</span></code></p></li>
+</ul>
+<p>A classic use-case is to specify ‘orphan’ documents, that are not specified in any toctrees.
+For example, inserting the following syntax at the top of a page will cause Sphinx to treat it as an orphan page:</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>---
+<span class="gu">orphan: true</span>
+<span class="gu">---</span>
+
+This is an orphan document, not specified in any toctrees.
+</pre></div>
+</div>
+</section>
+<section id="migrate-pre-existing-rst-into-myst">
+<h3>1.9.  Migrate pre-existing rST into MyST<a class="headerlink" href="#migrate-pre-existing-rst-into-myst" title="Link to this heading">#</a></h3>
+<p>If you’ve already got some reStructuredText files that you’d like to convert into MyST Markdown, try the <a class="reference external" href="https://github.com/executablebooks/rst-to-myst"><code class="docutils literal notranslate"><span class="pre">rst-to-myst</span></code></a> tool, which allows you to convert single rST files to MyST markdown documents.</p>
+</section>
+</section>
+<section id="disable-markdown-syntax-for-the-parser">
+<h2>2.  Disable Markdown syntax for the parser<a class="headerlink" href="#disable-markdown-syntax-for-the-parser" title="Link to this heading">#</a></h2>
+<p>If you’d like to either enable or disable custom markdown syntax, use <code class="docutils literal notranslate"><span class="pre">myst_disable_syntax</span></code>.
+Anything in this list will no longer be parsed by the MyST parser.</p>
+<p>For example, to disable the <code class="docutils literal notranslate"><span class="pre">emphasis</span></code> in-line syntax, use this configuration:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">myst_disable_syntax</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"emphasis"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>emphasis syntax will now be disabled. For example, the following will be rendered
+<em>without</em> any italics:</p>
+<div class="highlight-md notranslate"><div class="highlight"><pre><span></span><span class="ge">*emphasis is now disabled*</span>
+</pre></div>
+</div>
+<p>For a list of all the syntax elements you can disable, see the <a class="reference external" href="https://markdown-it-py.readthedocs.io/en/latest/using.html" title="markdown-it-py">markdown-it parser guide</a>.</p>
+</section>
+<section id="common-errors-and-questions">
+<h2>3.  Common errors and questions<a class="headerlink" href="#common-errors-and-questions" title="Link to this heading">#</a></h2>
+<p>These are common issues and gotchas that people may experience when using the MyST Sphinx extension.</p>
+<section id="what-markup-language-should-i-use-inside-directives">
+<h3>3.1.  What markup language should I use inside directives?<a class="headerlink" href="#what-markup-language-should-i-use-inside-directives" title="Link to this heading">#</a></h3>
+<p>If you need to parse content <em>inside</em> of another block of content (for example, the
+content inside a <strong>note directive</strong>), note that the MyST parser will be used for this
+nested parsing as well.</p>
+</section>
+<section id="why-doesnt-my-role-directive-recognize-markdown-link-syntax">
+<h3>3.2.  Why doesn’t my role/directive recognize markdown link syntax?<a class="headerlink" href="#why-doesnt-my-role-directive-recognize-markdown-link-syntax" title="Link to this heading">#</a></h3>
+<p>There are some roles/directives that <em>hard-code</em> syntax into
+their behavior. For example, many roles allow you to supply titles for links like so:
+<code class="docutils literal notranslate"><span class="pre">{role}`My</span> <span class="pre">title</span> <span class="pre">&lt;myref&gt;`</span></code>. While this looks like reStructuredText, the role may
+be explicitly expecting the <code class="docutils literal notranslate"><span class="pre">My</span> <span class="pre">title</span> <span class="pre">&lt;myref&gt;</span></code> structure, and so MyST will behave the same way.</p>
+</section>
+</section>
+</section>
+</article>
+<footer class="prev-next-footer d-print-none">
+<div class="prev-next-area">
+<a class="left-prev" href="../docutils.html" title="previous page">
+<i class="fa-solid fa-angle-left"></i>
+<div class="prev-next-info">
+<p class="prev-next-subtitle">previous</p>
+<p class="prev-next-title">Single Page Builds</p>
+</div>
+</a>
+<a class="right-next" href="../develop/_changelog.html" title="next page">
+<div class="prev-next-info">
+<p class="prev-next-subtitle">next</p>
+<p class="prev-next-title">Changelog</p>
+</div>
+<i class="fa-solid fa-angle-right"></i>
+</a>
+</div>
+</footer>
+</div>
+<dialog id="pst-secondary-sidebar-modal"></dialog>
+<div class="bd-sidebar-secondary bd-toc" id="pst-secondary-sidebar"><div class="sidebar-secondary-items sidebar-secondary__inner">
+<div class="sidebar-secondary-item"><div class="page-toc tocsection onthispage" id="pst-page-navigation-heading-2">
+<i class="fa-solid fa-list"></i> Contents
+  </div>
+<nav aria-labelledby="pst-page-navigation-heading-2" class="page-toc" id="pst-page-toc-nav">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-tos">How-tos</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#include-rst-files-into-a-markdown-file">Include rST files into a Markdown file</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#include-markdown-files-into-an-rst-file">Include Markdown files into an rST file</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#use-myst-in-jupyter-notebooks">Use MyST in Jupyter Notebooks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#include-a-file-from-outside-the-docs-folder-like-readme-md">Include a file from outside the docs folder (like README.md)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#use-sphinx-ext-autodoc-in-markdown-files">Use <code class="docutils literal notranslate"><span class="pre">sphinx.ext.autodoc</span></code> in Markdown files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#automatically-create-targets-for-section-headers">Automatically create targets for section headers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#suppress-warnings">Suppress warnings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sphinx-specific-page-front-matter">Sphinx-specific page front matter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#migrate-pre-existing-rst-into-myst">Migrate pre-existing rST into MyST</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#disable-markdown-syntax-for-the-parser">Disable Markdown syntax for the parser</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-errors-and-questions">Common errors and questions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-markup-language-should-i-use-inside-directives">What markup language should I use inside directives?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-doesnt-my-role-directive-recognize-markdown-link-syntax">Why doesn’t my role/directive recognize markdown link syntax?</a></li>
+</ul>
+</li>
+</ul>
+</nav></div>
+</div></div>
+</div>
+<footer class="bd-footer-content">
+<div class="bd-footer-content__inner container">
+<div class="footer-item">
+<p class="component-author">
+By Executable Book Project
+</p>
+</div>
+<div class="footer-item">
+<p class="copyright">
+    
+      © Copyright 2026, Executable Book Project.
+      <br/>
+</p>
+</div>
+<div class="footer-item">
+<p class="last-updated">
+  Last updated on Mar 19, 2026.
+  <br/>
+</p>
+</div>
+<div class="footer-item">
+</div>
+</div>
+</footer>
+</main>
+</div>
+</div>
+<!-- Scripts loaded after <body> so the DOM is not blocked -->
+<script defer="" src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer="" src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+<footer class="bd-footer">
+</footer>
+</body>
+</html>

@@ -1,0 +1,802 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>myst_parser.parsers.directives</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/local.css?v=75cb3a9e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=1ae7504c"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/myst_parser/parsers/directives';</script>
+    <link rel="icon" href="../../../_static/logo-square.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="5.0.0" />
+    <meta name="docbuild:last-update" content="Mar 19, 2026"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-wide.svg" class="logo__image only-light" alt=" - Home"/>
+    <img src="../../../_static/logo-wide.svg" class="logo__image only-dark pst-js-only" alt=" - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../index.html">
+                    🔎 Overview
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../intro.html">🚀 Get Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../live-preview.html">⚡ Live Preview</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">✏️ Authoring</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/typography.html">Typography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/admonitions.html">Admonitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/images_and_figures.html">Images and figures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/tables.html">Tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/code_and_apis.html">Source code and APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/cross-referencing.html">Cross-references</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/math.html">Math and equations</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../configuration.html">Configuration</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../syntax/organising_content.html">Organising content</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../syntax/examples/content_child1.html">Content child 1</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../syntax/examples/content_child2.html">Content child 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/optional.html">Syntax Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/roles-and-directives.html">Roles and Directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docutils.html">Single Page Builds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../faq/index.html">FAQ</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📖 Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../develop/_changelog.html">Changelog</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../develop/index.html">Contribute</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../develop/contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../develop/architecture.html">The MyST implementation architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../develop/test_infrastructure.html">Testing Infrastructure</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/reference.html">Syntax tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../develop/background.html">Background</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../apidocs/index.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.config.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.main</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.config.dc_validators.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.dc_validators</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.options</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.mdit.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.mdit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.docutils_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.sphinx_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.parse_html.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.mdit_to_docutils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.mdit_to_docutils.transforms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.transforms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.mdit_to_docutils.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.mdit_to_docutils.html_to_nodes.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.html_to_nodes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.mdit_to_docutils.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.sphinx_ext.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.sphinx_ext.mathjax.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.mathjax</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.sphinx_ext.myst_refs.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.myst_refs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.sphinx_ext.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.sphinx_ext.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.main</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.inventory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.inventory</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.cli.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.cli</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.warnings_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.warnings_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.docutils_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.mocking.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mocking</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/MyST-Parser" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/MyST-Parser/issues/new?title=Issue%20on%20page%20%2F_modules/myst_parser/parsers/directives.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for myst_parser.parsers.directives</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Fenced code blocks are parsed as directives,</span>
+<span class="sd">if the block starts with ``{directive_name}``,</span>
+<span class="sd">followed by arguments on the same line.</span>
+
+<span class="sd">Directive options are read from a YAML block,</span>
+<span class="sd">if the first content line starts with ``---``, e.g.</span>
+
+<span class="sd">::</span>
+
+<span class="sd">    ```{directive_name} arguments</span>
+<span class="sd">    ---</span>
+<span class="sd">    option1: name</span>
+<span class="sd">    option2: |</span>
+<span class="sd">        Longer text block</span>
+<span class="sd">    ---</span>
+<span class="sd">    content...</span>
+<span class="sd">    ```</span>
+
+<span class="sd">Or the option block will be parsed if the first content line starts with ``:``,</span>
+<span class="sd">as a YAML block consisting of every line that starts with a ``:``, e.g.</span>
+
+<span class="sd">::</span>
+
+<span class="sd">    ```{directive_name} arguments</span>
+<span class="sd">    :option1: name</span>
+<span class="sd">    :option2: other</span>
+
+<span class="sd">    content...</span>
+<span class="sd">    ```</span>
+
+<span class="sd">If the first line of a directive&#39;s content is blank, this will be stripped</span>
+<span class="sd">from the content.</span>
+<span class="sd">This is to allow for separation between the option block and content.</span>
+
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">textwrap</span><span class="w"> </span><span class="kn">import</span> <span class="n">dedent</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">docutils.parsers.rst</span><span class="w"> </span><span class="kn">import</span> <span class="n">Directive</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">docutils.parsers.rst.directives</span><span class="w"> </span><span class="kn">import</span> <span class="n">flag</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">docutils.parsers.rst.directives.misc</span><span class="w"> </span><span class="kn">import</span> <span class="n">TestDirective</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">docutils.parsers.rst.states</span><span class="w"> </span><span class="kn">import</span> <span class="n">MarkupError</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">myst_parser.warnings_</span><span class="w"> </span><span class="kn">import</span> <span class="n">MystWarnings</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.options</span><span class="w"> </span><span class="kn">import</span> <span class="n">TokenizeError</span><span class="p">,</span> <span class="n">options_to_items</span>
+
+
+<div class="viewcode-block" id="ParseWarnings">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.directives.html#myst_parser.parsers.directives.ParseWarnings">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ParseWarnings</span><span class="p">:</span>
+    <span class="n">msg</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">lineno</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="nb">type</span><span class="p">:</span> <span class="n">MystWarnings</span> <span class="o">=</span> <span class="n">MystWarnings</span><span class="o">.</span><span class="n">DIRECTIVE_PARSING</span></div>
+
+
+
+<div class="viewcode-block" id="DirectiveParsingResult">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.directives.html#myst_parser.parsers.directives.DirectiveParsingResult">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DirectiveParsingResult</span><span class="p">:</span>
+    <span class="n">arguments</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The arguments parsed from the first line.&quot;&quot;&quot;</span>
+    <span class="n">options</span><span class="p">:</span> <span class="nb">dict</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Options parsed from the YAML block.&quot;&quot;&quot;</span>
+    <span class="n">body</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The lines of body content&quot;&quot;&quot;</span>
+    <span class="n">body_offset</span><span class="p">:</span> <span class="nb">int</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The number of lines to the start of the body content.&quot;&quot;&quot;</span>
+    <span class="n">warnings</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ParseWarnings</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;List of non-fatal errors encountered during parsing.</span>
+<span class="sd">    (message, line_number)</span>
+<span class="sd">    &quot;&quot;&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="parse_directive_text">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.directives.html#myst_parser.parsers.directives.parse_directive_text">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_directive_text</span><span class="p">(</span>
+    <span class="n">directive_class</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Directive</span><span class="p">],</span>
+    <span class="n">first_line</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">content</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">line</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">validate_options</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">additional_options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DirectiveParsingResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse (and validate) the full directive text.</span>
+
+<span class="sd">    :param first_line: The text on the same line as the directive name.</span>
+<span class="sd">        May be an argument or body text, dependent on the directive</span>
+<span class="sd">    :param content: All text after the first line. Can include options.</span>
+<span class="sd">    :param validate_options: Whether to validate the values of options</span>
+<span class="sd">        This is actually only here to be used by myst-nb cells,</span>
+<span class="sd">        which converts options directly to JSON metadata, using the full YAML spec.</span>
+<span class="sd">    :param additional_options: Additional options to add to the directive,</span>
+<span class="sd">        above those parsed from the content (content options take priority).</span>
+
+<span class="sd">    :raises MarkupError: if there is a fatal parsing/validation error</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">parse_warnings</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ParseWarnings</span><span class="p">]</span>
+    <span class="n">options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+    <span class="n">body_lines</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">content_offset</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">has_options_block</span><span class="p">:</span> <span class="nb">bool</span>
+
+    <span class="k">if</span> <span class="n">directive_class</span><span class="o">.</span><span class="n">option_spec</span><span class="p">:</span>
+        <span class="c1"># only look for an option block if there are possible options</span>
+        <span class="c1"># body, options, option_errors = _parse_directive_options(</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">_parse_directive_options</span><span class="p">(</span>
+            <span class="n">content</span><span class="p">,</span>
+            <span class="n">directive_class</span><span class="p">,</span>
+            <span class="n">line</span><span class="o">=</span><span class="n">line</span><span class="p">,</span>
+            <span class="n">as_yaml</span><span class="o">=</span><span class="ow">not</span> <span class="n">validate_options</span><span class="p">,</span>
+            <span class="n">additional_options</span><span class="o">=</span><span class="n">additional_options</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">parse_warnings</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">warnings</span>
+        <span class="n">has_options_block</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">has_options</span>
+        <span class="n">options</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">options</span>
+        <span class="n">body_lines</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">content</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+        <span class="n">content_offset</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">content</span><span class="o">.</span><span class="n">splitlines</span><span class="p">())</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">body_lines</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">parse_warnings</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">has_options_block</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">options</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">body_lines</span> <span class="o">=</span> <span class="n">content</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+        <span class="n">content_offset</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">directive_class</span><span class="o">.</span><span class="n">required_arguments</span> <span class="ow">or</span> <span class="n">directive_class</span><span class="o">.</span><span class="n">optional_arguments</span><span class="p">):</span>
+        <span class="c1"># If there are no possible arguments, then the body can start on the argument line</span>
+        <span class="k">if</span> <span class="n">first_line</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">has_options_block</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">body_lines</span><span class="p">):</span>
+                <span class="n">parse_warnings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="n">ParseWarnings</span><span class="p">(</span>
+                        <span class="s2">&quot;Splitting content across first line and body, &quot;</span>
+                        <span class="s2">&quot;when an options block is present, is not recommended&quot;</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+            <span class="n">body_lines</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">first_line</span><span class="p">)</span>
+            <span class="n">content_offset</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">arguments</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">arguments</span> <span class="o">=</span> <span class="n">parse_directive_arguments</span><span class="p">(</span><span class="n">directive_class</span><span class="p">,</span> <span class="n">first_line</span><span class="p">)</span>
+
+    <span class="c1"># remove first line of body if blank</span>
+    <span class="c1"># this is to allow space between the options and the content</span>
+    <span class="k">if</span> <span class="n">body_lines</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">body_lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+        <span class="n">body_lines</span> <span class="o">=</span> <span class="n">body_lines</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+        <span class="n">content_offset</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="c1"># check for body content</span>
+    <span class="k">if</span> <span class="n">body_lines</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">directive_class</span><span class="o">.</span><span class="n">has_content</span><span class="p">:</span>
+        <span class="n">parse_warnings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ParseWarnings</span><span class="p">(</span><span class="s2">&quot;Has content, but none permitted&quot;</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">DirectiveParsingResult</span><span class="p">(</span>
+        <span class="n">arguments</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="n">body_lines</span><span class="p">,</span> <span class="n">content_offset</span><span class="p">,</span> <span class="n">parse_warnings</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_DirectiveOptions</span><span class="p">:</span>
+    <span class="n">content</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+    <span class="n">warnings</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ParseWarnings</span><span class="p">]</span>
+    <span class="n">has_options</span><span class="p">:</span> <span class="nb">bool</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_directive_options</span><span class="p">(</span>
+    <span class="n">content</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">directive_class</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Directive</span><span class="p">],</span>
+    <span class="n">as_yaml</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+    <span class="n">line</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">additional_options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_DirectiveOptions</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse (and validate) the directive option section.</span>
+
+<span class="sd">    :returns: (content, options, validation_errors)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">options_block</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">content</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;---&quot;</span><span class="p">):</span>
+        <span class="n">line</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">line</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">line</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">content</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">content</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="mi">1</span><span class="p">:])</span>
+        <span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;^-{3,}&quot;</span><span class="p">,</span> <span class="n">content</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">MULTILINE</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">match</span><span class="p">:</span>
+            <span class="n">options_block</span> <span class="o">=</span> <span class="n">content</span><span class="p">[:</span> <span class="n">match</span><span class="o">.</span><span class="n">start</span><span class="p">()]</span>
+            <span class="n">content</span> <span class="o">=</span> <span class="n">content</span><span class="p">[</span><span class="n">match</span><span class="o">.</span><span class="n">end</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:]</span>  <span class="c1"># TODO advance line number</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">options_block</span> <span class="o">=</span> <span class="n">content</span>
+            <span class="n">content</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="n">options_block</span> <span class="o">=</span> <span class="n">dedent</span><span class="p">(</span><span class="n">options_block</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">content</span><span class="o">.</span><span class="n">lstrip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;:&quot;</span><span class="p">):</span>
+        <span class="n">content_lines</span> <span class="o">=</span> <span class="n">content</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+        <span class="n">yaml_lines</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">while</span> <span class="n">content_lines</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">content_lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">lstrip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;:&quot;</span><span class="p">):</span>
+                <span class="k">break</span>
+            <span class="n">yaml_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">content_lines</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">()[</span><span class="mi">1</span><span class="p">:])</span>
+        <span class="n">options_block</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">yaml_lines</span><span class="p">)</span>
+        <span class="n">content</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">content_lines</span><span class="p">)</span>
+
+    <span class="n">has_options_block</span> <span class="o">=</span> <span class="n">options_block</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+
+    <span class="k">if</span> <span class="n">as_yaml</span><span class="p">:</span>
+        <span class="n">yaml_errors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ParseWarnings</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">yaml_options</span> <span class="o">=</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="n">options_block</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+        <span class="k">except</span> <span class="p">(</span><span class="n">yaml</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">ParserError</span><span class="p">,</span> <span class="n">yaml</span><span class="o">.</span><span class="n">scanner</span><span class="o">.</span><span class="n">ScannerError</span><span class="p">):</span>
+            <span class="n">yaml_options</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="n">yaml_errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">ParseWarnings</span><span class="p">(</span>
+                    <span class="s2">&quot;Invalid options format (bad YAML)&quot;</span><span class="p">,</span>
+                    <span class="n">line</span><span class="p">,</span>
+                    <span class="n">MystWarnings</span><span class="o">.</span><span class="n">DIRECTIVE_OPTION</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">yaml_options</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="n">yaml_options</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="n">yaml_errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">ParseWarnings</span><span class="p">(</span>
+                    <span class="s2">&quot;Invalid options format (not a dict)&quot;</span><span class="p">,</span>
+                    <span class="n">line</span><span class="p">,</span>
+                    <span class="n">MystWarnings</span><span class="o">.</span><span class="n">DIRECTIVE_OPTION</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">_DirectiveOptions</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="n">yaml_options</span><span class="p">,</span> <span class="n">yaml_errors</span><span class="p">,</span> <span class="n">has_options_block</span><span class="p">)</span>
+
+    <span class="n">validation_errors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ParseWarnings</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="n">options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="n">options_block</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">_options</span><span class="p">,</span> <span class="n">state</span> <span class="o">=</span> <span class="n">options_to_items</span><span class="p">(</span><span class="n">options_block</span><span class="p">)</span>
+            <span class="n">options</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">_options</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">TokenizeError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">_DirectiveOptions</span><span class="p">(</span>
+                <span class="n">content</span><span class="p">,</span>
+                <span class="n">options</span><span class="p">,</span>
+                <span class="p">[</span>
+                    <span class="n">ParseWarnings</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">&quot;Invalid options format: </span><span class="si">{</span><span class="n">err</span><span class="o">.</span><span class="n">problem</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                        <span class="n">line</span><span class="p">,</span>
+                        <span class="n">MystWarnings</span><span class="o">.</span><span class="n">DIRECTIVE_OPTION</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="p">],</span>
+                <span class="n">has_options_block</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">state</span><span class="o">.</span><span class="n">has_comments</span><span class="p">:</span>
+            <span class="n">validation_errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">ParseWarnings</span><span class="p">(</span>
+                    <span class="s2">&quot;Directive options has # comments, which may not be supported in future versions.&quot;</span><span class="p">,</span>
+                    <span class="n">line</span><span class="p">,</span>
+                    <span class="n">MystWarnings</span><span class="o">.</span><span class="n">DIRECTIVE_OPTION_COMMENTS</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">directive_class</span><span class="p">,</span> <span class="n">TestDirective</span><span class="p">):</span>
+        <span class="c1"># technically this directive spec only accepts one option (&#39;option&#39;)</span>
+        <span class="c1"># but since its for testing only we accept all options</span>
+        <span class="k">return</span> <span class="n">_DirectiveOptions</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="p">[],</span> <span class="n">has_options_block</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">additional_options</span><span class="p">:</span>
+        <span class="c1"># The options block takes priority over additional options</span>
+        <span class="n">options</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">additional_options</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">}</span>
+
+    <span class="c1"># check options against spec</span>
+    <span class="n">options_spec</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">]</span> <span class="o">=</span> <span class="n">directive_class</span><span class="o">.</span><span class="n">option_spec</span>
+    <span class="n">unknown_options</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">new_options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">options</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">converter</span> <span class="o">=</span> <span class="n">options_spec</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+            <span class="n">unknown_options</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">value</span><span class="p">:</span>
+            <span class="c1"># restructured text parses empty option values as None</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">converter</span> <span class="ow">is</span> <span class="n">flag</span><span class="p">:</span>
+            <span class="c1"># flag will error if value is not empty,</span>
+            <span class="c1"># but to be more permissive we allow any value</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">converted_value</span> <span class="o">=</span> <span class="n">converter</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="n">validation_errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">ParseWarnings</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;Invalid option value for </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                    <span class="n">line</span><span class="p">,</span>
+                    <span class="n">MystWarnings</span><span class="o">.</span><span class="n">DIRECTIVE_OPTION</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">new_options</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">converted_value</span>
+
+    <span class="k">if</span> <span class="n">unknown_options</span><span class="p">:</span>
+        <span class="n">validation_errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">ParseWarnings</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;Unknown option keys: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">unknown_options</span><span class="p">)</span><span class="si">}</span><span class="s2"> &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;(allowed: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">options_spec</span><span class="p">)</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">,</span>
+                <span class="n">line</span><span class="p">,</span>
+                <span class="n">MystWarnings</span><span class="o">.</span><span class="n">DIRECTIVE_OPTION</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_DirectiveOptions</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="n">new_options</span><span class="p">,</span> <span class="n">validation_errors</span><span class="p">,</span> <span class="n">has_options_block</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="parse_directive_arguments">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.directives.html#myst_parser.parsers.directives.parse_directive_arguments">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_directive_arguments</span><span class="p">(</span>
+    <span class="n">directive_cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Directive</span><span class="p">],</span> <span class="n">arg_text</span><span class="p">:</span> <span class="nb">str</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse (and validate) the directive argument section.&quot;&quot;&quot;</span>
+    <span class="n">required</span> <span class="o">=</span> <span class="n">directive_cls</span><span class="o">.</span><span class="n">required_arguments</span>
+    <span class="n">optional</span> <span class="o">=</span> <span class="n">directive_cls</span><span class="o">.</span><span class="n">optional_arguments</span>
+    <span class="n">arguments</span> <span class="o">=</span> <span class="n">arg_text</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">arguments</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">required</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">MarkupError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">required</span><span class="si">}</span><span class="s2"> argument(s) required, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">arguments</span><span class="p">)</span><span class="si">}</span><span class="s2"> supplied&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">arguments</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">required</span> <span class="o">+</span> <span class="n">optional</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">directive_cls</span><span class="o">.</span><span class="n">final_argument_whitespace</span><span class="p">:</span>
+            <span class="n">arguments</span> <span class="o">=</span> <span class="n">arg_text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">required</span> <span class="o">+</span> <span class="n">optional</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MarkupError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;maximum </span><span class="si">{</span><span class="n">required</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">optional</span><span class="si">}</span><span class="s2"> argument(s) allowed, &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">arguments</span><span class="p">)</span><span class="si">}</span><span class="s2"> supplied&quot;</span>
+            <span class="p">)</span>
+    <span class="k">return</span> <span class="n">arguments</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Executable Book Project
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Executable Book Project.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Mar 19, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

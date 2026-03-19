@@ -1,0 +1,1186 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>myst_parser.parsers.options</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/local.css?v=75cb3a9e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=1ae7504c"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/myst_parser/parsers/options';</script>
+    <link rel="icon" href="../../../_static/logo-square.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="5.0.0" />
+    <meta name="docbuild:last-update" content="Mar 19, 2026"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-wide.svg" class="logo__image only-light" alt=" - Home"/>
+    <img src="../../../_static/logo-wide.svg" class="logo__image only-dark pst-js-only" alt=" - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../index.html">
+                    🔎 Overview
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../intro.html">🚀 Get Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../live-preview.html">⚡ Live Preview</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">✏️ Authoring</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/typography.html">Typography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/admonitions.html">Admonitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/images_and_figures.html">Images and figures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/tables.html">Tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/code_and_apis.html">Source code and APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/cross-referencing.html">Cross-references</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/math.html">Math and equations</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../configuration.html">Configuration</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../syntax/organising_content.html">Organising content</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../syntax/examples/content_child1.html">Content child 1</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../syntax/examples/content_child2.html">Content child 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/optional.html">Syntax Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/roles-and-directives.html">Roles and Directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docutils.html">Single Page Builds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../faq/index.html">FAQ</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📖 Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../develop/_changelog.html">Changelog</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../develop/index.html">Contribute</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../develop/contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../develop/architecture.html">The MyST implementation architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../develop/test_infrastructure.html">Testing Infrastructure</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/reference.html">Syntax tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../develop/background.html">Background</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../apidocs/index.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.config.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.main</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.config.dc_validators.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.dc_validators</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.options</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.mdit.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.mdit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.docutils_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.sphinx_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.parse_html.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.mdit_to_docutils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.mdit_to_docutils.transforms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.transforms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.mdit_to_docutils.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.mdit_to_docutils.html_to_nodes.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.html_to_nodes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.mdit_to_docutils.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.sphinx_ext.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.sphinx_ext.mathjax.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.mathjax</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.sphinx_ext.myst_refs.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.myst_refs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.sphinx_ext.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.sphinx_ext.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.main</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.inventory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.inventory</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.cli.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.cli</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.warnings_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.warnings_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.docutils_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.mocking.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mocking</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/MyST-Parser" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/MyST-Parser/issues/new?title=Issue%20on%20page%20%2F_modules/myst_parser/parsers/options.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for myst_parser.parsers.options</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Parser for directive options.</span>
+
+<span class="sd">This is a highly restricted parser for YAML,</span>
+<span class="sd">which only allows a subset of YAML to be used for directive options:</span>
+
+<span class="sd">- Only block mappings are allowed at the top level</span>
+<span class="sd">- Mapping keys are parsed as strings (plain or quoted)</span>
+<span class="sd">- Mapping values are parsed as strings (plain, quoted, literal `|`, folded `&gt;`)</span>
+<span class="sd">- `#` Comments are allowed and blank lines</span>
+
+<span class="sd">Adapted from:</span>
+<span class="sd">https://github.com/yaml/pyyaml/commit/957ae4d495cf8fcb5475c6c2f1bce801096b68a5</span>
+
+<span class="sd">For a good description of multi-line YAML strings, see:</span>
+<span class="sd">https://stackoverflow.com/a/21699210/5033292</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Final</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">cast</span>
+
+
+<div class="viewcode-block" id="Position">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.options.html#myst_parser.parsers.options.Position">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Position</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Position of a character in a stream.&quot;&quot;&quot;</span>
+
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">line</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">column</span><span class="p">:</span> <span class="nb">int</span></div>
+
+
+
+<div class="viewcode-block" id="StreamBuffer">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.options.html#myst_parser.parsers.options.StreamBuffer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">StreamBuffer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A buffer for a stream of characters.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">stream</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_buffer</span> <span class="o">=</span> <span class="n">stream</span> <span class="o">+</span> <span class="n">_CHARS_END</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_index</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_line</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_column</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">index</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_index</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">line</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_line</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">column</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_column</span>
+
+<div class="viewcode-block" id="StreamBuffer.peek">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.options.html#myst_parser.parsers.options.StreamBuffer.peek">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">peek</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_buffer</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_index</span> <span class="o">+</span> <span class="n">index</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="StreamBuffer.prefix">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.options.html#myst_parser.parsers.options.StreamBuffer.prefix">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">prefix</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_buffer</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_index</span> <span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_index</span> <span class="o">+</span> <span class="n">length</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="StreamBuffer.forward">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.options.html#myst_parser.parsers.options.StreamBuffer.forward">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">while</span> <span class="n">length</span><span class="p">:</span>
+            <span class="n">ch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_buffer</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_index</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_index</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">&quot;</span><span class="se">\n\x85\u2028\u2029</span><span class="s2">&quot;</span> <span class="ow">or</span> <span class="p">(</span>
+                <span class="n">ch</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="se">\r</span><span class="s2">&quot;</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_buffer</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_index</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_line</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_column</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="k">elif</span> <span class="n">ch</span> <span class="o">!=</span> <span class="s2">&quot;</span><span class="se">\ufeff</span><span class="s2">&quot;</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_column</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">length</span> <span class="o">-=</span> <span class="mi">1</span></div>
+
+
+<div class="viewcode-block" id="StreamBuffer.get_position">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.options.html#myst_parser.parsers.options.StreamBuffer.get_position">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_position</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Position</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Position</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_index</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_line</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_column</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="Token">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.options.html#myst_parser.parsers.options.Token">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Token</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A parsed token from a directive option stream.&quot;&quot;&quot;</span>
+
+    <span class="nb">id</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;&lt;unknown&gt;&quot;</span>
+    <span class="n">start</span><span class="p">:</span> <span class="n">Position</span>
+    <span class="n">end</span><span class="p">:</span> <span class="n">Position</span></div>
+
+
+
+<div class="viewcode-block" id="KeyToken">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.options.html#myst_parser.parsers.options.KeyToken">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">KeyToken</span><span class="p">(</span><span class="n">Token</span><span class="p">):</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;&lt;key&gt;&quot;</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">style</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;&#39;&quot;</span><span class="p">,</span> <span class="s1">&#39;&quot;&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The original style of the string.&quot;&quot;&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="ValueToken">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.options.html#myst_parser.parsers.options.ValueToken">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ValueToken</span><span class="p">(</span><span class="n">Token</span><span class="p">):</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;&lt;value&gt;&quot;</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">style</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;&#39;&quot;</span><span class="p">,</span> <span class="s1">&#39;&quot;&#39;</span><span class="p">,</span> <span class="s2">&quot;|&quot;</span><span class="p">,</span> <span class="s2">&quot;&gt;&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The original style of the string.&quot;&quot;&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="ColonToken">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.options.html#myst_parser.parsers.options.ColonToken">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ColonToken</span><span class="p">(</span><span class="n">Token</span><span class="p">):</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;&lt;colon&gt;&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="TokenizeError">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.options.html#myst_parser.parsers.options.TokenizeError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">TokenizeError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">problem</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">problem_mark</span><span class="p">:</span> <span class="n">Position</span><span class="p">,</span>
+        <span class="n">context</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">context_mark</span><span class="p">:</span> <span class="n">Position</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;A YAML error with optional context.</span>
+
+<span class="sd">        :param problem: The problem encountered</span>
+<span class="sd">        :param problem_mark: The position of the problem</span>
+<span class="sd">        :param context: The context of the error, e.g. the parent being scanned</span>
+<span class="sd">        :param context_mark: The position of the context</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">context</span> <span class="o">=</span> <span class="n">context</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">context_mark</span> <span class="o">=</span> <span class="n">context_mark</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">problem</span> <span class="o">=</span> <span class="n">problem</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">problem_mark</span> <span class="o">=</span> <span class="n">problem_mark</span>
+
+<div class="viewcode-block" id="TokenizeError.clone">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.options.html#myst_parser.parsers.options.TokenizeError.clone">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">clone</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">line_offset</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">column_offset</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TokenizeError</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Clone the error with the given line and column offsets.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">TokenizeError</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">problem</span><span class="p">,</span>
+            <span class="n">replace</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">problem_mark</span><span class="p">,</span>
+                <span class="n">line</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">problem_mark</span><span class="o">.</span><span class="n">line</span> <span class="o">+</span> <span class="n">line_offset</span><span class="p">,</span>
+                <span class="n">column</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">problem_mark</span><span class="o">.</span><span class="n">column</span> <span class="o">+</span> <span class="n">column_offset</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">context</span><span class="p">,</span>
+            <span class="kc">None</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">context_mark</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="n">replace</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">context_mark</span><span class="p">,</span>
+                <span class="n">line</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">context_mark</span><span class="o">.</span><span class="n">line</span> <span class="o">+</span> <span class="n">line_offset</span><span class="p">,</span>
+                <span class="n">column</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">context_mark</span><span class="o">.</span><span class="n">column</span> <span class="o">+</span> <span class="n">column_offset</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">context</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">context</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">context_mark</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">context_mark</span><span class="o">.</span><span class="n">line</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">problem_mark</span><span class="o">.</span><span class="n">line</span>
+            <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">context_mark</span><span class="o">.</span><span class="n">column</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">problem_mark</span><span class="o">.</span><span class="n">column</span>
+        <span class="p">):</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;at line </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">context_mark</span><span class="o">.</span><span class="n">line</span><span class="si">}</span><span class="s2">, column </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">context_mark</span><span class="o">.</span><span class="n">column</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">problem</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">problem</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">problem_mark</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;at line </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">problem_mark</span><span class="o">.</span><span class="n">line</span><span class="si">}</span><span class="s2">, column </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">problem_mark</span><span class="o">.</span><span class="n">column</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="State">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.options.html#myst_parser.parsers.options.State">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">State</span><span class="p">:</span>
+    <span class="n">has_comments</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span></div>
+
+
+
+<div class="viewcode-block" id="options_to_items">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.options.html#myst_parser.parsers.options.options_to_items">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">options_to_items</span><span class="p">(</span>
+    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">line_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">column_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]],</span> <span class="n">State</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse a directive option block into (key, value) tuples.</span>
+
+<span class="sd">    :param text: The directive option text.</span>
+<span class="sd">    :param line_offset: The line offset to apply to the error positions.</span>
+<span class="sd">    :param column_offset: The column offset to apply to the error positions.</span>
+
+<span class="sd">    :raises: `TokenizeError`</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">state</span> <span class="o">=</span> <span class="n">State</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">key_token</span><span class="p">,</span> <span class="n">value_token</span> <span class="ow">in</span> <span class="n">_to_tokens</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">line_offset</span><span class="p">,</span> <span class="n">column_offset</span><span class="p">):</span>
+        <span class="n">output</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">key_token</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">value_token</span><span class="o">.</span><span class="n">value</span> <span class="k">if</span> <span class="n">value_token</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">output</span><span class="p">,</span> <span class="n">state</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_to_tokens</span><span class="p">(</span>
+    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">State</span><span class="p">,</span> <span class="n">line_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">column_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">KeyToken</span><span class="p">,</span> <span class="n">ValueToken</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse a directive option, and yield key/value token pairs.</span>
+
+<span class="sd">    :param text: The directive option text.</span>
+<span class="sd">    :param line_offset: The line offset to apply to the error positions.</span>
+<span class="sd">    :param column_offset: The column offset to apply to the error positions.</span>
+
+<span class="sd">    :raises: `TokenizeError`</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">key_token</span><span class="p">:</span> <span class="n">KeyToken</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">_tokenize</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">KeyToken</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">key_token</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">yield</span> <span class="n">key_token</span><span class="p">,</span> <span class="kc">None</span>
+                <span class="n">key_token</span> <span class="o">=</span> <span class="n">token</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">ValueToken</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">key_token</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="n">TokenizeError</span><span class="p">(</span><span class="s2">&quot;expected key before value&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">.</span><span class="n">start</span><span class="p">)</span>
+                <span class="k">yield</span> <span class="n">key_token</span><span class="p">,</span> <span class="n">token</span>
+                <span class="n">key_token</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">key_token</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="n">key_token</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="k">except</span> <span class="n">TokenizeError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">line_offset</span> <span class="ow">or</span> <span class="n">column_offset</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">exc</span><span class="o">.</span><span class="n">clone</span><span class="p">(</span><span class="n">line_offset</span><span class="p">,</span> <span class="n">column_offset</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="k">raise</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_tokenize</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">State</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Token</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Yield tokens from a directive option stream.&quot;&quot;&quot;</span>
+    <span class="n">stream</span> <span class="o">=</span> <span class="n">StreamBuffer</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">_scan_to_next_token</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">==</span> <span class="n">_CHARS_END</span><span class="p">:</span>
+            <span class="k">break</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">stream</span><span class="o">.</span><span class="n">column</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">TokenizeError</span><span class="p">(</span>
+                <span class="s2">&quot;expected key to start at column 0&quot;</span><span class="p">,</span> <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">()</span>
+            <span class="p">)</span>
+
+        <span class="c1"># find key</span>
+        <span class="n">ch</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">ch</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;&#39;&quot;</span><span class="p">,</span> <span class="s1">&#39;&quot;&#39;</span><span class="p">):</span>
+            <span class="k">yield</span> <span class="n">_scan_flow_scalar</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">cast</span><span class="p">(</span><span class="n">Literal</span><span class="p">[</span><span class="s1">&#39;&quot;&#39;</span><span class="p">,</span> <span class="s2">&quot;&#39;&quot;</span><span class="p">],</span> <span class="n">ch</span><span class="p">),</span> <span class="n">is_key</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="n">_scan_plain_scalar</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">is_key</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="n">_scan_to_next_token</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span>
+
+        <span class="c1"># check next char is colon + space</span>
+        <span class="k">if</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">&quot;:&quot;</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">TokenizeError</span><span class="p">(</span><span class="s2">&quot;expected &#39;:&#39; after key&quot;</span><span class="p">,</span> <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">())</span>
+
+        <span class="n">start_mark</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">()</span>
+        <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+        <span class="n">end_mark</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">()</span>
+        <span class="k">yield</span> <span class="n">ColonToken</span><span class="p">(</span><span class="n">start_mark</span><span class="p">,</span> <span class="n">end_mark</span><span class="p">)</span>
+
+        <span class="n">_scan_to_next_token</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span>
+
+        <span class="c1"># now find value</span>
+        <span class="n">ch</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">stream</span><span class="o">.</span><span class="n">column</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">elif</span> <span class="n">ch</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;|&quot;</span><span class="p">,</span> <span class="s2">&quot;&gt;&quot;</span><span class="p">):</span>
+            <span class="k">yield</span> <span class="n">_scan_block_scalar</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">cast</span><span class="p">(</span><span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;|&quot;</span><span class="p">,</span> <span class="s2">&quot;&gt;&quot;</span><span class="p">],</span> <span class="n">ch</span><span class="p">),</span> <span class="n">state</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">ch</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;&#39;&quot;</span><span class="p">,</span> <span class="s1">&#39;&quot;&#39;</span><span class="p">):</span>
+            <span class="k">yield</span> <span class="n">_scan_flow_scalar</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">cast</span><span class="p">(</span><span class="n">Literal</span><span class="p">[</span><span class="s1">&#39;&quot;&#39;</span><span class="p">,</span> <span class="s2">&quot;&#39;&quot;</span><span class="p">],</span> <span class="n">ch</span><span class="p">),</span> <span class="n">is_key</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="n">_scan_plain_scalar</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">is_key</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scan_to_next_token</span><span class="p">(</span><span class="n">stream</span><span class="p">:</span> <span class="n">StreamBuffer</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">State</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Skip spaces, line breaks and comments.</span>
+
+<span class="sd">    The byte order mark is also stripped,</span>
+<span class="sd">    if it&#39;s the first character in the stream.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">stream</span><span class="o">.</span><span class="n">index</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="se">\ufeff</span><span class="s2">&quot;</span><span class="p">:</span>
+        <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">while</span> <span class="ow">not</span> <span class="n">found</span><span class="p">:</span>
+        <span class="k">while</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot; &quot;</span><span class="p">:</span>
+            <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;#&quot;</span><span class="p">:</span>
+            <span class="n">state</span><span class="o">.</span><span class="n">has_comments</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">while</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_CHARS_END_NEWLINE</span><span class="p">:</span>
+                <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">_scan_line_break</span><span class="p">(</span><span class="n">stream</span><span class="p">):</span>
+            <span class="n">found</span> <span class="o">=</span> <span class="kc">True</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scan_plain_scalar</span><span class="p">(</span>
+    <span class="n">stream</span><span class="p">:</span> <span class="n">StreamBuffer</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">State</span><span class="p">,</span> <span class="n">is_key</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">KeyToken</span> <span class="o">|</span> <span class="n">ValueToken</span><span class="p">:</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">start_mark</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">()</span>
+    <span class="n">end_mark</span> <span class="o">=</span> <span class="n">start_mark</span>
+    <span class="n">indent</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">is_key</span> <span class="k">else</span> <span class="mi">1</span>
+    <span class="n">spaces</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">length</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;#&quot;</span><span class="p">:</span>
+            <span class="n">state</span><span class="o">.</span><span class="n">has_comments</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">break</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">ch</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">(</span><span class="n">length</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">_CHARS_END_SPACE_TAB_NEWLINE</span> <span class="ow">or</span> <span class="p">(</span>
+                <span class="n">is_key</span>
+                <span class="ow">and</span> <span class="n">ch</span> <span class="o">==</span> <span class="s2">&quot;:&quot;</span>
+                <span class="ow">and</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">(</span><span class="n">length</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">in</span> <span class="n">_CHARS_END_SPACE_TAB_NEWLINE</span>
+            <span class="p">):</span>
+                <span class="k">break</span>
+            <span class="n">length</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">length</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">spaces</span><span class="p">)</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stream</span><span class="o">.</span><span class="n">prefix</span><span class="p">(</span><span class="n">length</span><span class="p">))</span>
+        <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">length</span><span class="p">)</span>
+        <span class="n">end_mark</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">()</span>
+        <span class="n">spaces</span> <span class="o">=</span> <span class="n">_scan_plain_spaces</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">allow_newline</span><span class="o">=</span><span class="p">(</span><span class="ow">not</span> <span class="n">is_key</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">spaces</span> <span class="ow">or</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;#&quot;</span> <span class="ow">or</span> <span class="p">(</span><span class="n">stream</span><span class="o">.</span><span class="n">column</span> <span class="o">&lt;</span> <span class="n">indent</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;#&quot;</span><span class="p">:</span>
+                <span class="n">state</span><span class="o">.</span><span class="n">has_comments</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">break</span>
+
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">KeyToken</span><span class="p">(</span><span class="n">start_mark</span><span class="p">,</span> <span class="n">end_mark</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chunks</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">is_key</span>
+        <span class="k">else</span> <span class="n">ValueToken</span><span class="p">(</span><span class="n">start_mark</span><span class="p">,</span> <span class="n">end_mark</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chunks</span><span class="p">))</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scan_plain_spaces</span><span class="p">(</span><span class="n">stream</span><span class="p">:</span> <span class="n">StreamBuffer</span><span class="p">,</span> <span class="n">allow_newline</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">length</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">(</span><span class="n">length</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot; &quot;</span><span class="p">:</span>
+        <span class="n">length</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">whitespaces</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">prefix</span><span class="p">(</span><span class="n">length</span><span class="p">)</span>
+    <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">length</span><span class="p">)</span>
+    <span class="n">ch</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">allow_newline</span> <span class="ow">and</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">_CHARS_NEWLINE</span><span class="p">:</span>
+        <span class="n">line_break</span> <span class="o">=</span> <span class="n">_scan_line_break</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+        <span class="n">breaks</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">while</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="ow">in</span> <span class="n">_CHARS_SPACE_NEWLINE</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot; &quot;</span><span class="p">:</span>
+                <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">breaks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_scan_line_break</span><span class="p">(</span><span class="n">stream</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">line_break</span> <span class="o">!=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">:</span>
+            <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line_break</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="ow">not</span> <span class="n">breaks</span><span class="p">:</span>
+            <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">breaks</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">whitespaces</span><span class="p">:</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">whitespaces</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">chunks</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scan_line_break</span><span class="p">(</span><span class="n">stream</span><span class="p">:</span> <span class="n">StreamBuffer</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="c1"># Transforms:</span>
+    <span class="c1">#   &#39;\r\n&#39;      :   &#39;\n&#39;</span>
+    <span class="c1">#   &#39;\r&#39;        :   &#39;\n&#39;</span>
+    <span class="c1">#   &#39;\n&#39;        :   &#39;\n&#39;</span>
+    <span class="c1">#   &#39;\x85&#39;      :   &#39;\n&#39;</span>
+    <span class="c1">#   &#39;\u2028&#39;    :   &#39;\u2028&#39;</span>
+    <span class="c1">#   &#39;\u2029     :   &#39;\u2029&#39;</span>
+    <span class="c1">#   default     :   &#39;&#39;</span>
+    <span class="n">ch</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">&quot;</span><span class="se">\r\n\x85</span><span class="s2">&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">stream</span><span class="o">.</span><span class="n">prefix</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="se">\r\n</span><span class="s2">&quot;</span><span class="p">:</span>
+            <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+        <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span>
+    <span class="k">elif</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">&quot;</span><span class="se">\u2028\u2029</span><span class="s2">&quot;</span><span class="p">:</span>
+        <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">ch</span>
+    <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scan_flow_scalar</span><span class="p">(</span>
+    <span class="n">stream</span><span class="p">:</span> <span class="n">StreamBuffer</span><span class="p">,</span> <span class="n">style</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;&#39;&quot;</span><span class="p">,</span> <span class="s1">&#39;&quot;&#39;</span><span class="p">],</span> <span class="n">is_key</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">KeyToken</span> <span class="o">|</span> <span class="n">ValueToken</span><span class="p">:</span>
+    <span class="n">double</span> <span class="o">=</span> <span class="n">style</span> <span class="o">==</span> <span class="s1">&#39;&quot;&#39;</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">start_mark</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">()</span>
+    <span class="n">quote</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span>
+    <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+    <span class="n">chunks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">_scan_flow_scalar_non_spaces</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">double</span><span class="p">,</span> <span class="n">start_mark</span><span class="p">))</span>
+    <span class="k">while</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">!=</span> <span class="n">quote</span><span class="p">:</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">_scan_flow_scalar_spaces</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">start_mark</span><span class="p">))</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">_scan_flow_scalar_non_spaces</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">double</span><span class="p">,</span> <span class="n">start_mark</span><span class="p">))</span>
+    <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+    <span class="n">end_mark</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">KeyToken</span><span class="p">(</span><span class="n">start_mark</span><span class="p">,</span> <span class="n">end_mark</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chunks</span><span class="p">),</span> <span class="n">style</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">is_key</span>
+        <span class="k">else</span> <span class="n">ValueToken</span><span class="p">(</span><span class="n">start_mark</span><span class="p">,</span> <span class="n">end_mark</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chunks</span><span class="p">),</span> <span class="n">style</span><span class="p">)</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scan_flow_scalar_non_spaces</span><span class="p">(</span>
+    <span class="n">stream</span><span class="p">:</span> <span class="n">StreamBuffer</span><span class="p">,</span> <span class="n">double</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">start_mark</span><span class="p">:</span> <span class="n">Position</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">length</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">while</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">(</span><span class="n">length</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s2">&quot;&#39;</span><span class="se">\&quot;\\</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="n">_CHARS_END_SPACE_TAB_NEWLINE</span><span class="p">:</span>
+            <span class="n">length</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">length</span><span class="p">:</span>
+            <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stream</span><span class="o">.</span><span class="n">prefix</span><span class="p">(</span><span class="n">length</span><span class="p">))</span>
+            <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">length</span><span class="p">)</span>
+        <span class="n">ch</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">double</span> <span class="ow">and</span> <span class="n">ch</span> <span class="o">==</span> <span class="s2">&quot;&#39;&quot;</span> <span class="ow">and</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;&#39;&quot;</span><span class="p">:</span>
+            <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&#39;&quot;</span><span class="p">)</span>
+            <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="p">(</span><span class="n">double</span> <span class="ow">and</span> <span class="n">ch</span> <span class="o">==</span> <span class="s2">&quot;&#39;&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="ow">not</span> <span class="n">double</span> <span class="ow">and</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s1">&#39;&quot;</span><span class="se">\\</span><span class="s1">&#39;</span><span class="p">):</span>
+            <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span>
+            <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="n">double</span> <span class="ow">and</span> <span class="n">ch</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="se">\\</span><span class="s2">&quot;</span><span class="p">:</span>
+            <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+            <span class="n">ch</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">_ESCAPE_REPLACEMENTS</span><span class="p">:</span>
+                <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_ESCAPE_REPLACEMENTS</span><span class="p">[</span><span class="n">ch</span><span class="p">])</span>
+                <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+            <span class="k">elif</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">_ESCAPE_CODES</span><span class="p">:</span>
+                <span class="n">length</span> <span class="o">=</span> <span class="n">_ESCAPE_CODES</span><span class="p">[</span><span class="n">ch</span><span class="p">]</span>
+                <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+                <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">length</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s2">&quot;0123456789ABCDEFabcdef&quot;</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="n">TokenizeError</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">&quot;expected escape sequence of </span><span class="si">{</span><span class="n">length</span><span class="si">}</span><span class="s2"> hexadecimal numbers, but found </span><span class="si">{</span><span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">,</span>
+                            <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">(),</span>
+                            <span class="s2">&quot;while scanning a double-quoted scalar&quot;</span><span class="p">,</span>
+                            <span class="n">start_mark</span><span class="p">,</span>
+                        <span class="p">)</span>
+                <span class="n">code</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">stream</span><span class="o">.</span><span class="n">prefix</span><span class="p">(</span><span class="n">length</span><span class="p">),</span> <span class="mi">16</span><span class="p">)</span>
+                <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="n">code</span><span class="p">))</span>
+                <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">length</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">_CHARS_NEWLINE</span><span class="p">:</span>
+                <span class="n">_scan_line_break</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+                <span class="n">chunks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">_scan_flow_scalar_breaks</span><span class="p">(</span><span class="n">stream</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">TokenizeError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;found unknown escape character </span><span class="si">{</span><span class="n">ch</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">,</span>
+                    <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">(),</span>
+                    <span class="s2">&quot;while scanning a double-quoted scalar&quot;</span><span class="p">,</span>
+                    <span class="n">start_mark</span><span class="p">,</span>
+                <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">chunks</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scan_flow_scalar_spaces</span><span class="p">(</span><span class="n">stream</span><span class="p">:</span> <span class="n">StreamBuffer</span><span class="p">,</span> <span class="n">start_mark</span><span class="p">:</span> <span class="n">Position</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">length</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">(</span><span class="n">length</span><span class="p">)</span> <span class="ow">in</span> <span class="s2">&quot; </span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">:</span>
+        <span class="n">length</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">whitespaces</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">prefix</span><span class="p">(</span><span class="n">length</span><span class="p">)</span>
+    <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">length</span><span class="p">)</span>
+    <span class="n">ch</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">ch</span> <span class="o">==</span> <span class="n">_CHARS_END</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TokenizeError</span><span class="p">(</span>
+            <span class="s2">&quot;found unexpected end of stream&quot;</span><span class="p">,</span>
+            <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">(),</span>
+            <span class="s2">&quot;while scanning a quoted scalar&quot;</span><span class="p">,</span>
+            <span class="n">start_mark</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">elif</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">_CHARS_NEWLINE</span><span class="p">:</span>
+        <span class="n">line_break</span> <span class="o">=</span> <span class="n">_scan_line_break</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+        <span class="n">breaks</span> <span class="o">=</span> <span class="n">_scan_flow_scalar_breaks</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">line_break</span> <span class="o">!=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">:</span>
+            <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line_break</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="ow">not</span> <span class="n">breaks</span><span class="p">:</span>
+            <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">breaks</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">whitespaces</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">chunks</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scan_flow_scalar_breaks</span><span class="p">(</span><span class="n">stream</span><span class="p">:</span> <span class="n">StreamBuffer</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">while</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="ow">in</span> <span class="s2">&quot; </span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">:</span>
+            <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="ow">in</span> <span class="n">_CHARS_NEWLINE</span><span class="p">:</span>
+            <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_scan_line_break</span><span class="p">(</span><span class="n">stream</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">chunks</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scan_block_scalar</span><span class="p">(</span>
+    <span class="n">stream</span><span class="p">:</span> <span class="n">StreamBuffer</span><span class="p">,</span> <span class="n">style</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;|&quot;</span><span class="p">,</span> <span class="s2">&quot;&gt;&quot;</span><span class="p">],</span> <span class="n">state</span><span class="p">:</span> <span class="n">State</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ValueToken</span><span class="p">:</span>
+    <span class="n">indent</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">folded</span> <span class="o">=</span> <span class="n">style</span> <span class="o">==</span> <span class="s2">&quot;&gt;&quot;</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">start_mark</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">()</span>
+
+    <span class="c1"># Scan the header.</span>
+    <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+    <span class="n">chomping</span><span class="p">,</span> <span class="n">increment</span> <span class="o">=</span> <span class="n">_scan_block_scalar_indicators</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">start_mark</span><span class="p">)</span>
+    <span class="n">_scan_block_scalar_ignored_line</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">start_mark</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span>
+
+    <span class="c1"># Determine the indentation level and go to the first non-empty line.</span>
+    <span class="n">min_indent</span> <span class="o">=</span> <span class="n">indent</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">min_indent</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">min_indent</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">increment</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">breaks</span><span class="p">,</span> <span class="n">max_indent</span><span class="p">,</span> <span class="n">end_mark</span> <span class="o">=</span> <span class="n">_scan_block_scalar_indentation</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+        <span class="n">indent</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">min_indent</span><span class="p">,</span> <span class="n">max_indent</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">indent</span> <span class="o">=</span> <span class="n">min_indent</span> <span class="o">+</span> <span class="n">increment</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="n">breaks</span><span class="p">,</span> <span class="n">end_mark</span> <span class="o">=</span> <span class="n">_scan_block_scalar_breaks</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">indent</span><span class="p">)</span>
+    <span class="n">line_break</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+
+    <span class="c1"># Scan the inner part of the block scalar.</span>
+    <span class="k">while</span> <span class="n">stream</span><span class="o">.</span><span class="n">column</span> <span class="o">==</span> <span class="n">indent</span> <span class="ow">and</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">!=</span> <span class="n">_CHARS_END</span><span class="p">:</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">breaks</span><span class="p">)</span>
+        <span class="n">leading_non_space</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s2">&quot; </span><span class="se">\t</span><span class="s2">&quot;</span>
+        <span class="n">length</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">while</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">(</span><span class="n">length</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_CHARS_END_NEWLINE</span><span class="p">:</span>
+            <span class="n">length</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stream</span><span class="o">.</span><span class="n">prefix</span><span class="p">(</span><span class="n">length</span><span class="p">))</span>
+        <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">length</span><span class="p">)</span>
+        <span class="n">line_break</span> <span class="o">=</span> <span class="n">_scan_line_break</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+        <span class="n">breaks</span><span class="p">,</span> <span class="n">end_mark</span> <span class="o">=</span> <span class="n">_scan_block_scalar_breaks</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">indent</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">stream</span><span class="o">.</span><span class="n">column</span> <span class="o">==</span> <span class="n">indent</span> <span class="ow">and</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">!=</span> <span class="n">_CHARS_END</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">folded</span>
+                <span class="ow">and</span> <span class="n">line_break</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span>
+                <span class="ow">and</span> <span class="n">leading_non_space</span>
+                <span class="ow">and</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s2">&quot; </span><span class="se">\t</span><span class="s2">&quot;</span>
+            <span class="p">):</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">breaks</span><span class="p">:</span>
+                    <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line_break</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">break</span>
+
+    <span class="c1"># Chomp the tail.</span>
+    <span class="k">if</span> <span class="n">chomping</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">False</span><span class="p">:</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line_break</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">chomping</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">breaks</span><span class="p">)</span>
+
+    <span class="c1"># We are done.</span>
+    <span class="k">return</span> <span class="n">ValueToken</span><span class="p">(</span><span class="n">start_mark</span><span class="p">,</span> <span class="n">end_mark</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chunks</span><span class="p">),</span> <span class="n">style</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scan_block_scalar_indicators</span><span class="p">(</span>
+    <span class="n">stream</span><span class="p">:</span> <span class="n">StreamBuffer</span><span class="p">,</span> <span class="n">start_mark</span><span class="p">:</span> <span class="n">Position</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
+    <span class="n">chomping</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">increment</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">ch</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">&quot;+-&quot;</span><span class="p">:</span>
+        <span class="n">chomping</span> <span class="o">=</span> <span class="n">ch</span> <span class="o">==</span> <span class="s2">&quot;+&quot;</span>
+        <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+        <span class="n">ch</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">&quot;0123456789&quot;</span><span class="p">:</span>
+            <span class="n">increment</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">increment</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">TokenizeError</span><span class="p">(</span>
+                    <span class="s2">&quot;expected indentation indicator in the range 1-9, but found 0&quot;</span><span class="p">,</span>
+                    <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">(),</span>
+                    <span class="s2">&quot;while scanning a block scalar&quot;</span><span class="p">,</span>
+                    <span class="n">start_mark</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+    <span class="k">elif</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">&quot;0123456789&quot;</span><span class="p">:</span>
+        <span class="n">increment</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">increment</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">TokenizeError</span><span class="p">(</span>
+                <span class="s2">&quot;expected indentation indicator in the range 1-9, but found 0&quot;</span><span class="p">,</span>
+                <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">(),</span>
+                <span class="s2">&quot;while scanning a block scalar&quot;</span><span class="p">,</span>
+                <span class="n">start_mark</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+        <span class="n">ch</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">&quot;+-&quot;</span><span class="p">:</span>
+            <span class="n">chomping</span> <span class="o">=</span> <span class="n">ch</span> <span class="o">==</span> <span class="s2">&quot;+&quot;</span>
+            <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+    <span class="n">ch</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">ch</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_CHARS_END_SPACE_NEWLINE</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TokenizeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;expected chomping or indentation indicators, but found </span><span class="si">{</span><span class="n">ch</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">(),</span>
+            <span class="s2">&quot;while scanning a block scalar&quot;</span><span class="p">,</span>
+            <span class="n">start_mark</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">chomping</span><span class="p">,</span> <span class="n">increment</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scan_block_scalar_ignored_line</span><span class="p">(</span>
+    <span class="n">stream</span><span class="p">:</span> <span class="n">StreamBuffer</span><span class="p">,</span> <span class="n">start_mark</span><span class="p">:</span> <span class="n">Position</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">State</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">while</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot; &quot;</span><span class="p">:</span>
+        <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;#&quot;</span><span class="p">:</span>
+        <span class="n">state</span><span class="o">.</span><span class="n">has_comments</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">while</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_CHARS_END_NEWLINE</span><span class="p">:</span>
+            <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+    <span class="n">ch</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">ch</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_CHARS_END_NEWLINE</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TokenizeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;expected a comment or a line break, but found </span><span class="si">{</span><span class="n">ch</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">(),</span>
+            <span class="s2">&quot;while scanning a block scalar&quot;</span><span class="p">,</span>
+            <span class="n">start_mark</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="n">_scan_line_break</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scan_block_scalar_indentation</span><span class="p">(</span>
+    <span class="n">stream</span><span class="p">:</span> <span class="n">StreamBuffer</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">int</span><span class="p">,</span> <span class="n">Position</span><span class="p">]:</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">max_indent</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">end_mark</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">()</span>
+    <span class="k">while</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="ow">in</span> <span class="n">_CHARS_SPACE_NEWLINE</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">&quot; &quot;</span><span class="p">:</span>
+            <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_scan_line_break</span><span class="p">(</span><span class="n">stream</span><span class="p">))</span>
+            <span class="n">end_mark</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">stream</span><span class="o">.</span><span class="n">column</span> <span class="o">&gt;</span> <span class="n">max_indent</span><span class="p">:</span>
+                <span class="n">max_indent</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">column</span>
+    <span class="k">return</span> <span class="n">chunks</span><span class="p">,</span> <span class="n">max_indent</span><span class="p">,</span> <span class="n">end_mark</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scan_block_scalar_breaks</span><span class="p">(</span>
+    <span class="n">stream</span><span class="p">:</span> <span class="n">StreamBuffer</span><span class="p">,</span> <span class="n">indent</span><span class="p">:</span> <span class="nb">int</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Position</span><span class="p">]:</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">end_mark</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">()</span>
+    <span class="k">while</span> <span class="n">stream</span><span class="o">.</span><span class="n">column</span> <span class="o">&lt;</span> <span class="n">indent</span> <span class="ow">and</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot; &quot;</span><span class="p">:</span>
+        <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+    <span class="k">while</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="ow">in</span> <span class="n">_CHARS_NEWLINE</span><span class="p">:</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_scan_line_break</span><span class="p">(</span><span class="n">stream</span><span class="p">))</span>
+        <span class="n">end_mark</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">get_position</span><span class="p">()</span>
+        <span class="k">while</span> <span class="n">stream</span><span class="o">.</span><span class="n">column</span> <span class="o">&lt;</span> <span class="n">indent</span> <span class="ow">and</span> <span class="n">stream</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot; &quot;</span><span class="p">:</span>
+            <span class="n">stream</span><span class="o">.</span><span class="n">forward</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">chunks</span><span class="p">,</span> <span class="n">end_mark</span>
+
+
+<span class="n">_CHARS_END</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\0</span><span class="s2">&quot;</span>
+<span class="n">_CHARS_NEWLINE</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\r\n\x85\u2028\u2029</span><span class="s2">&quot;</span>
+<span class="n">_CHARS_END_NEWLINE</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\0\r\n\x85\u2028\u2029</span><span class="s2">&quot;</span>
+<span class="n">_CHARS_SPACE_NEWLINE</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot; </span><span class="se">\r\n\x85\u2028\u2029</span><span class="s2">&quot;</span>
+<span class="n">_CHARS_END_SPACE_NEWLINE</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\0</span><span class="s2"> </span><span class="se">\r\n\x85\u2028\u2029</span><span class="s2">&quot;</span>
+<span class="n">_CHARS_END_SPACE_TAB_NEWLINE</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\0</span><span class="s2"> </span><span class="se">\t\r\n\x85\u2028\u2029</span><span class="s2">&quot;</span>
+
+<span class="n">_ESCAPE_REPLACEMENTS</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;0&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\0</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;a&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\x07</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;b&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\x08</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;t&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\x09</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\x09</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;n&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\x0a</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;v&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\x0b</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;f&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\x0c</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;r&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\x0d</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;e&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\x1b</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="s2">&quot; &quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\x20</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="s1">&#39;&quot;&#39;</span><span class="p">:</span> <span class="s1">&#39;&quot;&#39;</span><span class="p">,</span>
+    <span class="s2">&quot;</span><span class="se">\\</span><span class="s2">&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\\</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;/&quot;</span><span class="p">:</span> <span class="s2">&quot;/&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;N&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\x85</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;_&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\xa0</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;L&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\u2028</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;P&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\u2029</span><span class="s2">&quot;</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">_ESCAPE_CODES</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="s2">&quot;u&quot;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
+    <span class="s2">&quot;U&quot;</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Executable Book Project
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Executable Book Project.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Mar 19, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

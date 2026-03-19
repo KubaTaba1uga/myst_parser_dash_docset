@@ -1,0 +1,1087 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>myst_parser.mocking</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/local.css?v=75cb3a9e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=1ae7504c"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/myst_parser/mocking';</script>
+    <link rel="icon" href="../../_static/logo-square.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="5.0.0" />
+    <meta name="docbuild:last-update" content="Mar 19, 2026"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo-wide.svg" class="logo__image only-light" alt=" - Home"/>
+    <img src="../../_static/logo-wide.svg" class="logo__image only-dark pst-js-only" alt=" - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../index.html">
+                    🔎 Overview
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../intro.html">🚀 Get Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../live-preview.html">⚡ Live Preview</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">✏️ Authoring</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/typography.html">Typography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/admonitions.html">Admonitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/images_and_figures.html">Images and figures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/tables.html">Tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/code_and_apis.html">Source code and APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/cross-referencing.html">Cross-references</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/math.html">Math and equations</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../configuration.html">Configuration</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../syntax/organising_content.html">Organising content</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../syntax/examples/content_child1.html">Content child 1</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../syntax/examples/content_child2.html">Content child 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/optional.html">Syntax Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/roles-and-directives.html">Roles and Directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../docutils.html">Single Page Builds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq/index.html">FAQ</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📖 Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../develop/_changelog.html">Changelog</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../develop/index.html">Contribute</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../develop/contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../develop/architecture.html">The MyST implementation architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../develop/test_infrastructure.html">Testing Infrastructure</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../syntax/reference.html">Syntax tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../develop/background.html">Background</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../apidocs/index.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.config.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.main</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.config.dc_validators.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.dc_validators</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.parsers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.parsers.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.parsers.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.options</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.parsers.mdit.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.mdit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.parsers.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.docutils_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.parsers.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.sphinx_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.parsers.parse_html.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.mdit_to_docutils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.mdit_to_docutils.transforms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.transforms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.mdit_to_docutils.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.mdit_to_docutils.html_to_nodes.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.html_to_nodes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.mdit_to_docutils.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.sphinx_ext.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.sphinx_ext.mathjax.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.mathjax</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.sphinx_ext.myst_refs.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.myst_refs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.sphinx_ext.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.sphinx_ext.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.main</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.inventory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.inventory</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.cli.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.cli</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.warnings_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.warnings_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.docutils_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.mocking.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mocking</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../apidocs/myst_parser/myst_parser.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/MyST-Parser" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/MyST-Parser/issues/new?title=Issue%20on%20page%20%2F_modules/myst_parser/mocking.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for myst_parser.mocking</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;This module provides classes to Mock the core components of the docutils.RSTParser,</span>
+<span class="sd">the key difference being that nested parsing treats the text as Markdown not rST.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">docutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">nodes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">docutils.parsers.rst</span><span class="w"> </span><span class="kn">import</span> <span class="n">Directive</span><span class="p">,</span> <span class="n">DirectiveError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">docutils.parsers.rst</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parser</span> <span class="k">as</span> <span class="n">RSTParser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">docutils.parsers.rst.directives.misc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Include</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">docutils.parsers.rst.states</span><span class="w"> </span><span class="kn">import</span> <span class="n">Body</span><span class="p">,</span> <span class="n">Inliner</span><span class="p">,</span> <span class="n">RSTStateMachine</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">docutils.statemachine</span><span class="w"> </span><span class="kn">import</span> <span class="n">StringList</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">docutils.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">unescape</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.parsers.directives</span><span class="w"> </span><span class="kn">import</span> <span class="n">MarkupError</span><span class="p">,</span> <span class="n">parse_directive_text</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.mdit_to_docutils.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">DocutilsRenderer</span>
+
+
+<div class="viewcode-block" id="MockingError">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockingError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MockingError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;An exception to signal an error during mocking of docutils components.&quot;&quot;&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="MockInliner">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockInliner">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MockInliner</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A mock version of `docutils.parsers.rst.states.Inliner`.</span>
+
+<span class="sd">    This is parsed to role functions.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">renderer</span><span class="p">:</span> <span class="n">DocutilsRenderer</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the mock inliner.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span> <span class="o">=</span> <span class="n">renderer</span>
+        <span class="c1"># here we mock that the `parse` method has already been called</span>
+        <span class="c1"># which is where these attributes are set (via the RST state Memo)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">document</span> <span class="o">=</span> <span class="n">renderer</span><span class="o">.</span><span class="n">document</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reporter</span> <span class="o">=</span> <span class="n">renderer</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">reporter</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">language</span> <span class="o">=</span> <span class="n">renderer</span><span class="o">.</span><span class="n">language_module_rst</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parent</span> <span class="o">=</span> <span class="n">renderer</span><span class="o">.</span><span class="n">current_node</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reporter</span><span class="p">,</span> <span class="s2">&quot;get_source_and_line&quot;</span><span class="p">):</span>
+            <span class="c1"># In docutils this is set by `RSTState.runtime_init`</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">reporter</span><span class="o">.</span><span class="n">get_source_and_line</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">li</span><span class="p">:</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="p">[</span><span class="s2">&quot;source&quot;</span><span class="p">],</span> <span class="n">li</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">rfc_url</span> <span class="o">=</span> <span class="s2">&quot;rfc</span><span class="si">%d</span><span class="s2">.html&quot;</span>
+
+<div class="viewcode-block" id="MockInliner.problematic">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockInliner.problematic">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">problematic</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">rawsource</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">system_message</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">nodes</span><span class="o">.</span><span class="n">problematic</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Record a system message from parsing.&quot;&quot;&quot;</span>
+        <span class="n">msgid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">set_id</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>
+        <span class="n">problematic</span> <span class="o">=</span> <span class="n">nodes</span><span class="o">.</span><span class="n">problematic</span><span class="p">(</span><span class="n">rawsource</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">refid</span><span class="o">=</span><span class="n">msgid</span><span class="p">)</span>
+        <span class="n">prbid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">set_id</span><span class="p">(</span><span class="n">problematic</span><span class="p">)</span>
+        <span class="n">message</span><span class="o">.</span><span class="n">add_backref</span><span class="p">(</span><span class="n">prbid</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">problematic</span></div>
+
+
+<div class="viewcode-block" id="MockInliner.parse">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockInliner.parse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lineno</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">memo</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">parent</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Node</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">nodes</span><span class="o">.</span><span class="n">Node</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">nodes</span><span class="o">.</span><span class="n">system_message</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Parse the text and return a list of nodes.&quot;&quot;&quot;</span>
+        <span class="c1"># note the only place this is normally called,</span>
+        <span class="c1"># is by `RSTState.inline_text`, or in directives: `self.state.inline_text`,</span>
+        <span class="c1"># and there the state parses its own parent</span>
+        <span class="c1"># self.reporter = memo.reporter</span>
+        <span class="c1"># self.document = memo.document</span>
+        <span class="c1"># self.language = memo.language</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="o">.</span><span class="n">current_node_context</span><span class="p">(</span><span class="n">parent</span><span class="p">):</span>
+            <span class="c1"># the parent is never actually appended to though,</span>
+            <span class="c1"># so we make a temporary parent to parse into</span>
+            <span class="n">container</span> <span class="o">=</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Element</span><span class="p">()</span>
+            <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="o">.</span><span class="n">current_node_context</span><span class="p">(</span><span class="n">container</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="o">.</span><span class="n">nested_render_text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lineno</span><span class="p">,</span> <span class="n">inline</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">container</span><span class="o">.</span><span class="n">children</span><span class="p">,</span> <span class="p">[]</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;This method is only be called if the attribute requested has not</span>
+<span class="sd">        been defined. Defined attributes will not be overridden.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># TODO use document.reporter mechanism?</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">Inliner</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> has not yet implemented attribute &#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39;&quot;</span>
+            <span class="k">raise</span> <span class="n">MockingError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span><span class="o">.</span><span class="n">with_traceback</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">exc_info</span><span class="p">()[</span><span class="mi">2</span><span class="p">])</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> has no attribute </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">raise</span> <span class="n">MockingError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span><span class="o">.</span><span class="n">with_traceback</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">exc_info</span><span class="p">()[</span><span class="mi">2</span><span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="MockState">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockState">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MockState</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A mock version of `docutils.parsers.rst.states.RSTState`.</span>
+
+<span class="sd">    This is parsed to the `Directives.run()` method,</span>
+<span class="sd">    so that they may run nested parses on their content that will be parsed as markdown,</span>
+<span class="sd">    rather than RST.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">renderer</span><span class="p">:</span> <span class="n">DocutilsRenderer</span><span class="p">,</span>
+        <span class="n">state_machine</span><span class="p">:</span> <span class="n">MockStateMachine</span><span class="p">,</span>
+        <span class="n">lineno</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span> <span class="o">=</span> <span class="n">renderer</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_lineno</span> <span class="o">=</span> <span class="n">lineno</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">document</span> <span class="o">=</span> <span class="n">renderer</span><span class="o">.</span><span class="n">document</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reporter</span> <span class="o">=</span> <span class="n">renderer</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">reporter</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state_machine</span> <span class="o">=</span> <span class="n">state_machine</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">inliner</span> <span class="o">=</span> <span class="n">MockInliner</span><span class="p">(</span><span class="n">renderer</span><span class="p">)</span>
+
+        <span class="k">class</span><span class="w"> </span><span class="nc">Struct</span><span class="p">:</span>
+            <span class="n">document</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">document</span>
+            <span class="n">reporter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">reporter</span>
+            <span class="n">language</span> <span class="o">=</span> <span class="n">renderer</span><span class="o">.</span><span class="n">language_module_rst</span>
+            <span class="n">title_styles</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">section_level</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">renderer</span><span class="o">.</span><span class="n">_level_to_section</span><span class="p">)</span>
+            <span class="n">section_bubble_up_kludge</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="n">inliner</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inliner</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">memo</span> <span class="o">=</span> <span class="n">Struct</span>
+
+<div class="viewcode-block" id="MockState.parse_directive_block">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockState.parse_directive_block">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_directive_block</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">content</span><span class="p">:</span> <span class="n">StringList</span><span class="p">,</span>
+        <span class="n">line_offset</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">directive</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Directive</span><span class="p">],</span>
+        <span class="n">option_presets</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">StringList</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Parse the full directive text</span>
+
+<span class="sd">        :raises MarkupError: for errors in parsing the directive</span>
+<span class="sd">        :returns: (arguments, options, content, content_offset)</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># note this is essentially only used by the docutils `role` directive</span>
+        <span class="k">if</span> <span class="n">option_presets</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MockingError</span><span class="p">(</span><span class="s2">&quot;parse_directive_block: option_presets not implemented&quot;</span><span class="p">)</span>
+        <span class="c1"># TODO should argument_str always be &quot;&quot;?</span>
+        <span class="n">parsed</span> <span class="o">=</span> <span class="n">parse_directive_text</span><span class="p">(</span><span class="n">directive</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">content</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">parsed</span><span class="o">.</span><span class="n">warnings</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MarkupError</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">msg</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">parsed</span><span class="o">.</span><span class="n">warnings</span><span class="p">))</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="n">parsed</span><span class="o">.</span><span class="n">arguments</span><span class="p">,</span>
+            <span class="n">parsed</span><span class="o">.</span><span class="n">options</span><span class="p">,</span>
+            <span class="n">StringList</span><span class="p">(</span><span class="n">parsed</span><span class="o">.</span><span class="n">body</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">content</span><span class="o">.</span><span class="n">source</span><span class="p">),</span>
+            <span class="n">line_offset</span> <span class="o">+</span> <span class="n">parsed</span><span class="o">.</span><span class="n">body_offset</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MockState.nested_parse">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockState.nested_parse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nested_parse</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">block</span><span class="p">:</span> <span class="n">StringList</span><span class="p">,</span>
+        <span class="n">input_offset</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">node</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span>
+        <span class="n">match_titles</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">state_machine_class</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">state_machine_kwargs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Perform a nested parse of the input block, with ``node`` as the parent.</span>
+
+<span class="sd">        :param block: The block of lines to parse.</span>
+<span class="sd">        :param input_offset: The offset of the first line of block,</span>
+<span class="sd">            to the starting line of the state (i.e. directive).</span>
+<span class="sd">        :param node: The parent node to attach the parsed content to.</span>
+<span class="sd">        :param match_titles: Whether to to allow the parsing of headings</span>
+<span class="sd">            (normally this is false,</span>
+<span class="sd">            since nested heading would break the document structure)</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">sm_match_titles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">state_machine</span><span class="o">.</span><span class="n">match_titles</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="o">.</span><span class="n">current_node_context</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="o">.</span><span class="n">nested_render_text</span><span class="p">(</span>
+                <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">block</span><span class="p">),</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_lineno</span> <span class="o">+</span> <span class="n">input_offset</span><span class="p">,</span>
+                <span class="n">temp_root_node</span><span class="o">=</span><span class="n">node</span> <span class="k">if</span> <span class="n">match_titles</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state_machine</span><span class="o">.</span><span class="n">match_titles</span> <span class="o">=</span> <span class="n">sm_match_titles</span></div>
+
+
+<div class="viewcode-block" id="MockState.parse_target">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockState.parse_target">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_target</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">block</span><span class="p">,</span> <span class="n">block_text</span><span class="p">,</span> <span class="n">lineno</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Taken from https://github.com/docutils-mirror/docutils/blob/e88c5fb08d5cdfa8b4ac1020dd6f7177778d5990/docutils/parsers/rst/states.py#L1927</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># Commenting out this code because it only applies to rST</span>
+        <span class="c1"># if block and block[-1].strip()[-1:] == &quot;_&quot;:  # possible indirect target</span>
+        <span class="c1">#     reference = &quot; &quot;.join([line.strip() for line in block])</span>
+        <span class="c1">#     refname = self.is_reference(reference)</span>
+        <span class="c1">#     if refname:</span>
+        <span class="c1">#         return &quot;refname&quot;, refname</span>
+        <span class="n">reference</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">())</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">block</span><span class="p">])</span>
+        <span class="k">return</span> <span class="s2">&quot;refuri&quot;</span><span class="p">,</span> <span class="n">unescape</span><span class="p">(</span><span class="n">reference</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MockState.inline_text">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockState.inline_text">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">inline_text</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lineno</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">nodes</span><span class="o">.</span><span class="n">Element</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">nodes</span><span class="o">.</span><span class="n">Element</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Parse text with only inline rules.</span>
+
+<span class="sd">        :returns: (list of nodes, list of messages)</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">inliner</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lineno</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">memo</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="o">.</span><span class="n">current_node</span><span class="p">)</span></div>
+
+
+    <span class="c1"># U+2014 is an em-dash:</span>
+    <span class="n">attribution_pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s2">&quot;^((?:---?(?!-)|</span><span class="se">\u2014</span><span class="s2">) *)(.+)&quot;</span><span class="p">)</span>
+
+<div class="viewcode-block" id="MockState.block_quote">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockState.block_quote">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">block_quote</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lines</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">line_offset</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">nodes</span><span class="o">.</span><span class="n">Element</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Parse a block quote, which is a block of text,</span>
+<span class="sd">        followed by an (optional) attribution.</span>
+
+<span class="sd">        ::</span>
+
+<span class="sd">           No matter where you go, there you are.</span>
+
+<span class="sd">           -- Buckaroo Banzai</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">elements</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="c1"># split attribution</span>
+        <span class="n">last_line_blank</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">blockquote_lines</span> <span class="o">=</span> <span class="n">lines</span>
+        <span class="n">attribution_lines</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">attribution_line_offset</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="c1"># First line after a blank line must begin with a dash</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+                <span class="n">last_line_blank</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">last_line_blank</span><span class="p">:</span>
+                <span class="n">last_line_blank</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">continue</span>
+            <span class="n">last_line_blank</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="n">match</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">attribution_pattern</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">match</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">attribution_line_offset</span> <span class="o">=</span> <span class="n">i</span>
+            <span class="n">attribution_lines</span> <span class="o">=</span> <span class="p">[</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span>
+            <span class="k">for</span> <span class="n">at_line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:]:</span>
+                <span class="n">indented_line</span> <span class="o">=</span> <span class="n">at_line</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span> <span class="p">:]</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">indented_line</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">at_line</span><span class="o">.</span><span class="n">lstrip</span><span class="p">()):</span>
+                    <span class="k">break</span>
+                <span class="n">attribution_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">indented_line</span><span class="p">)</span>
+            <span class="n">blockquote_lines</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[:</span><span class="n">i</span><span class="p">]</span>
+            <span class="k">break</span>
+        <span class="c1"># parse block</span>
+        <span class="n">blockquote</span> <span class="o">=</span> <span class="n">nodes</span><span class="o">.</span><span class="n">block_quote</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nested_parse</span><span class="p">(</span><span class="n">blockquote_lines</span><span class="p">,</span> <span class="n">line_offset</span><span class="p">,</span> <span class="n">blockquote</span><span class="p">)</span>
+        <span class="n">elements</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">blockquote</span><span class="p">)</span>
+        <span class="c1"># parse attribution</span>
+        <span class="k">if</span> <span class="n">attribution_lines</span><span class="p">:</span>
+            <span class="n">attribution_text</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">attribution_lines</span><span class="p">)</span>
+            <span class="n">lineno</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lineno</span> <span class="o">+</span> <span class="n">line_offset</span> <span class="o">+</span> <span class="p">(</span><span class="n">attribution_line_offset</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">textnodes</span><span class="p">,</span> <span class="n">messages</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inline_text</span><span class="p">(</span><span class="n">attribution_text</span><span class="p">,</span> <span class="n">lineno</span><span class="p">)</span>
+            <span class="n">attribution</span> <span class="o">=</span> <span class="n">nodes</span><span class="o">.</span><span class="n">attribution</span><span class="p">(</span><span class="n">attribution_text</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="o">*</span><span class="n">textnodes</span><span class="p">)</span>
+            <span class="p">(</span>
+                <span class="n">attribution</span><span class="o">.</span><span class="n">source</span><span class="p">,</span>
+                <span class="n">attribution</span><span class="o">.</span><span class="n">line</span><span class="p">,</span>
+            <span class="p">)</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">state_machine</span><span class="o">.</span><span class="n">get_source_and_line</span><span class="p">(</span><span class="n">lineno</span><span class="p">)</span>
+            <span class="n">blockquote</span> <span class="o">+=</span> <span class="n">attribution</span>
+            <span class="n">elements</span> <span class="o">+=</span> <span class="n">messages</span>
+        <span class="k">return</span> <span class="n">elements</span></div>
+
+
+<div class="viewcode-block" id="MockState.build_table">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockState.build_table">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build_table</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tabledata</span><span class="p">,</span> <span class="n">tableline</span><span class="p">,</span> <span class="n">stub_columns</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">widths</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Body</span><span class="o">.</span><span class="n">build_table</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tabledata</span><span class="p">,</span> <span class="n">tableline</span><span class="p">,</span> <span class="n">stub_columns</span><span class="p">,</span> <span class="n">widths</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MockState.build_table_row">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockState.build_table_row">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build_table_row</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rowdata</span><span class="p">,</span> <span class="n">tableline</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Body</span><span class="o">.</span><span class="n">build_table_row</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rowdata</span><span class="p">,</span> <span class="n">tableline</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MockState.nest_line_block_lines">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockState.nest_line_block_lines">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nest_line_block_lines</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">block</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">line_block</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Modify the line block element in-place, to nest line block segments.</span>
+
+<span class="sd">        Line nodes are placed into child line block containers, based on their indentation.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">block</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">block</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="s2">&quot;indent&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">block</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">indent</span> <span class="o">=</span> <span class="n">block</span><span class="p">[</span><span class="n">index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">indent</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_nest_line_block_segment</span><span class="p">(</span><span class="n">block</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_nest_line_block_segment</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">block</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">line_block</span><span class="p">):</span>
+        <span class="n">indents</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span><span class="o">.</span><span class="n">indent</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">block</span><span class="p">]</span>
+        <span class="n">least</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">indents</span><span class="p">)</span>
+        <span class="n">new_items</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">new_block</span> <span class="o">=</span> <span class="n">nodes</span><span class="o">.</span><span class="n">line_block</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">block</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">indent</span> <span class="o">&gt;</span> <span class="n">least</span><span class="p">:</span>
+                <span class="n">new_block</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">new_block</span><span class="p">):</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_nest_line_block_segment</span><span class="p">(</span><span class="n">new_block</span><span class="p">)</span>
+                    <span class="n">new_items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">new_block</span><span class="p">)</span>
+                    <span class="n">new_block</span> <span class="o">=</span> <span class="n">nodes</span><span class="o">.</span><span class="n">line_block</span><span class="p">()</span>
+                <span class="n">new_items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">new_block</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_nest_line_block_segment</span><span class="p">(</span><span class="n">new_block</span><span class="p">)</span>
+            <span class="n">new_items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">new_block</span><span class="p">)</span>
+        <span class="n">block</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">new_items</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;This method is only be called if the attribute requested has not</span>
+<span class="sd">        been defined. Defined attributes will not be overridden.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">cls</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">cls</span><span class="si">}</span><span class="s2"> has not yet implemented attribute &#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39;. &quot;</span>
+            <span class="s2">&quot;You can parse RST directly via the `{{eval-rst}}` directive: &quot;</span>
+            <span class="s2">&quot;https://myst-parser.readthedocs.io/en/latest/syntax/syntax.html#how-directives-parse-content&quot;</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">Body</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">cls</span><span class="si">}</span><span class="s2"> has no attribute &#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39;&quot;</span>
+        <span class="p">)</span>
+        <span class="k">raise</span> <span class="n">MockingError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span><span class="o">.</span><span class="n">with_traceback</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">exc_info</span><span class="p">()[</span><span class="mi">2</span><span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="MockStateMachine">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockStateMachine">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MockStateMachine</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A mock version of `docutils.parsers.rst.states.RSTStateMachine`.</span>
+
+<span class="sd">    This is parsed to the `Directives.run()` method.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">renderer</span><span class="p">:</span> <span class="n">DocutilsRenderer</span><span class="p">,</span> <span class="n">lineno</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span> <span class="o">=</span> <span class="n">renderer</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_lineno</span> <span class="o">=</span> <span class="n">lineno</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">document</span> <span class="o">=</span> <span class="n">renderer</span><span class="o">.</span><span class="n">document</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">language</span> <span class="o">=</span> <span class="n">renderer</span><span class="o">.</span><span class="n">language_module_rst</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reporter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">reporter</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">node</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">renderer</span><span class="o">.</span><span class="n">current_node</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">match_titles</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+
+<div class="viewcode-block" id="MockStateMachine.get_source">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockStateMachine.get_source">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lineno</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return document source path.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="p">[</span><span class="s2">&quot;source&quot;</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="MockStateMachine.get_source_and_line">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockStateMachine.get_source_and_line">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source_and_line</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lineno</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return (source path, line) tuple for current or given line number.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="p">[</span><span class="s2">&quot;source&quot;</span><span class="p">],</span> <span class="n">lineno</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lineno</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;This method is only be called if the attribute requested has not</span>
+<span class="sd">        been defined. Defined attributes will not be overridden.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">RSTStateMachine</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> has not yet implemented attribute &#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39;&quot;</span>
+            <span class="k">raise</span> <span class="n">MockingError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span><span class="o">.</span><span class="n">with_traceback</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">exc_info</span><span class="p">()[</span><span class="mi">2</span><span class="p">])</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> has no attribute </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">raise</span> <span class="n">MockingError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span><span class="o">.</span><span class="n">with_traceback</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">exc_info</span><span class="p">()[</span><span class="mi">2</span><span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="MockIncludeDirective">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockIncludeDirective">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MockIncludeDirective</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;This directive uses a lot of statemachine logic that is not yet mocked.</span>
+<span class="sd">    Therefore, we treat it as a special case (at least for now).</span>
+
+<span class="sd">    See:</span>
+<span class="sd">    https://docutils.sourceforge.io/docs/ref/rst/directives.html#including-an-external-document-fragment</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">renderer</span><span class="p">:</span> <span class="n">DocutilsRenderer</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">klass</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Include</span><span class="p">],</span>
+        <span class="n">arguments</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+        <span class="n">options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+        <span class="n">body</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+        <span class="n">lineno</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">renderer</span> <span class="o">=</span> <span class="n">renderer</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">document</span> <span class="o">=</span> <span class="n">renderer</span><span class="o">.</span><span class="n">document</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">klass</span> <span class="o">=</span> <span class="n">klass</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">arguments</span> <span class="o">=</span> <span class="n">arguments</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span> <span class="o">=</span> <span class="n">options</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">body</span> <span class="o">=</span> <span class="n">body</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lineno</span> <span class="o">=</span> <span class="n">lineno</span>
+
+<div class="viewcode-block" id="MockIncludeDirective.run">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockIncludeDirective.run">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">nodes</span><span class="o">.</span><span class="n">Element</span><span class="p">]:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">docutils.parsers.rst.directives.body</span><span class="w"> </span><span class="kn">import</span> <span class="n">CodeBlock</span><span class="p">,</span> <span class="n">NumberLines</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">file_insertion_enabled</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">DirectiveError</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Directive &quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&quot; disabled.&#39;</span><span class="p">)</span>
+
+        <span class="n">source_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="p">[</span><span class="s2">&quot;source&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">absolute</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span>
+        <span class="n">include_arg</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">s</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">arguments</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()])</span>
+
+        <span class="k">if</span> <span class="n">include_arg</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;&lt;&quot;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">include_arg</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;&gt;&quot;</span><span class="p">):</span>
+            <span class="c1"># # docutils &quot;standard&quot; includes</span>
+            <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">klass</span><span class="o">.</span><span class="n">standard_include_path</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="n">include_arg</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># if using sphinx interpret absolute paths &quot;correctly&quot;,</span>
+            <span class="c1"># i.e. relative to source directory</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">sphinx_env</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">env</span>
+            <span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">_</span><span class="p">,</span> <span class="n">include_arg</span> <span class="o">=</span> <span class="n">sphinx_env</span><span class="o">.</span><span class="n">relfn2path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">arguments</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                <span class="n">sphinx_env</span><span class="o">.</span><span class="n">note_included</span><span class="p">(</span><span class="n">include_arg</span><span class="p">)</span>
+            <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">include_arg</span><span class="p">)</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">source_dir</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="c1"># this ensures that the parent file is rebuilt if the included file changes</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">record_dependencies</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+
+        <span class="c1"># read file</span>
+        <span class="n">encoding</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;encoding&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">input_encoding</span><span class="p">)</span>
+        <span class="n">error_handler</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">input_encoding_error_handler</span>
+        <span class="c1"># tab_width = self.options.get(&quot;tab-width&quot;, self.document.settings.tab_width)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">file_content</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="n">encoding</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="n">error_handler</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">FileNotFoundError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">DirectiveError</span><span class="p">(</span>
+                <span class="mi">4</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Directive &quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&quot;: file not found: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="si">!r}</span><span class="s1">&#39;</span>
+            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">DirectiveError</span><span class="p">(</span>
+                <span class="mi">4</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Directive &quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&quot;: error reading file: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s1">.&#39;</span>
+            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">sphinx_env</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># Emit the &quot;include-read&quot; event</span>
+            <span class="c1"># see: https://github.com/sphinx-doc/sphinx/commit/ff18318613db56d0000db47e5c8f0140556cef0c</span>
+            <span class="n">arg</span> <span class="o">=</span> <span class="p">[</span><span class="n">file_content</span><span class="p">]</span>
+            <span class="n">relative_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">sphinx_env</span><span class="o">.</span><span class="n">srcdir</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">parent_docname</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">document</span><span class="p">[</span><span class="s2">&quot;source&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">stem</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">sphinx_env</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">events</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span>
+                <span class="s2">&quot;include-read&quot;</span><span class="p">,</span>
+                <span class="n">relative_path</span><span class="p">,</span>
+                <span class="n">parent_docname</span><span class="p">,</span>
+                <span class="n">arg</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">file_content</span> <span class="o">=</span> <span class="n">arg</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+        <span class="c1"># get required section of text</span>
+        <span class="n">startline</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;start-line&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">endline</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;end-line&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">file_content</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">file_content</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="n">startline</span><span class="p">:</span><span class="n">endline</span><span class="p">])</span>
+        <span class="n">startline</span> <span class="o">=</span> <span class="n">startline</span> <span class="ow">or</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">split_on_type</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;start-after&quot;</span><span class="p">,</span> <span class="s2">&quot;end-before&quot;</span><span class="p">]:</span>
+            <span class="n">split_on</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">split_on_type</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">split_on</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">split_index</span> <span class="o">=</span> <span class="n">file_content</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">split_on</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">split_index</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">DirectiveError</span><span class="p">(</span>
+                    <span class="mi">4</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s1">&#39;Directive &quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&quot;; option &quot;</span><span class="si">{</span><span class="n">split_on_type</span><span class="si">}</span><span class="s1">&quot;: text not found &quot;</span><span class="si">{</span><span class="n">split_on</span><span class="si">}</span><span class="s1">&quot;.&#39;</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="n">split_on_type</span> <span class="o">==</span> <span class="s2">&quot;start-after&quot;</span><span class="p">:</span>
+                <span class="n">startline</span> <span class="o">+=</span> <span class="n">split_index</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">split_on</span><span class="p">)</span>
+                <span class="n">file_content</span> <span class="o">=</span> <span class="n">file_content</span><span class="p">[</span><span class="n">split_index</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">split_on</span><span class="p">)</span> <span class="p">:]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">file_content</span> <span class="o">=</span> <span class="n">file_content</span><span class="p">[:</span><span class="n">split_index</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="s2">&quot;literal&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">:</span>
+            <span class="n">literal_block</span> <span class="o">=</span> <span class="n">nodes</span><span class="o">.</span><span class="n">literal_block</span><span class="p">(</span>
+                <span class="n">file_content</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">classes</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;class&quot;</span><span class="p">,</span> <span class="p">[])</span>
+            <span class="p">)</span>
+            <span class="n">literal_block</span><span class="o">.</span><span class="n">line</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># TODO don;t think this should be 1?</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add_name</span><span class="p">(</span><span class="n">literal_block</span><span class="p">)</span>
+            <span class="k">if</span> <span class="s2">&quot;number-lines&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">:</span>
+                <span class="c1"># note starting in docutils 0.22 this option is now an integer instead of a string, see: https://github.com/live-clones/docutils/commit/f39ac1413e56a330c8fea6e0d080fed0ff2b8483</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s2">&quot;number-lines&quot;</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">startline</span> <span class="o">=</span> <span class="mi">1</span>
+                <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s2">&quot;number-lines&quot;</span><span class="p">],</span> <span class="nb">int</span><span class="p">):</span>
+                    <span class="n">startline</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s2">&quot;number-lines&quot;</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">try</span><span class="p">:</span>
+                        <span class="n">startline</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s2">&quot;number-lines&quot;</span><span class="p">]</span> <span class="ow">or</span> <span class="mi">1</span><span class="p">)</span>
+                    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="n">DirectiveError</span><span class="p">(</span>
+                            <span class="mi">3</span><span class="p">,</span> <span class="s2">&quot;:number-lines: with non-integer start value&quot;</span>
+                        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">err</span>
+                <span class="n">endline</span> <span class="o">=</span> <span class="n">startline</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">file_content</span><span class="o">.</span><span class="n">splitlines</span><span class="p">())</span>
+                <span class="n">file_content</span> <span class="o">=</span> <span class="n">file_content</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">tokens</span> <span class="o">=</span> <span class="n">NumberLines</span><span class="p">([([],</span> <span class="n">file_content</span><span class="p">)],</span> <span class="n">startline</span><span class="p">,</span> <span class="n">endline</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">classes</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">tokens</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">classes</span><span class="p">:</span>
+                        <span class="n">literal_block</span> <span class="o">+=</span> <span class="n">nodes</span><span class="o">.</span><span class="n">inline</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">classes</span><span class="o">=</span><span class="n">classes</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">literal_block</span> <span class="o">+=</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">literal_block</span> <span class="o">+=</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="n">file_content</span><span class="p">)</span>
+            <span class="k">return</span> <span class="p">[</span><span class="n">literal_block</span><span class="p">]</span>
+        <span class="k">if</span> <span class="s2">&quot;code&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s2">&quot;source&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+            <span class="n">state_machine</span> <span class="o">=</span> <span class="n">MockStateMachine</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lineno</span><span class="p">)</span>
+            <span class="n">state</span> <span class="o">=</span> <span class="n">MockState</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="p">,</span> <span class="n">state_machine</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lineno</span><span class="p">)</span>
+            <span class="n">codeblock</span> <span class="o">=</span> <span class="n">CodeBlock</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                <span class="n">arguments</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;code&quot;</span><span class="p">)],</span>
+                <span class="n">options</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">,</span>
+                <span class="n">content</span><span class="o">=</span><span class="n">file_content</span><span class="o">.</span><span class="n">splitlines</span><span class="p">(),</span>
+                <span class="n">lineno</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">lineno</span><span class="p">,</span>
+                <span class="n">content_offset</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                <span class="n">block_text</span><span class="o">=</span><span class="n">file_content</span><span class="p">,</span>
+                <span class="n">state</span><span class="o">=</span><span class="n">state</span><span class="p">,</span>
+                <span class="n">state_machine</span><span class="o">=</span><span class="n">state_machine</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="n">codeblock</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+        <span class="c1"># Here we perform a nested render, but temporarily setup the document/reporter</span>
+        <span class="c1"># with the correct document path and lineno for the included file.</span>
+        <span class="n">source</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">document</span><span class="p">[</span><span class="s2">&quot;source&quot;</span><span class="p">]</span>
+        <span class="n">rsource</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">reporter</span><span class="o">.</span><span class="n">source</span>
+        <span class="n">line_func</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">reporter</span><span class="p">,</span> <span class="s2">&quot;get_source_and_line&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">document</span><span class="p">[</span><span class="s2">&quot;source&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">reporter</span><span class="o">.</span><span class="n">source</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">reporter</span><span class="o">.</span><span class="n">get_source_and_line</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">li</span><span class="p">:</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">li</span><span class="p">)</span>
+            <span class="k">if</span> <span class="s2">&quot;relative-images&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">md_env</span><span class="p">[</span><span class="s2">&quot;relative-images&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span>
+                    <span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span> <span class="n">source_dir</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="s2">&quot;relative-docs&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">md_env</span><span class="p">[</span><span class="s2">&quot;relative-docs&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s2">&quot;relative-docs&quot;</span><span class="p">],</span>
+                    <span class="n">source_dir</span><span class="p">,</span>
+                    <span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">nested_render_text</span><span class="p">(</span>
+                <span class="n">file_content</span><span class="p">,</span>
+                <span class="n">startline</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="n">heading_offset</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;heading-offset&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+            <span class="p">)</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">document</span><span class="p">[</span><span class="s2">&quot;source&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">source</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">reporter</span><span class="o">.</span><span class="n">source</span> <span class="o">=</span> <span class="n">rsource</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">md_env</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;relative-images&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">md_env</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;relative-docs&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">line_func</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">reporter</span><span class="o">.</span><span class="n">get_source_and_line</span> <span class="o">=</span> <span class="n">line_func</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">reporter</span><span class="o">.</span><span class="n">get_source_and_line</span>
+        <span class="k">return</span> <span class="p">[]</span></div>
+
+
+<div class="viewcode-block" id="MockIncludeDirective.add_name">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockIncludeDirective.add_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Element</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Append self.options[&#39;name&#39;] to node[&#39;names&#39;] if it exists.</span>
+
+<span class="sd">        Also normalize the name string and register it as explicit target.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="s2">&quot;name&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">:</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="n">nodes</span><span class="o">.</span><span class="n">fully_normalize_name</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">))</span>
+            <span class="k">if</span> <span class="s2">&quot;name&quot;</span> <span class="ow">in</span> <span class="n">node</span><span class="p">:</span>
+                <span class="k">del</span> <span class="n">node</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span>
+            <span class="n">node</span><span class="p">[</span><span class="s2">&quot;names&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">note_explicit_target</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">node</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="MockRSTParser">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockRSTParser">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MockRSTParser</span><span class="p">(</span><span class="n">RSTParser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;RSTParser which avoids a negative side effect.&quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="MockRSTParser.parse">
+<a class="viewcode-back" href="../../apidocs/myst_parser/myst_parser.mocking.html#myst_parser.mocking.MockRSTParser.parse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputstring</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">document</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">document</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Parse the input to populate the document AST.&quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">docutils.parsers.rst</span><span class="w"> </span><span class="kn">import</span> <span class="n">roles</span>
+
+        <span class="n">should_restore</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="s2">&quot;&quot;</span> <span class="ow">in</span> <span class="n">roles</span><span class="o">.</span><span class="n">_roles</span><span class="p">:</span>
+            <span class="n">should_restore</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="n">blankrole</span> <span class="o">=</span> <span class="n">roles</span><span class="o">.</span><span class="n">_roles</span><span class="p">[</span><span class="s2">&quot;&quot;</span><span class="p">]</span>
+
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">inputstring</span><span class="p">,</span> <span class="n">document</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">should_restore</span><span class="p">:</span>
+            <span class="n">roles</span><span class="o">.</span><span class="n">_roles</span><span class="p">[</span><span class="s2">&quot;&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">blankrole</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Executable Book Project
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Executable Book Project.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Mar 19, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

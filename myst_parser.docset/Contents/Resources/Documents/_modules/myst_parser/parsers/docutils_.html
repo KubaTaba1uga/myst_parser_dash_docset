@@ -1,0 +1,1049 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>myst_parser.parsers.docutils_</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/local.css?v=75cb3a9e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=1ae7504c"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/myst_parser/parsers/docutils_';</script>
+    <link rel="icon" href="../../../_static/logo-square.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="5.0.0" />
+    <meta name="docbuild:last-update" content="Mar 19, 2026"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-wide.svg" class="logo__image only-light" alt=" - Home"/>
+    <img src="../../../_static/logo-wide.svg" class="logo__image only-dark pst-js-only" alt=" - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../index.html">
+                    🔎 Overview
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../intro.html">🚀 Get Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../live-preview.html">⚡ Live Preview</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">✏️ Authoring</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/typography.html">Typography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/admonitions.html">Admonitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/images_and_figures.html">Images and figures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/tables.html">Tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/code_and_apis.html">Source code and APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/cross-referencing.html">Cross-references</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/math.html">Math and equations</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../configuration.html">Configuration</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../syntax/organising_content.html">Organising content</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../syntax/examples/content_child1.html">Content child 1</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../syntax/examples/content_child2.html">Content child 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/optional.html">Syntax Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/roles-and-directives.html">Roles and Directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../docutils.html">Single Page Builds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../faq/index.html">FAQ</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📖 Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../develop/_changelog.html">Changelog</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../develop/index.html">Contribute</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../develop/contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../develop/architecture.html">The MyST implementation architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../develop/test_infrastructure.html">Testing Infrastructure</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../syntax/reference.html">Syntax tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../develop/background.html">Background</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../apidocs/index.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.config.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.main</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.config.dc_validators.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.dc_validators</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.options</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.mdit.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.mdit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.docutils_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.sphinx_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.parsers.parse_html.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.mdit_to_docutils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.mdit_to_docutils.transforms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.transforms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.mdit_to_docutils.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.mdit_to_docutils.html_to_nodes.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.html_to_nodes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.mdit_to_docutils.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.sphinx_ext.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.sphinx_ext.mathjax.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.mathjax</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.sphinx_ext.myst_refs.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.myst_refs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.sphinx_ext.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.sphinx_ext.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.main</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.inventory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.inventory</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.cli.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.cli</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.warnings_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.warnings_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.docutils_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.mocking.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mocking</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apidocs/myst_parser/myst_parser.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/MyST-Parser" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/MyST-Parser/issues/new?title=Issue%20on%20page%20%2F_modules/myst_parser/parsers/docutils_.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for myst_parser.parsers.docutils_</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;MyST Markdown parser for docutils.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">Field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Any</span><span class="p">,</span>
+    <span class="n">Literal</span><span class="p">,</span>
+    <span class="n">get_args</span><span class="p">,</span>
+    <span class="n">get_origin</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">docutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">frontend</span><span class="p">,</span> <span class="n">nodes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">docutils.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">default_description</span><span class="p">,</span> <span class="n">publish_cmdline</span><span class="p">,</span> <span class="n">publish_string</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">docutils.frontend</span><span class="w"> </span><span class="kn">import</span> <span class="n">filter_settings_spec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">docutils.parsers.rst</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parser</span> <span class="k">as</span> <span class="n">RstParser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">docutils.writers.html5_polyglot</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTMLTranslator</span><span class="p">,</span> <span class="n">Writer</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">myst_parser.config.main</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">MdParserConfig</span><span class="p">,</span>
+    <span class="n">TopmatterReadError</span><span class="p">,</span>
+    <span class="n">merge_file_level</span><span class="p">,</span>
+    <span class="n">read_topmatter</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">myst_parser.mdit_to_docutils.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">DocutilsRenderer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">myst_parser.mdit_to_docutils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CollectFootnotes</span><span class="p">,</span>
+    <span class="n">ResolveAnchorIds</span><span class="p">,</span>
+    <span class="n">SortFootnotes</span><span class="p">,</span>
+    <span class="n">UnreferencedFootnotesDetector</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">myst_parser.parsers.mdit</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_md_parser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">myst_parser.warnings_</span><span class="w"> </span><span class="kn">import</span> <span class="n">MystWarnings</span><span class="p">,</span> <span class="n">create_warning</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_int</span><span class="p">(</span>
+    <span class="n">setting</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">option_parser</span><span class="p">,</span> <span class="n">config_parser</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">config_section</span><span class="o">=</span><span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate an integer setting.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_comma_separated_set</span><span class="p">(</span>
+    <span class="n">setting</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">option_parser</span><span class="p">,</span> <span class="n">config_parser</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">config_section</span><span class="o">=</span><span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate an integer setting.&quot;&quot;&quot;</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="n">frontend</span><span class="o">.</span><span class="n">validate_comma_separated_list</span><span class="p">(</span>
+        <span class="n">setting</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">option_parser</span><span class="p">,</span> <span class="n">config_parser</span><span class="p">,</span> <span class="n">config_section</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="nb">set</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_create_validate_tuple</span><span class="p">(</span><span class="n">length</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create a validator for a tuple of length `length`.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate</span><span class="p">(</span>
+        <span class="n">setting</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">option_parser</span><span class="p">,</span> <span class="n">config_parser</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">config_section</span><span class="o">=</span><span class="kc">None</span>
+    <span class="p">):</span>
+        <span class="n">string_list</span> <span class="o">=</span> <span class="n">frontend</span><span class="o">.</span><span class="n">validate_comma_separated_list</span><span class="p">(</span>
+            <span class="n">setting</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">option_parser</span><span class="p">,</span> <span class="n">config_parser</span><span class="p">,</span> <span class="n">config_section</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">string_list</span><span class="p">)</span> <span class="o">!=</span> <span class="n">length</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;Expecting </span><span class="si">{</span><span class="n">length</span><span class="si">}</span><span class="s2"> items in </span><span class="si">{</span><span class="n">setting</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">string_list</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">string_list</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_validate</span>
+
+
+<div class="viewcode-block" id="Unset">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.Unset">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Unset</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A sentinel class for unset settings.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">&quot;UNSET&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__bool__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># this allows to check if the setting is unset/falsy</span>
+        <span class="k">return</span> <span class="kc">False</span></div>
+
+
+
+<span class="n">DOCUTILS_UNSET</span> <span class="o">=</span> <span class="n">Unset</span><span class="p">()</span>
+<span class="sd">&quot;&quot;&quot;Sentinel for arguments not set through docutils.conf.&quot;&quot;&quot;</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_create_validate_yaml</span><span class="p">(</span><span class="n">field</span><span class="p">:</span> <span class="n">Field</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create a deserializer/validator for a json setting.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate_yaml</span><span class="p">(</span>
+        <span class="n">setting</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">option_parser</span><span class="p">,</span> <span class="n">config_parser</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">config_section</span><span class="o">=</span><span class="kc">None</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check/normalize a key-value pair setting.</span>
+
+<span class="sd">        Items delimited by `,`, and key-value pairs delimited by `=`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">output</span> <span class="o">=</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid YAML string&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">err</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expecting a YAML dictionary&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">output</span>
+
+    <span class="k">return</span> <span class="n">_validate_yaml</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_url_schemes</span><span class="p">(</span>
+    <span class="n">setting</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">option_parser</span><span class="p">,</span> <span class="n">config_parser</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">config_section</span><span class="o">=</span><span class="kc">None</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate a url_schemes setting.</span>
+
+<span class="sd">    This is a tricky one, because it can be either a comma-separated list or a YAML dictionary.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">output</span> <span class="o">=</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid YAML string&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">err</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">output</span> <span class="o">=</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">output</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expecting a comma-delimited str or YAML dictionary&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">output</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_attr_to_optparse_option</span><span class="p">(</span><span class="n">at</span><span class="p">:</span> <span class="n">Field</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a field into a Docutils optparse options dict.</span>
+
+<span class="sd">    :returns: (option_dict, default)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">at</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;url_schemes&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;metavar&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;comma-delimited&gt;|&lt;yaml-dict&gt;&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;validator&quot;</span><span class="p">:</span> <span class="n">_validate_url_schemes</span><span class="p">,</span>
+        <span class="p">},</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">default</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">at</span><span class="o">.</span><span class="n">type</span> <span class="ow">is</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;metavar&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;int&gt;&quot;</span><span class="p">,</span> <span class="s2">&quot;validator&quot;</span><span class="p">:</span> <span class="n">_validate_int</span><span class="p">},</span> <span class="nb">str</span><span class="p">(</span><span class="n">default</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">at</span><span class="o">.</span><span class="n">type</span> <span class="ow">is</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;metavar&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;boolean&gt;&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;validator&quot;</span><span class="p">:</span> <span class="n">frontend</span><span class="o">.</span><span class="n">validate_boolean</span><span class="p">,</span>
+        <span class="p">},</span> <span class="nb">str</span><span class="p">(</span><span class="n">default</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">at</span><span class="o">.</span><span class="n">type</span> <span class="ow">is</span> <span class="nb">str</span> <span class="ow">or</span> <span class="n">at</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;heading_slug_func&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;metavar&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;str&gt;&quot;</span><span class="p">,</span>
+        <span class="p">},</span> <span class="sa">f</span><span class="s2">&quot;(default: &#39;</span><span class="si">{</span><span class="n">default</span><span class="si">}</span><span class="s2">&#39;)&quot;</span>
+    <span class="k">if</span> <span class="n">get_origin</span><span class="p">(</span><span class="n">at</span><span class="o">.</span><span class="n">type</span><span class="p">)</span> <span class="ow">is</span> <span class="n">Literal</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span>
+        <span class="nb">isinstance</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">get_args</span><span class="p">(</span><span class="n">at</span><span class="o">.</span><span class="n">type</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="n">args</span> <span class="o">=</span> <span class="n">get_args</span><span class="p">(</span><span class="n">at</span><span class="o">.</span><span class="n">type</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;metavar&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;&lt;</span><span class="si">{</span><span class="s1">&#39;|&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="si">}</span><span class="s2">&gt;&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;choice&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;choices&quot;</span><span class="p">:</span> <span class="n">args</span><span class="p">,</span>
+        <span class="p">},</span> <span class="nb">repr</span><span class="p">(</span><span class="n">default</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">at</span><span class="o">.</span><span class="n">type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]):</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;metavar&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;comma-delimited&gt;&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;validator&quot;</span><span class="p">:</span> <span class="n">frontend</span><span class="o">.</span><span class="n">validate_comma_separated_list</span><span class="p">,</span>
+        <span class="p">},</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">default</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">at</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;metavar&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;comma-delimited&gt;&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;validator&quot;</span><span class="p">:</span> <span class="n">_validate_comma_separated_set</span><span class="p">,</span>
+        <span class="p">},</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">default</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">at</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;metavar&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;str,str&gt;&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;validator&quot;</span><span class="p">:</span> <span class="n">_create_validate_tuple</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span>
+        <span class="p">},</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">default</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">at</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">type</span><span class="p">(</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;metavar&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;null|int&gt;&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;validator&quot;</span><span class="p">:</span> <span class="n">_validate_int</span><span class="p">,</span>
+        <span class="p">},</span> <span class="nb">str</span><span class="p">(</span><span class="n">default</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">at</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="nb">type</span><span class="p">(</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;metavar&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;null|comma-delimited&gt;&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;validator&quot;</span><span class="p">:</span> <span class="n">frontend</span><span class="o">.</span><span class="n">validate_comma_separated_list</span><span class="p">,</span>
+        <span class="p">},</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">default</span><span class="p">)</span> <span class="k">if</span> <span class="n">default</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">get_origin</span><span class="p">(</span><span class="n">at</span><span class="o">.</span><span class="n">type</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">dict</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;metavar&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;yaml-dict&gt;&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;validator&quot;</span><span class="p">:</span> <span class="n">_create_validate_yaml</span><span class="p">(</span><span class="n">at</span><span class="p">),</span>
+        <span class="p">},</span> <span class="nb">str</span><span class="p">(</span><span class="n">default</span><span class="p">)</span> <span class="k">if</span> <span class="n">default</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+    <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;Configuration option </span><span class="si">{</span><span class="n">at</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> not set up for use in docutils.conf.&quot;</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="attr_to_optparse_option">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.attr_to_optparse_option">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">attr_to_optparse_option</span><span class="p">(</span>
+    <span class="n">attribute</span><span class="p">:</span> <span class="n">Field</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;myst_&quot;</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert an ``MdParserConfig`` attribute into a Docutils setting tuple.</span>
+
+<span class="sd">    :returns: A tuple of ``(help string, option flags, optparse kwargs)``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">prefix</span><span class="si">}{</span><span class="n">attribute</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">flag</span> <span class="o">=</span> <span class="s2">&quot;--&quot;</span> <span class="o">+</span> <span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">,</span> <span class="s2">&quot;-&quot;</span><span class="p">)</span>
+    <span class="n">options</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;dest&quot;</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="s2">&quot;default&quot;</span><span class="p">:</span> <span class="n">DOCUTILS_UNSET</span><span class="p">}</span>
+    <span class="n">at_options</span><span class="p">,</span> <span class="n">default_str</span> <span class="o">=</span> <span class="n">_attr_to_optparse_option</span><span class="p">(</span><span class="n">attribute</span><span class="p">,</span> <span class="n">default</span><span class="p">)</span>
+    <span class="n">options</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">at_options</span><span class="p">)</span>
+    <span class="n">help_str</span> <span class="o">=</span> <span class="n">attribute</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;help&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="k">if</span> <span class="n">attribute</span><span class="o">.</span><span class="n">metadata</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">default_str</span><span class="p">:</span>
+        <span class="n">help_str</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot; (default: </span><span class="si">{</span><span class="n">default_str</span><span class="si">}</span><span class="s2">)&quot;</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">help_str</span><span class="p">,</span> <span class="p">[</span><span class="n">flag</span><span class="p">],</span> <span class="n">options</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="create_myst_settings_spec">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.create_myst_settings_spec">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_myst_settings_spec</span><span class="p">(</span><span class="n">config_cls</span><span class="o">=</span><span class="n">MdParserConfig</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;myst_&quot;</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a list of Docutils setting for the docutils MyST section.&quot;&quot;&quot;</span>
+    <span class="n">defaults</span> <span class="o">=</span> <span class="n">config_cls</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span>
+        <span class="n">attr_to_optparse_option</span><span class="p">(</span><span class="n">at</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">defaults</span><span class="p">,</span> <span class="n">at</span><span class="o">.</span><span class="n">name</span><span class="p">),</span> <span class="n">prefix</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">at</span> <span class="ow">in</span> <span class="n">config_cls</span><span class="o">.</span><span class="n">get_fields</span><span class="p">()</span>
+        <span class="k">if</span> <span class="p">(</span><span class="s2">&quot;docutils&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">at</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;omit&quot;</span><span class="p">,</span> <span class="p">[]))</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="create_myst_config">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.create_myst_config">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_myst_config</span><span class="p">(</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="n">frontend</span><span class="o">.</span><span class="n">Values</span><span class="p">,</span>
+    <span class="n">config_cls</span><span class="o">=</span><span class="n">MdParserConfig</span><span class="p">,</span>
+    <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;myst_&quot;</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create a configuration instance from the given settings.&quot;&quot;&quot;</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">attribute</span> <span class="ow">in</span> <span class="n">config_cls</span><span class="o">.</span><span class="n">get_fields</span><span class="p">():</span>
+        <span class="k">if</span> <span class="s2">&quot;docutils&quot;</span> <span class="ow">in</span> <span class="n">attribute</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;omit&quot;</span><span class="p">,</span> <span class="p">[]):</span>
+            <span class="k">continue</span>
+        <span class="n">setting</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">prefix</span><span class="si">}{</span><span class="n">attribute</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">val</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">setting</span><span class="p">,</span> <span class="n">DOCUTILS_UNSET</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">val</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">DOCUTILS_UNSET</span><span class="p">:</span>
+            <span class="n">values</span><span class="p">[</span><span class="n">attribute</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">val</span>
+    <span class="k">return</span> <span class="n">config_cls</span><span class="p">(</span><span class="o">**</span><span class="n">values</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Parser">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.Parser">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Parser</span><span class="p">(</span><span class="n">RstParser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Docutils parser for Markedly Structured Text (MyST).&quot;&quot;&quot;</span>
+
+    <span class="n">supported</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;md&quot;</span><span class="p">,</span> <span class="s2">&quot;markdown&quot;</span><span class="p">,</span> <span class="s2">&quot;myst&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Aliases this parser supports.&quot;&quot;&quot;</span>
+
+    <span class="n">settings_spec</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;MyST options&quot;</span><span class="p">,</span>
+        <span class="kc">None</span><span class="p">,</span>
+        <span class="n">create_myst_settings_spec</span><span class="p">(),</span>
+        <span class="o">*</span><span class="n">RstParser</span><span class="o">.</span><span class="n">settings_spec</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Runtime settings specification.&quot;&quot;&quot;</span>
+
+    <span class="n">config_section</span> <span class="o">=</span> <span class="s2">&quot;myst parser&quot;</span>
+    <span class="n">config_section_dependencies</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;parsers&quot;</span><span class="p">,)</span>
+    <span class="n">translate_section_name</span> <span class="o">=</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="Parser.get_transforms">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.Parser.get_transforms">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_transforms</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_transforms</span><span class="p">()</span> <span class="o">+</span> <span class="p">[</span>
+            <span class="n">UnreferencedFootnotesDetector</span><span class="p">,</span>
+            <span class="n">SortFootnotes</span><span class="p">,</span>
+            <span class="n">CollectFootnotes</span><span class="p">,</span>
+            <span class="n">ResolveAnchorIds</span><span class="p">,</span>
+        <span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="Parser.parse">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.Parser.parse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputstring</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">document</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Parse source text.</span>
+
+<span class="sd">        :param inputstring: The source string to parse</span>
+<span class="sd">        :param document: The root docutils node to add AST elements to</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">docutils.writers._html_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTMLTranslator</span>
+
+        <span class="n">HTMLTranslator</span><span class="o">.</span><span class="n">visit_rubric</span> <span class="o">=</span> <span class="n">visit_rubric_html</span>
+        <span class="n">HTMLTranslator</span><span class="o">.</span><span class="n">depart_rubric</span> <span class="o">=</span> <span class="n">depart_rubric_html</span>
+        <span class="n">HTMLTranslator</span><span class="o">.</span><span class="n">visit_container</span> <span class="o">=</span> <span class="n">visit_container_html</span>
+        <span class="n">HTMLTranslator</span><span class="o">.</span><span class="n">depart_container</span> <span class="o">=</span> <span class="n">depart_container_html</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">setup_parse</span><span class="p">(</span><span class="n">inputstring</span><span class="p">,</span> <span class="n">document</span><span class="p">)</span>
+
+        <span class="c1"># check for exorbitantly long lines</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">document</span><span class="o">.</span><span class="n">settings</span><span class="p">,</span> <span class="s2">&quot;line_length_limit&quot;</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">inputstring</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)):</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">document</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">line_length_limit</span><span class="p">:</span>
+                    <span class="n">error</span> <span class="o">=</span> <span class="n">document</span><span class="o">.</span><span class="n">reporter</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">&quot;Line </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> exceeds the line-length-limit:&quot;</span>
+                        <span class="sa">f</span><span class="s2">&quot; </span><span class="si">{</span><span class="n">document</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">line_length_limit</span><span class="si">}</span><span class="s2">.&quot;</span>
+                    <span class="p">)</span>
+                    <span class="n">document</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+                    <span class="k">return</span>
+
+        <span class="c1"># create parsing configuration from the global config</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">config</span> <span class="o">=</span> <span class="n">create_myst_config</span><span class="p">(</span><span class="n">document</span><span class="o">.</span><span class="n">settings</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="n">error</span> <span class="o">=</span> <span class="n">document</span><span class="o">.</span><span class="n">reporter</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Global myst configuration invalid: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">document</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="n">config</span> <span class="o">=</span> <span class="n">MdParserConfig</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="s2">&quot;attrs_image&quot;</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">enable_extensions</span><span class="p">:</span>
+            <span class="n">create_warning</span><span class="p">(</span>
+                <span class="n">document</span><span class="p">,</span>
+                <span class="s2">&quot;The `attrs_image` extension is deprecated, &quot;</span>
+                <span class="s2">&quot;please use `attrs_inline` instead.&quot;</span><span class="p">,</span>
+                <span class="n">MystWarnings</span><span class="o">.</span><span class="n">DEPRECATED</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="c1"># update the global config with the file-level config</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">topmatter</span> <span class="o">=</span> <span class="n">read_topmatter</span><span class="p">(</span><span class="n">inputstring</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">TopmatterReadError</span><span class="p">:</span>
+            <span class="k">pass</span>  <span class="c1"># this will be reported during the render</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">topmatter</span><span class="p">:</span>
+                <span class="n">warning</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">wtype</span><span class="p">,</span> <span class="n">msg</span><span class="p">:</span> <span class="n">create_warning</span><span class="p">(</span>  <span class="c1"># noqa: E731</span>
+                    <span class="n">document</span><span class="p">,</span> <span class="n">msg</span><span class="p">,</span> <span class="n">wtype</span><span class="p">,</span> <span class="n">line</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">append_to</span><span class="o">=</span><span class="n">document</span>
+                <span class="p">)</span>
+                <span class="n">config</span> <span class="o">=</span> <span class="n">merge_file_level</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">topmatter</span><span class="p">,</span> <span class="n">warning</span><span class="p">)</span>
+
+        <span class="c1"># parse content</span>
+        <span class="n">parser</span> <span class="o">=</span> <span class="n">create_md_parser</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">DocutilsRenderer</span><span class="p">)</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s2">&quot;document&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">document</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">inputstring</span><span class="p">)</span>
+
+        <span class="c1"># post-processing</span>
+
+        <span class="c1"># replace raw nodes if raw is not allowed</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">document</span><span class="o">.</span><span class="n">settings</span><span class="p">,</span> <span class="s2">&quot;raw_enabled&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">document</span><span class="o">.</span><span class="n">traverse</span><span class="p">(</span><span class="n">nodes</span><span class="o">.</span><span class="n">raw</span><span class="p">):</span>
+                <span class="n">warning</span> <span class="o">=</span> <span class="n">document</span><span class="o">.</span><span class="n">reporter</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;Raw content disabled.&quot;</span><span class="p">)</span>
+                <span class="n">node</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">warning</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">finish_parse</span><span class="p">()</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="SimpleTranslator">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.SimpleTranslator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SimpleTranslator</span><span class="p">(</span><span class="n">HTMLTranslator</span><span class="p">):</span>
+<div class="viewcode-block" id="SimpleTranslator.stylesheet_call">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.SimpleTranslator.stylesheet_call">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stylesheet_call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">&quot;&quot;</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="SimpleWriter">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.SimpleWriter">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SimpleWriter</span><span class="p">(</span><span class="n">Writer</span><span class="p">):</span>
+    <span class="n">settings_spec</span> <span class="o">=</span> <span class="n">filter_settings_spec</span><span class="p">(</span>
+        <span class="n">Writer</span><span class="o">.</span><span class="n">settings_spec</span><span class="p">,</span>
+        <span class="s2">&quot;template&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+<div class="viewcode-block" id="SimpleWriter.apply_template">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.SimpleWriter.apply_template">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">apply_template</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">subs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">interpolation_dict</span><span class="p">()</span>
+        <span class="k">return</span> <span class="s2">&quot;</span><span class="si">{body}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">**</span><span class="n">subs</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parts</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">translator_class</span> <span class="o">=</span> <span class="n">SimpleTranslator</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_run_cli</span><span class="p">(</span><span class="n">writer_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">writer_description</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run the command line interface for a particular writer.&quot;&quot;&quot;</span>
+    <span class="n">publish_cmdline</span><span class="p">(</span>
+        <span class="n">parser</span><span class="o">=</span><span class="n">Parser</span><span class="p">(),</span>
+        <span class="n">writer_name</span><span class="o">=</span><span class="n">writer_name</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Generates </span><span class="si">{</span><span class="n">writer_description</span><span class="si">}</span><span class="s2"> from standalone MyST sources.</span><span class="se">\n</span><span class="si">{</span><span class="n">default_description</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">),</span>
+        <span class="n">argv</span><span class="o">=</span><span class="n">argv</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="cli_html">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.cli_html">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cli_html</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Cmdline entrypoint for converting MyST to HTML.&quot;&quot;&quot;</span>
+    <span class="n">_run_cli</span><span class="p">(</span><span class="s2">&quot;html&quot;</span><span class="p">,</span> <span class="s2">&quot;(X)HTML documents&quot;</span><span class="p">,</span> <span class="n">argv</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="cli_html5">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.cli_html5">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cli_html5</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Cmdline entrypoint for converting MyST to HTML5.&quot;&quot;&quot;</span>
+    <span class="n">_run_cli</span><span class="p">(</span><span class="s2">&quot;html5&quot;</span><span class="p">,</span> <span class="s2">&quot;HTML5 documents&quot;</span><span class="p">,</span> <span class="n">argv</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="cli_html5_demo">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.cli_html5_demo">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cli_html5_demo</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Cmdline entrypoint for converting MyST to simple HTML5 demonstrations.</span>
+
+<span class="sd">    This is a special case of the HTML5 writer,</span>
+<span class="sd">    that only outputs the body of the document.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">publish_cmdline</span><span class="p">(</span>
+        <span class="n">parser</span><span class="o">=</span><span class="n">Parser</span><span class="p">(),</span>
+        <span class="n">writer</span><span class="o">=</span><span class="n">SimpleWriter</span><span class="p">(),</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Generates body HTML5 from standalone MyST sources.</span><span class="se">\n</span><span class="si">{</span><span class="n">default_description</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">),</span>
+        <span class="n">settings_overrides</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">&quot;doctitle_xform&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+            <span class="s2">&quot;sectsubtitle_xform&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+            <span class="s2">&quot;initial_header_level&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="n">argv</span><span class="o">=</span><span class="n">argv</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="to_html5_demo">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.to_html5_demo">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">to_html5_demo</span><span class="p">(</span><span class="n">inputstring</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a MyST string to HTML5.&quot;&quot;&quot;</span>
+    <span class="n">overrides</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;doctitle_xform&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">&quot;sectsubtitle_xform&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">&quot;initial_header_level&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="s2">&quot;output_encoding&quot;</span><span class="p">:</span> <span class="s2">&quot;unicode&quot;</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">overrides</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">publish_string</span><span class="p">(</span>
+        <span class="n">inputstring</span><span class="p">,</span>
+        <span class="n">parser</span><span class="o">=</span><span class="n">Parser</span><span class="p">(),</span>
+        <span class="n">writer</span><span class="o">=</span><span class="n">SimpleWriter</span><span class="p">(),</span>
+        <span class="n">settings_overrides</span><span class="o">=</span><span class="n">overrides</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="cli_latex">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.cli_latex">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cli_latex</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Cmdline entrypoint for converting MyST to LaTeX.&quot;&quot;&quot;</span>
+    <span class="n">_run_cli</span><span class="p">(</span><span class="s2">&quot;latex&quot;</span><span class="p">,</span> <span class="s2">&quot;LaTeX documents&quot;</span><span class="p">,</span> <span class="n">argv</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="cli_xml">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.cli_xml">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cli_xml</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Cmdline entrypoint for converting MyST to XML.&quot;&quot;&quot;</span>
+    <span class="n">_run_cli</span><span class="p">(</span><span class="s2">&quot;xml&quot;</span><span class="p">,</span> <span class="s2">&quot;Docutils-native XML&quot;</span><span class="p">,</span> <span class="n">argv</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="cli_pseudoxml">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.cli_pseudoxml">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cli_pseudoxml</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Cmdline entrypoint for converting MyST to pseudo-XML.&quot;&quot;&quot;</span>
+    <span class="n">_run_cli</span><span class="p">(</span><span class="s2">&quot;pseudoxml&quot;</span><span class="p">,</span> <span class="s2">&quot;pseudo-XML&quot;</span><span class="p">,</span> <span class="n">argv</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="visit_rubric_html">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.visit_rubric_html">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">visit_rubric_html</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Override the default HTML visit method for rubric nodes.</span>
+
+<span class="sd">    docutils structures a document, based on the headings, into nested sections::</span>
+
+<span class="sd">        # h1</span>
+<span class="sd">        ## h2</span>
+<span class="sd">        ### h3</span>
+
+<span class="sd">        &lt;section&gt;</span>
+<span class="sd">            &lt;title&gt;</span>
+<span class="sd">                h1</span>
+<span class="sd">            &lt;section&gt;</span>
+<span class="sd">                &lt;title&gt;</span>
+<span class="sd">                    h2</span>
+<span class="sd">                &lt;section&gt;</span>
+<span class="sd">                    &lt;title&gt;</span>
+<span class="sd">                        h3</span>
+
+<span class="sd">    This means that it is not possible to have &quot;standard&quot; headings nested inside</span>
+<span class="sd">    other components, such as blockquotes, because it would break the structure::</span>
+
+<span class="sd">        # h1</span>
+<span class="sd">        &gt; ## h2</span>
+<span class="sd">        ### h3</span>
+
+<span class="sd">        &lt;section&gt;</span>
+<span class="sd">            &lt;title&gt;</span>
+<span class="sd">                h1</span>
+<span class="sd">            &lt;blockquote&gt;</span>
+<span class="sd">                &lt;section&gt;</span>
+<span class="sd">                    &lt;title&gt;</span>
+<span class="sd">                        h2</span>
+<span class="sd">            &lt;section&gt;</span>
+<span class="sd">                &lt;title&gt;</span>
+<span class="sd">                    h3</span>
+
+<span class="sd">    we work around this shortcoming, in `DocutilsRenderer.render_heading`,</span>
+<span class="sd">    by identifying if a heading is inside another component</span>
+<span class="sd">    and instead outputting it as a &quot;non-structural&quot; rubric node, and capture the level::</span>
+
+<span class="sd">        &lt;section&gt;</span>
+<span class="sd">            &lt;title&gt;</span>
+<span class="sd">                h1</span>
+<span class="sd">            &lt;blockquote&gt;</span>
+<span class="sd">                &lt;rubric level=2&gt;</span>
+<span class="sd">                    h2</span>
+<span class="sd">            &lt;section&gt;</span>
+<span class="sd">                &lt;title&gt;</span>
+<span class="sd">                    h3</span>
+
+<span class="sd">    However, docutils natively just outputs rubrics as &lt;p&gt; tags,</span>
+<span class="sd">    and does not &quot;honor&quot; the heading level.</span>
+<span class="sd">    So here we override the visit/depart methods to output the correct &lt;h&gt; element</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="s2">&quot;level&quot;</span> <span class="ow">in</span> <span class="n">node</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">starttag</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;h</span><span class="si">{</span><span class="n">node</span><span class="p">[</span><span class="s1">&#39;level&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">CLASS</span><span class="o">=</span><span class="s2">&quot;rubric&quot;</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">starttag</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">CLASS</span><span class="o">=</span><span class="s2">&quot;rubric&quot;</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="depart_rubric_html">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.depart_rubric_html">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">depart_rubric_html</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Override the default HTML visit method for rubric nodes.</span>
+
+<span class="sd">    See explanation in `visit_rubric_html`</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="s2">&quot;level&quot;</span> <span class="ow">in</span> <span class="n">node</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&lt;/h</span><span class="si">{</span><span class="n">node</span><span class="p">[</span><span class="s1">&#39;level&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&gt;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&lt;/p&gt;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="visit_container_html">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.visit_container_html">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">visit_container_html</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Node</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Override the default HTML visit method for container nodes.</span>
+
+<span class="sd">    to remove the &quot;container&quot; class for divs</span>
+<span class="sd">    this avoids CSS clashes with the bootstrap theme</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">classes</span> <span class="o">=</span> <span class="s2">&quot;docutils container&quot;</span>
+    <span class="n">attrs</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;is_div&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+        <span class="c1"># we don&#39;t want the CSS for container for these nodes</span>
+        <span class="n">classes</span> <span class="o">=</span> <span class="s2">&quot;docutils&quot;</span>
+    <span class="k">if</span> <span class="s2">&quot;style&quot;</span> <span class="ow">in</span> <span class="n">node</span><span class="p">:</span>
+        <span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;style&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">node</span><span class="p">[</span><span class="s2">&quot;style&quot;</span><span class="p">]</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">starttag</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="s2">&quot;div&quot;</span><span class="p">,</span> <span class="n">CLASS</span><span class="o">=</span><span class="n">classes</span><span class="p">,</span> <span class="o">**</span><span class="n">attrs</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="depart_container_html">
+<a class="viewcode-back" href="../../../apidocs/myst_parser/myst_parser.parsers.docutils_.html#myst_parser.parsers.docutils_.depart_container_html">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">depart_container_html</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">Node</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Override the default HTML depart method for container nodes.</span>
+
+<span class="sd">    See explanation in `visit_container_html`</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&lt;/div&gt;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Executable Book Project
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Executable Book Project.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Mar 19, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

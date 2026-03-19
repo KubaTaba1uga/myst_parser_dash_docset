@@ -1,0 +1,841 @@
+
+<!DOCTYPE html>
+
+<html data-content_root="./" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Configuration" property="og:title"/>
+<meta content="website" property="og:type"/>
+<meta content="https://myst-parser.readthedocs.io/en/configuration.html" property="og:url"/>
+<meta content="MyST Parser" property="og:site_name"/>
+<meta content="MyST parsing can be configured at both the global and individual document level, with the most specific configuration taking precedence. Global configuration: Overriding the default configuration a..." property="og:description"/>
+<meta content="https://repository-images.githubusercontent.com/240151150/316bc480-cc23-11eb-96fc-4ab2f981a65d" property="og:image"/>
+<meta content="MyST Parser" property="og:image:alt"/>
+<meta content="MyST parsing can be configured at both the global and individual document level, with the most specific configuration taking precedence. Global configuration: Overriding the default configuration a..." name="description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<title>Configuration</title>
+<script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+<!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+<noscript>
+<style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+</noscript>
+<!-- Loaded before other Sphinx assets -->
+<link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="_static/pygments.css?v=8f2a1f02" rel="stylesheet" type="text/css"/>
+<link href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" rel="stylesheet" type="text/css"/>
+<link href="_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="_static/togglebutton.css?v=9c3e77be" rel="stylesheet" type="text/css"/>
+<link href="_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="_static/local.css?v=75cb3a9e" rel="stylesheet" type="text/css"/>
+<!-- So that users can add custom icons -->
+<script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+<!-- Pre-loaded scripts that we'll load fully later -->
+<link as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<link as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<script src="_static/documentation_options.js?v=9eb32ce0"></script>
+<script src="_static/doctools.js?v=9bcbadda"></script>
+<script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+<script src="_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="_static/copybutton.js?v=f281be69"></script>
+<script>let toggleHintShow = 'Click to show';</script>
+<script>let toggleHintHide = 'Click to hide';</script>
+<script>let toggleOpenOnPrint = 'true';</script>
+<script src="_static/togglebutton.js?v=1ae7504c"></script>
+<script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+<script src="_static/design-tabs.js?v=f930bc37"></script>
+<script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+<script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
+<script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
+<script defer="defer" src="_static/tippy/configuration.e21ad3c7-b77c-4456-9c4d-25c425add6fe.js"></script>
+<script>DOCUMENTATION_OPTIONS.pagename = 'configuration';</script>
+<link href="_static/logo-square.svg" rel="icon"/>
+<link href="genindex.html" rel="index" title="Index"/>
+<link href="search.html" rel="search" title="Search"/>
+<link href="syntax/organising_content.html" rel="next" title="Organising content"/>
+<link href="syntax/math.html" rel="prev" title="Math and equations"/>
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta content="en" name="docsearch:language"/>
+<meta content="5.0.0" name="docsearch:version"/>
+<meta content="Mar 19, 2026" name="docbuild:last-update"/>
+</meta></head>
+<body data-bs-root-margin="0px 0px -60%" data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-default-mode="" data-offset="180">
+<div class="skip-link d-print-none" id="pst-skip-link"><a href="#main-content">Skip to main content</a></div>
+<div id="pst-scroll-pixel-helper"></div>
+<button class="btn rounded-pill" id="pst-back-to-top" type="button">
+<i class="fa-solid fa-arrow-up"></i>Back to top</button>
+<dialog id="pst-search-dialog">
+<form action="search.html" class="bd-search d-flex align-items-center" method="get">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input aria-label="Search..." autocapitalize="off" autocomplete="off" autocorrect="off" class="form-control" name="q" placeholder="Search..." spellcheck="false" type="search"/>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+</dialog>
+<div class="pst-async-banner-revealer d-none">
+<aside aria-label="Version warning" class="d-none d-print-none" id="bd-header-version-warning"></aside>
+</div>
+<header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+</header>
+<div class="bd-container">
+<div class="bd-container__inner bd-page-width">
+<dialog id="pst-primary-sidebar-modal"></dialog>
+<div class="bd-sidebar-primary bd-sidebar" id="pst-primary-sidebar">
+<div class="sidebar-header-items sidebar-primary__section">
+</div>
+<div class="sidebar-primary-items__start sidebar-primary__section">
+<div class="sidebar-primary-item">
+<a class="navbar-brand logo" href="index.html">
+<img alt=" - Home" class="logo__image only-light" src="_static/logo-wide.svg"/>
+<img alt=" - Home" class="logo__image only-dark pst-js-only" src="_static/logo-wide.svg"/>
+</a></div>
+<div class="sidebar-primary-item">
+<button aria-label="Search" class="btn search-button-field search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass"></i>
+<span class="search-button__default-text">Search</span>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+<div class="sidebar-primary-item"><nav aria-label="Main" class="bd-links bd-docs-nav">
+<div class="bd-toc-item navbar-nav active">
+<ul class="nav bd-sidenav bd-sidenav__home-link">
+<li class="toctree-l1">
+<a class="reference internal" href="index.html">
+                    🔎 Overview
+                </a>
+</li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">🚀 Get Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-preview.html">⚡ Live Preview</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">✏️ Authoring</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="syntax/typography.html">Typography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="syntax/admonitions.html">Admonitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="syntax/images_and_figures.html">Images and figures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="syntax/tables.html">Tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="syntax/code_and_apis.html">Source code and APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="syntax/cross-referencing.html">Cross-references</a></li>
+<li class="toctree-l1"><a class="reference internal" href="syntax/math.html">Math and equations</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Configuration</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="syntax/organising_content.html">Organising content</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="syntax/examples/content_child1.html">Content child 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="syntax/examples/content_child2.html">Content child 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="syntax/optional.html">Syntax Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="syntax/roles-and-directives.html">Roles and Directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="docutils.html">Single Page Builds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq/index.html">FAQ</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📖 Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="develop/_changelog.html">Changelog</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="develop/index.html">Contribute</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="develop/contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="develop/architecture.html">The MyST implementation architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="develop/test_infrastructure.html">Testing Infrastructure</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="syntax/reference.html">Syntax tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="develop/background.html">Background</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="apidocs/index.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="apidocs/myst_parser/myst_parser.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="apidocs/myst_parser/myst_parser.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="apidocs/myst_parser/myst_parser.config.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.main</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="apidocs/myst_parser/myst_parser.config.dc_validators.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.config.dc_validators</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="apidocs/myst_parser/myst_parser.parsers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="apidocs/myst_parser/myst_parser.parsers.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="apidocs/myst_parser/myst_parser.parsers.options.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.options</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="apidocs/myst_parser/myst_parser.parsers.mdit.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.mdit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="apidocs/myst_parser/myst_parser.parsers.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.docutils_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="apidocs/myst_parser/myst_parser.parsers.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.sphinx_</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="apidocs/myst_parser/myst_parser.parsers.parse_html.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.parsers.parse_html</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="apidocs/myst_parser/myst_parser.mdit_to_docutils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="apidocs/myst_parser/myst_parser.mdit_to_docutils.transforms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.transforms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="apidocs/myst_parser/myst_parser.mdit_to_docutils.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="apidocs/myst_parser/myst_parser.mdit_to_docutils.html_to_nodes.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.html_to_nodes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="apidocs/myst_parser/myst_parser.mdit_to_docutils.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mdit_to_docutils.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="apidocs/myst_parser/myst_parser.sphinx_ext.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="apidocs/myst_parser/myst_parser.sphinx_ext.mathjax.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.mathjax</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="apidocs/myst_parser/myst_parser.sphinx_ext.myst_refs.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.myst_refs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="apidocs/myst_parser/myst_parser.sphinx_ext.directives.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.directives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="apidocs/myst_parser/myst_parser.sphinx_ext.main.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_ext.main</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="apidocs/myst_parser/myst_parser.inventory.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.inventory</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="apidocs/myst_parser/myst_parser.cli.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.cli</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="apidocs/myst_parser/myst_parser.warnings_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.warnings_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="apidocs/myst_parser/myst_parser.docutils_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.docutils_</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="apidocs/myst_parser/myst_parser.mocking.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.mocking</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="apidocs/myst_parser/myst_parser.sphinx_.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">myst_parser.sphinx_</span></code></a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+</div>
+<div class="sidebar-primary-items__end sidebar-primary__section">
+<div class="sidebar-primary-item">
+<div class="flat" data-ea-manual="true" data-ea-publisher="readthedocs" data-ea-type="readthedocs-sidebar" id="ethical-ad-placement">
+</div></div>
+</div>
+</div>
+<main class="bd-main" id="main-content" role="main">
+<div class="sbt-scroll-pixel-helper"></div>
+<div class="bd-content">
+<div class="bd-article-container">
+<div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+<div class="header-article-items__start">
+<div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle primary sidebar">
+<span class="fa-solid fa-bars"></span>
+</button></div>
+</div>
+<div class="header-article-items__end">
+<div class="header-article-item">
+<div class="article-header-buttons">
+<div class="dropdown dropdown-source-buttons">
+<button aria-expanded="false" aria-label="Source repositories" class="btn dropdown-toggle" data-bs-toggle="dropdown" type="button">
+<i class="fab fa-github"></i>
+</button>
+<ul class="dropdown-menu">
+<li><a class="btn btn-sm btn-source-repository-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="https://github.com/executablebooks/MyST-Parser" target="_blank" title="Source repository">
+<span class="btn__icon-container">
+<i class="fab fa-github"></i>
+</span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+<li><a class="btn btn-sm btn-source-edit-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="https://github.com/executablebooks/MyST-Parser/edit/master/docs/configuration.md" target="_blank" title="Suggest edit">
+<span class="btn__icon-container">
+<i class="fas fa-pencil-alt"></i>
+</span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+<li><a class="btn btn-sm btn-source-issues-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="https://github.com/executablebooks/MyST-Parser/issues/new?title=Issue%20on%20page%20%2Fconfiguration.html&amp;body=Your%20issue%20content%20here." target="_blank" title="Open an issue">
+<span class="btn__icon-container">
+<i class="fas fa-lightbulb"></i>
+</span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="dropdown dropdown-download-buttons">
+<button aria-expanded="false" aria-label="Download this page" class="btn dropdown-toggle" data-bs-toggle="dropdown" type="button">
+<i class="fas fa-download"></i>
+</button>
+<ul class="dropdown-menu">
+<li><a class="btn btn-sm btn-download-source-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="_sources/configuration.md" target="_blank" title="Download source file">
+<span class="btn__icon-container">
+<i class="fas fa-file"></i>
+</span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+<li>
+<button class="btn btn-sm btn-download-pdf-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" onclick="window.print()" title="Print to PDF">
+<span class="btn__icon-container">
+<i class="fas fa-file-pdf"></i>
+</span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+</ul>
+</div>
+<button class="btn btn-sm btn-fullscreen-button pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" onclick="toggleFullScreen()" title="Fullscreen mode">
+<span class="btn__icon-container">
+<i class="fas fa-expand"></i>
+</span>
+</button>
+<button aria-label="Color mode" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" data-bs-placement="bottom" data-bs-title="Color mode" data-bs-toggle="tooltip">
+<i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+<i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+<i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+</button>
+<button aria-label="Search" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle secondary sidebar">
+<span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+</div>
+</div>
+</div>
+<div class="onlyprint" id="jb-print-docs-body">
+<h1>Configuration</h1>
+<!-- Table of contents -->
+<div id="print-main-content">
+<div id="jb-print-toc">
+<div>
+<h2> Contents </h2>
+</div>
+<nav aria-label="Page">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#global-configuration">Global configuration</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extensions">Extensions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#frontmatter-local-configuration">Frontmatter (local) configuration</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-html-metadata">Setting HTML Metadata</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Extensions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#list-of-syntax-extensions">List of syntax extensions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-warnings">Build Warnings</a></li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div id="searchbox"></div>
+<article class="bd-article">
+<section class="tex2jax_ignore mathjax_ignore" id="configuration">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Configuration"></a><span id="sphinx-config-options"></span><h1>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">#</a></h1>
+<p>MyST parsing can be configured at both the global and individual document level,
+with the most specific configuration taking precedence.</p>
+<section id="global-configuration">
+<h2>1.  Global configuration<a class="headerlink" href="#global-configuration" title="Link to this heading">#</a></h2>
+<p>Overriding the default configuration at the global level is achieved by specifying variables in the Sphinx <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> file.
+All <code class="docutils literal notranslate"><span class="pre">myst_parser</span></code> global configuration variables are prefixed with <code class="docutils literal notranslate"><span class="pre">myst_</span></code>, e.g.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">myst_enable_extensions</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"deflist"</span><span class="p">]</span>
+</pre></div>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Configuration in Docutils, in the <a class="reference internal" href="docutils.html"><span class="std std-doc">Single Page Builds</span></a> section.</p>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 33.3%"/>
+<col style="width: 22.2%"/>
+<col style="width: 44.4%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">myst_commonmark_only</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Use strict CommonMark parser (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">myst_gfm_only</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Use strict Github Flavoured Markdown parser (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">myst_enable_extensions</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">set[str]</span></code></p></td>
+<td><p>Enable syntax extensions (default: <code class="docutils literal notranslate"><span class="pre">set()</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">myst_disable_syntax</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">collections.abc.Iterable[str]</span></code></p></td>
+<td><p>Disable Commonmark syntax elements (default: <code class="docutils literal notranslate"><span class="pre">[]</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">myst_all_links_external</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Parse all links as simple hyperlinks (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">myst_links_external_new_tab</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Open all external links in a new tab (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">myst_url_schemes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[str]</span> <span class="pre">|</span> <span class="pre">dict[str,</span> <span class="pre">None</span> <span class="pre">|</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">dict]</span></code></p></td>
+<td><p>URI schemes that are converted to external links (default: <code class="docutils literal notranslate"><span class="pre">{'http':</span> <span class="pre">None,</span> <span class="pre">'https':</span> <span class="pre">None,</span> <span class="pre">'mailto':</span> <span class="pre">None,</span> <span class="pre">'ftp':</span> <span class="pre">None}</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">myst_ref_domains</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">collections.abc.Iterable[str]</span> <span class="pre">|</span> <span class="pre">None</span></code></p></td>
+<td><p>Sphinx domain names to search in for link references (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">myst_fence_as_directive</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">set[str]</span></code></p></td>
+<td><p>Interpret a code fence as a directive, for certain language names. This can be useful for fences like dot and mermaid, and interoperability with other Markdown renderers. (default: <code class="docutils literal notranslate"><span class="pre">set()</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">myst_number_code_blocks</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">collections.abc.Sequence[str]</span></code></p></td>
+<td><p>Add line numbers to code blocks with these languages (default: <code class="docutils literal notranslate"><span class="pre">[]</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">myst_title_to_header</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Convert a <code class="docutils literal notranslate"><span class="pre">title</span></code> field in the front-matter to a H1 header (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">myst_heading_anchors</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
+<td><p>Heading level depth to assign HTML anchors (default: <code class="docutils literal notranslate"><span class="pre">0</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">myst_heading_slug_func</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span> <span class="pre">|</span> <span class="pre">Callable[[str],</span> <span class="pre">str]</span> <span class="pre">|</span> <span class="pre">str</span></code></p></td>
+<td><p>Function for creating heading anchors, or a python import path e.g. <code class="docutils literal notranslate"><span class="pre">my_package.my_module.my_function</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">myst_html_meta</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dict[str,</span> <span class="pre">str]</span></code></p></td>
+<td><p>HTML meta tags (default: <code class="docutils literal notranslate"><span class="pre">{}</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">myst_footnote_sort</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Move all footnotes to the end of the document, and sort by reference order (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">myst_footnote_transition</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Place a transition before sorted footnotes (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">myst_words_per_minute</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
+<td><p>For reading speed calculations (default: <code class="docutils literal notranslate"><span class="pre">200</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="extensions">
+<h3>1.1.  Extensions<a class="headerlink" href="#extensions" title="Link to this heading">#</a></h3>
+<p>Configuration specific to syntax extensions:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 33.3%"/>
+<col style="width: 22.2%"/>
+<col style="width: 44.4%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">myst_substitutions</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dict[str,</span> <span class="pre">Any]</span></code></p></td>
+<td><p>substitutions: Substitutions mapping (default: <code class="docutils literal notranslate"><span class="pre">{}</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">myst_sub_delimiters</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tuple[str,</span> <span class="pre">str]</span></code></p></td>
+<td><p>substitutions: Substitution delimiters (default: <code class="docutils literal notranslate"><span class="pre">('{',</span> <span class="pre">'}')</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">myst_linkify_fuzzy_links</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>linkify: Recognise URLs without schema prefixes (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">myst_dmath_allow_labels</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>dollarmath: Parse <code class="docutils literal notranslate"><span class="pre">$$...$$</span> <span class="pre">(label)</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">myst_dmath_allow_space</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>dollarmath: Allow initial/final spaces in <code class="docutils literal notranslate"><span class="pre">$</span> <span class="pre">...</span> <span class="pre">$</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">myst_dmath_allow_digits</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>dollarmath: Allow initial/final digits <code class="docutils literal notranslate"><span class="pre">1$</span> <span class="pre">...$2</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">myst_dmath_double_inline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>dollarmath: Parse inline <code class="docutils literal notranslate"><span class="pre">$$</span> <span class="pre">...</span> <span class="pre">$$</span></code> (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">myst_update_mathjax</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>dollarmath: Update sphinx.ext.mathjax configuration to ignore <code class="docutils literal notranslate"><span class="pre">$</span></code> delimiters (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">myst_mathjax_classes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p>dollarmath: MathJax classes to add to math HTML (default: <code class="docutils literal notranslate"><span class="pre">'tex2jax_process|mathjax_process|math|output_area'</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">myst_enable_checkboxes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>tasklist: Enable checkboxes (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="frontmatter-local-configuration">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Frontmatter (local) configuration"></a><span id="syntax-frontmatter"></span><h2>2.  Frontmatter (local) configuration<a class="headerlink" href="#frontmatter-local-configuration" title="Link to this heading">#</a></h2>
+<p>Frontmatter allows you to specify metadata and options about how a single document should behave or render.
+It is a <a class="reference external" href="https://en.wikipedia.org/wiki/YAML">YAML</a> block at the start of the document, as used for example in <a class="reference external" href="https://jekyllrb.com/docs/front-matter/">jekyll</a>.
+The document should start with three or more <code class="docutils literal notranslate"><span class="pre">---</span></code> markers, and YAML is parsed until a closing <code class="docutils literal notranslate"><span class="pre">---</span></code> marker is found:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nn">---</span>
+<span class="nt">key1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value</span>
+<span class="nt">key2</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">value1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">value2</span><span class="p p-Indicator">]</span>
+<span class="nt">key3</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">subkey1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value</span>
+<span class="nn">---</span>
+</pre></div>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Frontmatter is also used for the <a class="reference internal" href="syntax/optional.html#syntax-substitutions"><span class="std std-ref">substitution syntax extension</span></a>,
+and can be used to store information for blog posting (see <a class="reference external" href="https://ablog.readthedocs.io/en/latest/manual/markdown.html">ablog’s myst-parser support</a>).</p>
+</div>
+<p>The following configuration variables are available to be set in the document frontmatter.
+These can be set in the document <a class="reference internal" href="#syntax-frontmatter"><span class="std std-ref">front matter</span></a>, under the <code class="docutils literal notranslate"><span class="pre">myst</span></code> key, e.g.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nn">---</span>
+<span class="nt">myst</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">enable_extensions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"deflist"</span><span class="p p-Indicator">]</span>
+<span class="nn">---</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 33.3%"/>
+<col style="width: 22.2%"/>
+<col style="width: 44.4%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">commonmark_only</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Use strict CommonMark parser (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gfm_only</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Use strict Github Flavoured Markdown parser (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enable_extensions</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">set[str]</span></code></p></td>
+<td><p>Enable syntax extensions (default: <code class="docutils literal notranslate"><span class="pre">set()</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">disable_syntax</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">collections.abc.Iterable[str]</span></code></p></td>
+<td><p>Disable Commonmark syntax elements (default: <code class="docutils literal notranslate"><span class="pre">[]</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">all_links_external</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Parse all links as simple hyperlinks (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">links_external_new_tab</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Open all external links in a new tab (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">url_schemes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[str]</span> <span class="pre">|</span> <span class="pre">dict[str,</span> <span class="pre">None</span> <span class="pre">|</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">dict]</span></code></p></td>
+<td><p>URI schemes that are converted to external links (default: <code class="docutils literal notranslate"><span class="pre">{'http':</span> <span class="pre">None,</span> <span class="pre">'https':</span> <span class="pre">None,</span> <span class="pre">'mailto':</span> <span class="pre">None,</span> <span class="pre">'ftp':</span> <span class="pre">None}</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ref_domains</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">collections.abc.Iterable[str]</span> <span class="pre">|</span> <span class="pre">None</span></code></p></td>
+<td><p>Sphinx domain names to search in for link references (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fence_as_directive</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">set[str]</span></code></p></td>
+<td><p>Interpret a code fence as a directive, for certain language names. This can be useful for fences like dot and mermaid, and interoperability with other Markdown renderers. (default: <code class="docutils literal notranslate"><span class="pre">set()</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">number_code_blocks</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">collections.abc.Sequence[str]</span></code></p></td>
+<td><p>Add line numbers to code blocks with these languages (default: <code class="docutils literal notranslate"><span class="pre">[]</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">title_to_header</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Convert a <code class="docutils literal notranslate"><span class="pre">title</span></code> field in the front-matter to a H1 header (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">heading_anchors</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
+<td><p>Heading level depth to assign HTML anchors (default: <code class="docutils literal notranslate"><span class="pre">0</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">html_meta</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dict[str,</span> <span class="pre">str]</span></code></p></td>
+<td><p>HTML meta tags (default: <code class="docutils literal notranslate"><span class="pre">{}</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">footnote_sort</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Move all footnotes to the end of the document, and sort by reference order (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">footnote_transition</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Place a transition before sorted footnotes (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">words_per_minute</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
+<td><p>For reading speed calculations (default: <code class="docutils literal notranslate"><span class="pre">200</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="setting-html-metadata">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Setting HTML Metadata"></a><span id="syntax-html-meta"></span><h3>2.1.  Setting HTML Metadata<a class="headerlink" href="#setting-html-metadata" title="Link to this heading">#</a></h3>
+<p>The front-matter can contain the special key <code class="docutils literal notranslate"><span class="pre">html_meta</span></code>; a dict with data to add to the generated HTML as <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta"><code class="docutils literal notranslate"><span class="pre">&lt;meta&gt;</span></code> elements</a>.
+This is equivalent to using the <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html#html-meta" title="Sphinx 9.1.0">meta directive</a>.</p>
+<p>HTML metadata can also be added globally in the <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> <em>via</em> the <code class="docutils literal notranslate"><span class="pre">myst_html_meta</span></code> variable, in which case it will be added to all MyST documents.
+For each document, the <code class="docutils literal notranslate"><span class="pre">myst_html_meta</span></code> dict will be updated by the document level front-matter <code class="docutils literal notranslate"><span class="pre">html_meta</span></code>, with the front-matter taking precedence.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio"/>
+<label class="sd-tab-label" for="sd-tab-item-0">
+Sphinx Configuration</label><div class="sd-tab-content docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">language</span> <span class="o">=</span> <span class="s2">"en"</span>
+<span class="n">myst_html_meta</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"description lang=en"</span><span class="p">:</span> <span class="s2">"metadata description"</span><span class="p">,</span>
+    <span class="s2">"description lang=fr"</span><span class="p">:</span> <span class="s2">"description des métadonnées"</span><span class="p">,</span>
+    <span class="s2">"keywords"</span><span class="p">:</span> <span class="s2">"Sphinx, MyST"</span><span class="p">,</span>
+    <span class="s2">"property=og:locale"</span><span class="p">:</span>  <span class="s2">"en_US"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio"/>
+<label class="sd-tab-label" for="sd-tab-item-1">
+MyST Front-Matter</label><div class="sd-tab-content docutils">
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nn">---</span>
+<span class="nt">myst</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">html_meta</span><span class="p">:</span>
+<span class="w">    </span><span class="s">"description</span><span class="nv"> </span><span class="s">lang=en"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">"metadata</span><span class="nv"> </span><span class="s">description"</span>
+<span class="w">    </span><span class="s">"description</span><span class="nv"> </span><span class="s">lang=fr"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">"description</span><span class="nv"> </span><span class="s">des</span><span class="nv"> </span><span class="s">métadonnées"</span>
+<span class="w">    </span><span class="s">"keywords"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">"Sphinx,</span><span class="nv"> </span><span class="s">MyST"</span>
+<span class="w">    </span><span class="s">"property=og:locale"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">"en_US"</span>
+<span class="nn">---</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio"/>
+<label class="sd-tab-label" for="sd-tab-item-2">
+RestructuredText</label><div class="sd-tab-content docutils">
+<div class="highlight-restructuredtext notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="ow">meta</span><span class="p">::</span>
+   <span class="nc">:description lang=en:</span> metadata description
+   <span class="nc">:description lang=fr:</span> description des métadonnées
+   <span class="nc">:keywords:</span> Sphinx, MyST
+   :property=og:locale: en_US
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-0" type="radio"/>
+<label class="sd-tab-label" for="sd-tab-item-3">
+HTML Output</label><div class="sd-tab-content docutils">
+<div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">"en"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">content</span><span class="o">=</span><span class="s">"metadata description"</span> <span class="na">lang</span><span class="o">=</span><span class="s">"en"</span> <span class="na">name</span><span class="o">=</span><span class="s">"description"</span> <span class="na">xml:lang</span><span class="o">=</span><span class="s">"en"</span> <span class="p">/&gt;</span>
+    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">content</span><span class="o">=</span><span class="s">"description des métadonnées"</span> <span class="na">lang</span><span class="o">=</span><span class="s">"fr"</span> <span class="na">name</span><span class="o">=</span><span class="s">"description"</span> <span class="na">xml:lang</span><span class="o">=</span><span class="s">"fr"</span> <span class="p">/&gt;</span>
+    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">"keywords"</span> <span class="na">content</span><span class="o">=</span><span class="s">"Sphinx, MyST"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">content</span><span class="o">=</span><span class="s">"en_US"</span> <span class="na">property</span><span class="o">=</span><span class="s">"og:locale"</span> <span class="p">/&gt;</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id1">
+<h3>2.2.  Extensions<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p>Configuration specific to syntax extensions:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 33.3%"/>
+<col style="width: 22.2%"/>
+<col style="width: 44.4%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">substitutions</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dict[str,</span> <span class="pre">Any]</span></code></p></td>
+<td><p>substitutions: Substitutions mapping (default: <code class="docutils literal notranslate"><span class="pre">{}</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sub_delimiters</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tuple[str,</span> <span class="pre">str]</span></code></p></td>
+<td><p>substitutions: Substitution delimiters (default: <code class="docutils literal notranslate"><span class="pre">('{',</span> <span class="pre">'}')</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">linkify_fuzzy_links</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>linkify: Recognise URLs without schema prefixes (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dmath_allow_labels</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>dollarmath: Parse <code class="docutils literal notranslate"><span class="pre">$$...$$</span> <span class="pre">(label)</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dmath_allow_space</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>dollarmath: Allow initial/final spaces in <code class="docutils literal notranslate"><span class="pre">$</span> <span class="pre">...</span> <span class="pre">$</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dmath_allow_digits</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>dollarmath: Allow initial/final digits <code class="docutils literal notranslate"><span class="pre">1$</span> <span class="pre">...$2</span></code> (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dmath_double_inline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>dollarmath: Parse inline <code class="docutils literal notranslate"><span class="pre">$$</span> <span class="pre">...</span> <span class="pre">$$</span></code> (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">enable_checkboxes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>tasklist: Enable checkboxes (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="list-of-syntax-extensions">
+<h2>3.  List of syntax extensions<a class="headerlink" href="#list-of-syntax-extensions" title="Link to this heading">#</a></h2>
+<p>Full details in the <a class="reference internal" href="syntax/optional.html#syntax-extensions"><span class="std std-ref">Syntax Extensions</span></a> section.</p>
+<dl class="simple myst">
+<dt>amsmath</dt><dd><p>enable direct parsing of <a class="reference external" href="https://ctan.org/pkg/amsmath">amsmath</a> LaTeX equations</p>
+</dd>
+<dt>attrs_inline</dt><dd><p>Enable inline attribute parsing, <a class="reference internal" href="syntax/optional.html#syntax-attributes"><span class="std std-ref">see here</span></a> for details</p>
+</dd>
+<dt>colon_fence</dt><dd><p>Enable code fences using <code class="docutils literal notranslate"><span class="pre">:::</span></code> delimiters, <a class="reference internal" href="syntax/optional.html#syntax-colon-fence"><span class="std std-ref">see here</span></a> for details</p>
+</dd>
+<dt>deflist</dt><dd><p>Enable definition lists, <a class="reference internal" href="syntax/optional.html#syntax-definition-lists"><span class="std std-ref">see here</span></a> for details</p>
+</dd>
+<dt>dollarmath</dt><dd><p>Enable parsing of dollar <code class="docutils literal notranslate"><span class="pre">$</span></code> and <code class="docutils literal notranslate"><span class="pre">$$</span></code> encapsulated math</p>
+</dd>
+<dt>fieldlist</dt><dd><p>Enable field lists, <a class="reference internal" href="syntax/optional.html#syntax-fieldlists"><span class="std std-ref">see here</span></a> for details</p>
+</dd>
+<dt>html_admonition</dt><dd><p>Convert <code class="docutils literal notranslate"><span class="pre">&lt;div</span> <span class="pre">class="admonition"&gt;</span></code> elements to sphinx admonition nodes, see the <a class="reference internal" href="syntax/optional.html#syntax-html-admonition"><span class="std std-ref">HTML admonition syntax</span></a> for details</p>
+</dd>
+<dt>html_image</dt><dd><p>Convert HTML <code class="docutils literal notranslate"><span class="pre">&lt;img&gt;</span></code> elements to sphinx image nodes, <a class="reference internal" href="syntax/optional.html#syntax-images"><span class="std std-ref">see here</span></a> for details</p>
+</dd>
+<dt>linkify</dt><dd><p>Automatically identify “bare” web URLs and add hyperlinks</p>
+</dd>
+<dt>replacements</dt><dd><p>Automatically convert some common typographic texts</p>
+</dd>
+<dt>smartquotes</dt><dd><p>Automatically convert standard quotations to their opening/closing variants</p>
+</dd>
+<dt>strikethrough</dt><dd><p>Enable strikethrough syntax, <a class="reference internal" href="syntax/optional.html#syntax-strikethrough"><span class="std std-ref">see here</span></a> for details</p>
+</dd>
+<dt>substitution</dt><dd><p>Substitute keys, <a class="reference internal" href="syntax/optional.html#syntax-substitutions"><span class="std std-ref">see here</span></a> for details</p>
+</dd>
+<dt>tasklist</dt><dd><p>Add check-boxes to the start of list items, <a class="reference internal" href="syntax/optional.html#syntax-tasklists"><span class="std std-ref">see here</span></a> for details</p>
+</dd>
+</dl>
+</section>
+<section id="build-warnings">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Build Warnings"></a><span id="myst-warnings"></span><a class="dashAnchor" name="//apple_ref/cpp/Section/Build Warnings"></a><span id="howto-warnings"></span><h2>4.  Build Warnings<a class="headerlink" href="#build-warnings" title="Link to this heading">#</a></h2>
+<p>Below lists the MyST specific warnings that may be emitted during the build process. These will be prepended to the end of the warning message (see also <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-show_warning_types" title="Sphinx 9.1.0"><code class="docutils literal notranslate"><span class="pre">show_warning_types</span></code></a>), e.g.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">WARNING</span><span class="p">:</span> <span class="n">Non</span><span class="o">-</span><span class="n">consecutive</span> <span class="n">header</span> <span class="n">level</span> <span class="n">increase</span><span class="p">;</span> <span class="n">H1</span> <span class="n">to</span> <span class="n">H3</span> <span class="p">[</span><span class="n">myst</span><span class="o">.</span><span class="n">header</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>In general, if your build logs any warnings, you should either fix them or <a class="reference external" href="https://github.com/executablebooks/MyST-Parser/issues/new/choose">raise an Issue</a> if you think the warning is erroneous.</p>
+<p>However, in some circumstances if you wish to suppress the warning you can use the <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-suppress_warnings" title="Sphinx 9.1.0"><code class="docutils literal notranslate"><span class="pre">suppress_warnings</span></code></a> configuration option, e.g.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">suppress_warnings</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"myst.header"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Or use <code class="docutils literal notranslate"><span class="pre">--myst-suppress-warnings="myst.header"</span></code> for the <a class="reference internal" href="docutils.html#myst-docutils"><span class="std std-ref">docutils CLI</span></a>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.deprecated</span></code>: Deprecated usage.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.not_supported</span></code>: Functionality that is not yet supported in docutils.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.render</span></code>: The render method is not implemented.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.topmatter</span></code>: Issue reading front-matter.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.duplicate_def</span></code>: Duplicate Markdown reference definition.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.header</span></code>: Non-consecutive heading levels.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.directive_parse</span></code>: Issue parsing directive.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.directive_option</span></code>: Issue parsing directive options.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.directive_comments</span></code>: Directive options has # comments, which may not be supported in future versions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.directive_body</span></code>: Issue parsing directive body.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.directive_unknown</span></code>: Unknown directive.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.role_unknown</span></code>: Unknown role.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.xref_ambiguous</span></code>: Multiple targets were found for a cross-reference.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.xref_missing</span></code>: A target was not found for a cross-reference.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.inv_retrieval</span></code>: Failure to retrieve or load an inventory.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.iref_missing</span></code>: A target was not found for an inventory reference.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.iref_ambiguous</span></code>: Multiple targets were found for an inventory reference.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.domains</span></code>: A legacy domain found, which does not support <code class="docutils literal notranslate"><span class="pre">resolve_any_xref</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.heading_slug</span></code>: An error occurred computing a heading slug.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.strikethrough</span></code>: Strikethrough warning, since only implemented in HTML.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.html</span></code>: HTML could not be parsed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.attribute</span></code>: Invalid attribute value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myst.substitution</span></code>: Substitution could not be resolved.</p></li>
+</ul>
+</section>
+</section>
+</article>
+<footer class="prev-next-footer d-print-none">
+<div class="prev-next-area">
+<a class="left-prev" href="syntax/math.html" title="previous page">
+<i class="fa-solid fa-angle-left"></i>
+<div class="prev-next-info">
+<p class="prev-next-subtitle">previous</p>
+<p class="prev-next-title">Math and equations</p>
+</div>
+</a>
+<a class="right-next" href="syntax/organising_content.html" title="next page">
+<div class="prev-next-info">
+<p class="prev-next-subtitle">next</p>
+<p class="prev-next-title">Organising content</p>
+</div>
+<i class="fa-solid fa-angle-right"></i>
+</a>
+</div>
+</footer>
+</div>
+<dialog id="pst-secondary-sidebar-modal"></dialog>
+<div class="bd-sidebar-secondary bd-toc" id="pst-secondary-sidebar"><div class="sidebar-secondary-items sidebar-secondary__inner">
+<div class="sidebar-secondary-item"><div class="page-toc tocsection onthispage" id="pst-page-navigation-heading-2">
+<i class="fa-solid fa-list"></i> Contents
+  </div>
+<nav aria-labelledby="pst-page-navigation-heading-2" class="page-toc" id="pst-page-toc-nav">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#global-configuration">Global configuration</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extensions">Extensions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#frontmatter-local-configuration">Frontmatter (local) configuration</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-html-metadata">Setting HTML Metadata</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Extensions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#list-of-syntax-extensions">List of syntax extensions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-warnings">Build Warnings</a></li>
+</ul>
+</nav></div>
+</div></div>
+</div>
+<footer class="bd-footer-content">
+<div class="bd-footer-content__inner container">
+<div class="footer-item">
+<p class="component-author">
+By Executable Book Project
+</p>
+</div>
+<div class="footer-item">
+<p class="copyright">
+    
+      © Copyright 2026, Executable Book Project.
+      <br/>
+</p>
+</div>
+<div class="footer-item">
+<p class="last-updated">
+  Last updated on Mar 19, 2026.
+  <br/>
+</p>
+</div>
+<div class="footer-item">
+</div>
+</div>
+</footer>
+</main>
+</div>
+</div>
+<!-- Scripts loaded after <body> so the DOM is not blocked -->
+<script defer="" src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer="" src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+<footer class="bd-footer">
+</footer>
+</body>
+</html>
